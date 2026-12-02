@@ -246,37 +246,6 @@
       border: 0;
     }
 
-    /* ABOUT SECTION */
-    .sobre-projeto {
-      margin-top: 48px;
-      padding: 32px 28px;
-      border-top: 2px dashed var(--border-color);
-      background-color: var(--accent-bg);
-      border-radius: var(--radius);
-      border: 1px solid var(--border-color);
-    }
-
-    .sobre-projeto h2 {
-      font-family: 'Cinzel', serif;
-      color: var(--primary);
-      font-size: 1.3rem;
-      margin-top: 24px;
-    }
-
-    .sobre-projeto h2:first-of-type {
-      margin-top: 0;
-    }
-
-    .img-lutero {
-      max-width: 160px;
-      height: auto;
-      display: block;
-      margin: 16px auto 24px auto;
-      border-radius: var(--radius);
-      border: 1px solid var(--border-color);
-      box-shadow: var(--shadow-sm);
-    }
-
     /* FOOTER */
     footer {
       text-align: center;
@@ -322,7 +291,7 @@
         width: 100%;
       }
 
-      .card-domingo, .sobre-projeto {
+      .card-domingo {
         padding: 20px 16px;
       }
 
@@ -436,13 +405,11 @@
     Em nome do Pai, do Filho e do Espírito Santo.<br/>
 <strong>Amém.</strong>
 </p>
-<!-- Orientação Fluida e Dinâmica -->
 <p class="red" style="font-style: italic; margin-top: 15px; margin-bottom: 8px;">Cante com o áudio ou siga diretamente para a Abertura.</p>
 <audio controls="" preload="metadata">
 <source src="deustrino.mp3" type="audio/mpeg"/>
     Seu navegador não suporta o elemento de áudio.
   </audio>
-<!-- Hino de Invocação (LCI 003 - Deus Trino) -->
 <div style="background-color: var(--accent-bg); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 18px 20px; margin: 20px 0;">
 <p class="blue-label" style="margin-top: 0; margin-bottom: 5px;">
       LCI 003 — Deus Trino
@@ -488,14 +455,12 @@
 <p class="red"><em>Momento de silêncio para reflexão pessoal.</em></p>
 <p class="red"><em>Todos juntos, ajoelhados ou curvados:</em></p>
 <p>Deus misericordioso, confesso que pequei em pensamentos, palavras e ações; deixei de fazer o bem e não amei como deveria. Tem piedade de mim por Jesus Cristo. Perdoa meus pecados, renova meu coração e guia-me pelo teu Espírito no caminho do amor. Amém.</p>
-<!-- Anúncio do Perdão da Graça de Deus -->
 <p class="red"><em>Anúncio da Graça</em></p>
 <p>Ouvi a boa-nova: em Jesus Cristo, Deus nos reconcilia consigo. Cristo morreu e ressuscitou; nele há perdão, vida e paz. Recebe esta promessa com fé: a graça de Deus é maior que o nosso pecado. Amém.</p>
 <h1 id="sec-cantico">Cântico Bíblico do Dia</h1>
 <div id="cantico-diario">
 <p class="red">Carregando cântico...</p>
 </div>
-<!-- SEÇÃO: SALMOS -->
 <h1 id="sec-salmos">Salmos</h1>
 <p class="red" style="font-style: italic;"></p>
 <p class="red"><em>Oração antes do Salmo</em></p>
@@ -510,7 +475,6 @@
   </p>
 <p class="red"><em>Oração após o Salmo</em></p>
 <p>Senhor Jesus, guarda tua Palavra em meu coração. Fortalece minha fé e ensina-me a servir ao próximo com amor. Amém.</p>
-<!-- TRANSIÇÃO E LEITURAS -->
 <hr style="border: none; border-top: 1px dashed var(--primary); margin: 32px 0;"/>
 <h1 id="sec-leituras">Leituras das Escrituras</h1>
 <p class="red" style="font-style: italic;"></p>
@@ -518,7 +482,7 @@
 <em>* Seleção de leituras baseada na 
       <a href="https://lectionary.library.vanderbilt.edu/" rel="noopener" target="_blank">
         Vanderbilt Divinity Library (RCL Daily Readings)
-      </a>. Versão Bíblica: Almeida Corrigida Fiel (ACF).
+      </a>. Versão Bíblica: Almeida Corrigida Fiel (ACF) / Revista e Corrigida (ARC).
     </em>
 </p>
 <p class="red"><em>Oração antes das Leituras</em></p>
@@ -581,7 +545,6 @@
 <p>Deus de justiça e paz, concede sabedoria às autoridades. Protege os perseguidos, os que sofrem violência e os que vivem com medo. Afasta de nós o ódio e ensina-nos a buscar a paz e o bem comum. Por Cristo, nosso Senhor. Amém.</p>
 <p class="red"><em>Pelos Aflitos e Necessitados</em></p>
 <p>Pai de misericórdia, lembra-te dos enfermos, enlutados, pobres e solitários. Sê força para quem sofre e esperança para quem está abatido. Mostra-me quem precisa de cuidado e torna-me pronto a servir. Por Cristo. Amém.</p>
-<!-- SEÇÃO: ORAÇÕES PESSOAIS -->
 <h2>Orações Pessoais</h2>
 <p class="red" style="font-style: italic;">Apresenta agora, em poucas palavras, o que trazes diante de Deus.</p>
 <p class="red" style="font-style: italic;">Lembra uma palavra das Escrituras. Confessa, agradece, pede e intercede.</p>
@@ -1036,15 +999,15 @@ const canticosSemana = {
   6: { titulo: "Cântico de Sábado: Cântico do Cordeiro (Apocalipse 15:3–4)", texto: "Grandes e maravilhosas são as tuas obras, Senhor Deus Todo-Poderoso!<br>Justos e verdadeiros são os teus caminhos, ó Rei dos santos.<br>Quem te não temerá, ó Senhor, e não magnificará o teu nome?<br>Porque só tu és santo; por isso todas as nações virão e se prostrarão diante de ti, porque os teus juízos são manifestos." }
 };
 
-// Mapeamento completo dos livros em Inglês para as siglas da API (A Bíblia Digital - Almeida ACF)
-const LIVROS_ABIBLIA = {
+// Mapeamento dos livros para a base estática GitHub (thiagobodruk/bible - pt_acf.json)
+const LIVROS_THIAGOBODRUK = {
   "Genesis": { abbrev: "gn", nome: "Gênesis" }, "Exodus": { abbrev: "ex", nome: "Êxodo" }, "Leviticus": { abbrev: "lv", nome: "Levítico" },
   "Numbers": { abbrev: "nm", nome: "Números" }, "Deuteronomy": { abbrev: "dt", nome: "Deuteronômio" }, "Joshua": { abbrev: "js", nome: "Josué" },
   "Judges": { abbrev: "jz", nome: "Juízes" }, "Ruth": { abbrev: "rt", nome: "Rute" }, "1 Samuel": { abbrev: "1sm", nome: "1 Samuel" },
   "2 Samuel": { abbrev: "2sm", nome: "2 Samuel" }, "1 Kings": { abbrev: "1rs", nome: "1 Reis" }, "2 Kings": { abbrev: "2rs", nome: "2 Reis" },
-  "1 Chronicles": { abbrev: "1cr", nome: "1 Crônicas" }, "2 Chronicles": { abbrev: "2cr", nome: "2 Crônicas" }, "Ezra": { abbrev: "ezr", nome: "Esdras" },
+  "1 Chronicles": { abbrev: "1cr", nome: "1 Crônicas" }, "2 Chronicles": { abbrev: "2cr", nome: "2 Crônicas" }, "Ezra": { abbrev: "ez", nome: "Esdras" },
   "Nehemiah": { abbrev: "ne", nome: "Neemias" }, "Esther": { abbrev: "et", nome: "Ester" }, "Job": { abbrev: "job", nome: "Jó" },
-  "Psalm": { abbrev: "ps", nome: "Salmos" }, "Psalms": { abbrev: "ps", nome: "Salmos" }, "Proverbs": { abbrev: "pv", nome: "Provérbios" },
+  "Psalm": { abbrev: "sl", nome: "Salmos" }, "Psalms": { abbrev: "sl", nome: "Salmos" }, "Proverbs": { abbrev: "pv", nome: "Provérbios" },
   "Ecclesiastes": { abbrev: "ec", nome: "Eclesiastes" }, "Song of Solomon": { abbrev: "ct", nome: "Cantares" }, "Isaiah": { abbrev: "is", nome: "Isaías" },
   "Jeremiah": { abbrev: "jr", nome: "Jeremias" }, "Lamentations": { abbrev: "lm", nome: "Lamentações" }, "Ezekiel": { abbrev: "ez", nome: "Ezequiel" },
   "Daniel": { abbrev: "dn", nome: "Daniel" }, "Hosea": { abbrev: "os", nome: "Oséias" }, "Joel": { abbrev: "jl", nome: "Joel" },
@@ -1063,17 +1026,24 @@ const LIVROS_ABIBLIA = {
   "Revelation": { abbrev: "ap", nome: "Apocalipse" }
 };
 
+let BIBLIA_JSON_PROMISE = null;
 const CACHE_BIBLIA = new Map();
+
+function carregarBibliaJSON() {
+  if (!BIBLIA_JSON_PROMISE) {
+    BIBLIA_JSON_PROMISE = fetch('https://raw.githubusercontent.com/thiagobodruk/bible/master/json/pt_acf.json')
+      .then(res => res.ok ? res.json() : Promise.reject('Falha ao baixar Bíblia'))
+      .catch(() => fetch('https://raw.githubusercontent.com/thiagobodruk/bible/master/json/pt_nvi.json').then(r => r.json()));
+  }
+  return BIBLIA_JSON_PROMISE;
+}
 
 function escaparHTML(valor) {
   return String(valor).replace(/[&<>"']/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 }
 
 function parseReferencia(ref) {
-  // Limpa sufixos de versículos como 5a ou 15b
   const refLimpa = ref.replace(/([0-9]+)[a-z]/gi, '$1').trim();
-  
-  // Extrai nome do livro, capítulo e versículos
   const match = refLimpa.match(/^((?:[1-3]\s+)?[A-Za-z\s]+?)\s+(\d+)(?::(\d+)(?:-(\d+))?)?/);
   if (!match) return null;
   
@@ -1082,7 +1052,7 @@ function parseReferencia(ref) {
   const vIni = match[3] ? parseInt(match[3], 10) : null;
   const vFim = match[4] ? parseInt(match[4], 10) : vIni;
   
-  const infoLivro = LIVROS_ABIBLIA[nomeIngles] || { abbrev: nomeIngles.toLowerCase(), nome: nomeIngles };
+  const infoLivro = LIVROS_THIAGOBODRUK[nomeIngles] || { abbrev: nomeIngles.toLowerCase(), nome: nomeIngles };
   return { livroIngles: nomeIngles, abbrev: infoLivro.abbrev, nomePT: infoLivro.nome, cap, vIni, vFim, refOriginal: ref };
 }
 
@@ -1097,42 +1067,46 @@ function traduzirReferencia(ref) {
   return res;
 }
 
-// Consulta a API da Bíblia Digital (Almeida ACF) com Fallback
 async function buscarParteBiblica(ref) {
   const parsed = parseReferencia(ref);
   if (!parsed) throw new Error("Referência inválida");
 
+  try {
+    // 1ª Tentativa: GitHub estático em JSON (Almeida ACF)
+    const bibliaData = await carregarBibliaJSON();
+    const livroObj = bibliaData.find(l => l.abbrev === parsed.abbrev);
+    
+    if (livroObj && livroObj.chapters[parsed.cap - 1]) {
+      const capituloVersos = livroObj.chapters[parsed.cap - 1];
+      let versiculosRetornados = [];
+      
+      const minV = parsed.vIni ? parsed.vIni : 1;
+      const maxV = parsed.vFim ? parsed.vFim : capituloVersos.length;
+      
+      for (let i = minV - 1; i < maxV && i < capituloVersos.length; i++) {
+        versiculosRetornados.push(`${i + 1}. ${capituloVersos[i].trim()}`);
+      }
+      
+      if (versiculosRetornados.length > 0) {
+        return versiculosRetornados.join('\n');
+      }
+    }
+  } catch (e) {
+    console.warn('Falha na fonte estática do GitHub, tentando fallback...', e);
+  }
+
+  // 2ª Tentativa Contingência: Bible API pública (bpm - português)
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 8000);
 
   try {
-    // 1ª Tentativa: A Bíblia Digital (Versão ACF - Almeida Corrigida Fiel)
-    const urlACF = `https://www.abibliadigital.com.br/api/verses/acf/${parsed.abbrev}/${parsed.cap}`;
-    let res = await fetch(urlACF, { signal: controller.signal, headers: { Accept: 'application/json' } });
-    
-    if (res.ok) {
-      const data = await res.json();
-      if (data.verses && data.verses.length > 0) {
-        let versiculos = data.verses;
-        if (parsed.vIni) {
-          versiculos = versiculos.filter(v => v.number >= parsed.vIni && v.number <= (parsed.vFim || parsed.vIni));
-        }
-        if (versiculos.length > 0) {
-          return versiculos.map(v => `${v.number}. ${v.text.trim()}`).join('\n');
-        }
-      }
-    }
-
-    // 2ª Tentativa Contingência: Bible API padrão (bpm)
     const urlFallback = `https://bible-api.com/${encodeURIComponent(parsed.nomePT + ' ' + parsed.cap + (parsed.vIni ? ':' + parsed.vIni + (parsed.vFim ? '-' + parsed.vFim : '') : ''))}?translation=bpm`;
-    res = await fetch(urlFallback, { signal: controller.signal, headers: { Accept: 'application/json' } });
-    
+    const res = await fetch(urlFallback, { signal: controller.signal, headers: { Accept: 'application/json' } });
     if (res.ok) {
       const data = await res.json();
       if (data.text?.trim()) return data.text.trim();
     }
-
-    throw new Error("HTTP 404 / Passagem não encontrada");
+    throw new Error("Não foi possível encontrar a passagem");
   } finally {
     clearTimeout(timeout);
   }
@@ -1145,7 +1119,6 @@ function dividirReferencia(ref) {
 
   return pedacos.map((parte, i) => {
     if (i === 0) return parte;
-    // Se for formato "cap:ver" ou apenas "ver"
     if (/^\d+:\d+/.test(parte)) return `${parsed.livroIngles} ${parte}`;
     if (/^\d+/.test(parte)) return `${parsed.livroIngles} ${parsed.cap}:${parte}`;
     return parte;
