@@ -1,20 +1,18 @@
 <!DOCTYPE html>
+
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ofício Diário - Com leituras do LCR (2026–2027)</title>
-
-  <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#7a1c1c">
-  <link rel="apple-touch-icon" href="icon-512.png">
-
-  <!-- Fontes de alta legibilidade para texto devocional longo -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Ofício Diário - Com leituras do LCR (2026–2027)</title>
+<link href="manifest.json" rel="manifest"/>
+<meta content="#7a1c1c" name="theme-color"/>
+<link href="icon-512.png" rel="apple-touch-icon"/>
+<!-- Fontes de alta legibilidade para texto devocional longo -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Lora:ital,wght@0,400;0,600;1,400;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js')
@@ -23,8 +21,7 @@
       });
     }
   </script>
-
-  <style>
+<style>
     :root {
       --bg-main: #fcfaf7;
       --bg-card: #ffffff;
@@ -380,345 +377,239 @@
 </head>
 <body>
 <div id="stuffing">
-<div class="reader-progress" id="reader-progress" aria-hidden="true"></div>
+<div aria-hidden="true" class="reader-progress" id="reader-progress"></div>
 <div class="reader-top"><a class="reader-brand" href="index.html">Ofício Diário</a><a class="reader-back" href="index.html">Voltar ao início</a></div>
-<section class="reader-hero" aria-label="Começar oração"><div class="reader-eyebrow">Liturgia e oração</div><h2>Um tempo de oração e leitura</h2><p>Escolha o dia, prepare o coração e acompanhe a oração no seu ritmo.</p><a class="reader-start" id="reader-start" href="#inicio-oracao">Iniciar oração</a></section>
-<div class="reader-tools"><div class="reader-tool-group"><span>Leitura</span><button type="button" id="reader-smaller" aria-label="Diminuir tamanho do texto">A−</button><button type="button" id="reader-larger" aria-label="Aumentar tamanho do texto">A+</button><button type="button" id="reader-night" aria-pressed="false">Modo noturno</button></div><div class="reader-date-nav"><button type="button" id="reader-prev">Dia anterior</button><button type="button" id="reader-today">Hoje</button><button type="button" id="reader-next">Próximo dia</button></div></div>
-
+<section aria-label="Começar oração" class="reader-hero"><div class="reader-eyebrow">Liturgia e oração</div><h2>Um tempo diante de Deus</h2><p>Respire. Recolha o coração. Comece quando estiver pronto.</p><a class="reader-start" href="#pausa-inicial" id="reader-start">Entrar em oração</a></section>
+<div class="reader-tools"><div class="reader-tool-group"><span>Leitura</span><button aria-label="Diminuir tamanho do texto" id="reader-smaller" type="button">A−</button><button aria-label="Aumentar tamanho do texto" id="reader-larger" type="button">A+</button><button aria-pressed="false" id="reader-night" type="button">Modo noturno</button></div><div class="reader-date-nav"><button id="reader-prev" type="button">Dia anterior</button><button id="reader-today" type="button">Hoje</button><button id="reader-next" type="button">Próximo dia</button></div></div>
 <div class="seletor-data">
-  <label for="test-date" class="blue-label">Selecionar data (2026–2027): </label>
-  <input type="date" id="test-date" onchange="testarData(this.value)">
+<label class="blue-label" for="test-date">Selecionar data (2026–2027): </label>
+<input id="test-date" onchange="testarData(this.value)" type="date"/>
 </div>
-
 <div class="subcabecalho-info" id="subcabecalho-info">
   Carregando informações do dia...
 </div>
-
 <!-- Orientação de Leitura e Oração com ID id="msg-orar" em formato expansível -->
-  <details id="msg-orar">
-    <summary>
-      Antes de começar: O que significa orar?
-    </summary>
-    <div style="margin-top: 12px;">
-      <p>
-        Não precisamos encontrar palavras perfeitas para falar com Deus. Podemos chegar como estamos: alegres, cansados, preocupados ou agradecidos. Deus nos acolhe e nos ouve.
-      </p>
-      <p>
-        Neste ofício, oramos com os Salmos, as Escrituras, o <strong>Pai Nosso</strong> e o <strong>Credo Apostólico</strong>. Esses textos fazem parte da tradição da Igreja e podem ser lidos com atenção à fé, à história, aos gêneros literários e aos contextos em que foram escritos.
-      </p>
-      <p style="margin-bottom: 0;">
-        Ore sem pressa. Mesmo quando estamos sozinhos, fazemos parte de uma comunidade de fé. Leia em voz alta, acompanhe em silêncio ou faça pequenas pausas quando precisar.
-      </p>
-    </div>
-  </details>
-
-  <details class="reader-index" id="reader-index"><summary>Índice da oração — toque para navegar</summary><nav aria-label="Etapas da oração">
+<details id="msg-orar">
+<summary>Silêncio diante de Deus</summary>
+<div style="margin-top: 12px;">
+<p>Respira e permanece em silêncio diante de Deus. Vem como estás; ele conhece teu coração.</p>
+<p>Ora com os Salmos, escuta as Escrituras e apresenta a Deus tua vida e teu próximo.</p>
+<p style="margin-bottom: 0;">Lê devagar. Guarda silêncio sempre que precisares.</p>
+</div>
+</details>
+<details class="reader-index" id="reader-index"><summary>Índice da oração — toque para navegar</summary><nav aria-label="Etapas da oração">
 <a href="#inicio-oracao">Início</a><a href="#sec-abertura">Abertura</a><a href="#sec-confissao">Confissão</a><a href="#sec-cantico">Cântico</a><a href="#sec-salmos">Salmos</a><a href="#sec-leituras">Leituras</a><a href="#sec-credo">Credo</a><a href="#sec-oracoes">Orações</a><a href="#sec-encerramento">Encerramento</a>
 </nav></details>
 <div id="conteudo-domingo" style="display: none;">
-  <div class="card-domingo" id="inicio-domingo">
-    <h2>Dia do Senhor (Domingo)</h2>
-    
-    <p class="red" id="domingo-festa-nome" style="font-size: 1.1em;"></p>
-
-    <p><strong>Alegrai-vos! Hoje é o Dia da Ressurreição.</strong></p>
-    
-    <p>Na tradição cristã e na IECLB, o Domingo é o dia da celebração comunitária, dia em que a comunidade celebra a vitória de Cristo sobre a morte. É o momento em que nos reunimos como corpo de Cristo para ouvir a Palavra anunciada e celebrar o Sacramento da Santa Ceia na comunhão dos irmãos e irmãs.</p>
-    <p><em>"Pois onde estiverem dois ou três reunidos em meu nome, ali estou eu no meio deles." (Mateus 18:20)</em></p>
-    <p>As leituras diárias do Lecionário Comum Revisado nos preparam de segunda a sábado. No domingo, somos convidados e convidadas a participar do <strong>Culto Comunitário</strong> em nossa comunidade local.</p>
-    
-    <hr>
-
-    <h2>Tempo de reflexão e descanso</h2>
-    <p>
-      Quer você já tenha participado do culto hoje ou ainda esteja se preparando para ir, o Domingo é um dia de desaceleração. Para quem celebra a <strong>Santa Ceia</strong>, no sacramento recebemos verdadeiramente o corpo e o sangue de Jesus para o perdão dos pecados, o fortalecimento da fé e a renovação da esperança.
-    </p>    
-
-    <p class="red"><strong>Desejamos um abençoado Domingo e um culto fraterno em sua Comunidade!</strong></p>
-
-    <hr>
-
-    <p><strong>LCI 503 — Quem só em Deus, o Pai, confia</strong></p>
-
-    <div class="video-container">
-      <iframe 
-        src="https://www.youtube.com/embed/4I41k8TUPDo" 
-        title="LCI 503 - Quem só em Deus, o Pai, confia" 
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-        allowfullscreen>
-      </iframe>
-    </div>
-
-    <p style="margin-top: 10px;">
-      <a href="https://www.youtube.com/watch?v=4I41k8TUPDo" target="_blank" rel="noopener">
-        <strong>Ouvir no YouTube: LCI 503 - Quem só em Deus, o Pai, confia</strong>
-      </a>
-    </p>
-  </div>
+<div class="card-domingo" id="inicio-domingo">
+<h2>Dia do Senhor (Domingo)</h2>
+<p class="red" id="domingo-festa-nome" style="font-size: 1.1em;"></p>
+<p>O Domingo é o dia da ressurreição do Senhor.</p>
+<p>No Domingo, a Igreja se reúne para ouvir a Palavra, celebrar a ressurreição de Cristo e participar da comunhão.</p>
+<p>“Onde dois ou três estiverem reunidos em meu nome, ali estou eu no meio deles.” (Mateus 18:20)</p>
+<p>Durante a semana, as leituras do Lecionário nos acompanham; no Domingo, a Igreja se reúne para o culto.</p>
+<hr/>
+<h2>Tempo de reflexão e descanso</h2>
+<p>Guarda este dia para o descanso, a oração e a comunhão. Na Ceia do Senhor, Cristo fortalece a fé e renova a esperança.</p>
+<p class="red"><strong>Que o Senhor te conceda um Domingo santo e repousante.</strong></p>
+<hr/>
+<p><strong>LCI 503 — Quem só em Deus, o Pai, confia</strong></p>
+<div class="video-container">
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" src="https://www.youtube.com/embed/4I41k8TUPDo" title="LCI 503 - Quem só em Deus, o Pai, confia">
+</iframe>
 </div>
-
+<p style="margin-top: 10px;">
+<a href="https://www.youtube.com/watch?v=4I41k8TUPDo" rel="noopener" target="_blank">
+<strong>Ouvir no YouTube: LCI 503 - Quem só em Deus, o Pai, confia</strong>
+</a>
+</p>
+</div>
+</div>
 <div id="conteudo-semana">
-  <h1 id="inicio-oracao">Ofício Diário</h1>
-
-  <p class="red"><em>Todos juntos</em></p>
-  <p>
-    Em nome do Pai, do Filho e do Espírito Santo.<br>
-    <strong>Amém.</strong>
-  </p>
-
-  <!-- Orientação Fluida e Dinâmica -->
-  <p class="red" style="font-style: italic; margin-top: 15px; margin-bottom: 8px;">
-    Sinta-se à vontade para cantar acompanhando o áudio abaixo ou, se preferir, vá direto para a seção Abertura:
-  </p>
-
-  <audio controls preload="metadata">
-    <source src="deustrino.mp3" type="audio/mpeg">
+<h1 id="inicio-oracao">Ofício Diário</h1>
+<section id="pausa-inicial" style="text-align:center; padding:28px 20px; margin:12px 0 30px; background:var(--accent-bg); border:1px solid var(--border-color); border-radius:var(--radius);">
+<p class="red" style="margin-bottom:10px;"><em>Silêncio e oração pessoal</em></p>
+<p style="margin-bottom:12px;">Aquieta-te diante de Deus. Respira, lembra-te de sua misericórdia e apresenta-lhe em silêncio o que trazes no coração.</p>
+<p style="font-style:italic; color:var(--text-muted); margin-bottom:0;">Permanece em silêncio. Quando estiveres pronto, começa a oração.</p>
+</section>
+<p class="red"><em>Todos juntos</em></p>
+<p>
+    Em nome do Pai, do Filho e do Espírito Santo.<br/>
+<strong>Amém.</strong>
+</p>
+<!-- Orientação Fluida e Dinâmica -->
+<p class="red" style="font-style: italic; margin-top: 15px; margin-bottom: 8px;">Cante com o áudio ou siga diretamente para a Abertura.</p>
+<audio controls="" preload="metadata">
+<source src="deustrino.mp3" type="audio/mpeg"/>
     Seu navegador não suporta o elemento de áudio.
   </audio>
-
-  <!-- Hino de Invocação (LCI 003 - Deus Trino) -->
-  <div style="background-color: var(--accent-bg); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 18px 20px; margin: 20px 0;">
-    <p class="blue-label" style="margin-top: 0; margin-bottom: 5px;">
+<!-- Hino de Invocação (LCI 003 - Deus Trino) -->
+<div style="background-color: var(--accent-bg); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 18px 20px; margin: 20px 0;">
+<p class="blue-label" style="margin-top: 0; margin-bottom: 5px;">
       LCI 003 — Deus Trino
     </p>
-    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px; font-style: italic;">
-      <strong>Letra e Música:</strong> Paullo Roberto (1994) | <strong>Uso Litúrgico:</strong> Acolhida e Invocação
+<p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px; font-style: italic;">
+<strong>Letra e Música:</strong> Paullo Roberto (1994) | <strong>Uso Litúrgico:</strong> Acolhida e Invocação
     </p>
-
-    <p style="line-height: 1.6; margin-bottom: 0;">
-      //: Em nome do Pai,<br>
-      e do Filho,<br>
-      e do Espírito Santo,<br>
-      estamos aqui. ://<br><br>
-      Para louvar e agradecer,<br>
-      bendizer e adorar,<br>
-      estamos aqui, Senhor,<br>
-      ao teu dispor.<br><br>
-      Para louvar e agradecer,<br>
-      bendizer e adorar,<br>
-      te aclamar,<br>
+<p style="line-height: 1.6; margin-bottom: 0;">
+      //: Em nome do Pai,<br/>
+      e do Filho,<br/>
+      e do Espírito Santo,<br/>
+      estamos aqui. ://<br/><br/>
+      Para louvar e agradecer,<br/>
+      bendizer e adorar,<br/>
+      estamos aqui, Senhor,<br/>
+      ao teu dispor.<br/><br/>
+      Para louvar e agradecer,<br/>
+      bendizer e adorar,<br/>
+      te aclamar,<br/>
       Deus trino de amor.
     </p>
-  </div>
-  
-  <h1 id="sec-abertura">Abertura</h1>
-
-  <h2>Orações Iniciais</h2>
-
-  <p class="red"><em>Dirigente</em></p>
-  <p>Senhor, abre os meus lábios.</p>
-
-  <p class="red"><em>Resposta</em></p>
-  <p>E a minha boca anunciará o teu louvor.</p>
-
-  <p class="red"><em>Dirigente</em></p>
-  <p>Ó Deus, vem em meu auxílio.</p>
-
-  <p class="red"><em>Resposta</em></p>
-  <p>Senhor, apressa-te em socorrer-me.</p>
-
-  <p class="red"><em>Todos juntos</em></p>
-  <p>
-  Glória ao Pai, ao Filho e ao Espírito Santo:<br>
+</div>
+<h1 id="sec-abertura">Abertura</h1>
+<h2>Orações Iniciais</h2>
+<p class="red"><em>Dirigente</em></p>
+<p>Senhor, abre os meus lábios.</p>
+<p class="red"><em>Resposta</em></p>
+<p>E a minha boca anunciará o teu louvor.</p>
+<p class="red"><em>Dirigente</em></p>
+<p>Ó Deus, vem em meu auxílio.</p>
+<p class="red"><em>Resposta</em></p>
+<p>Senhor, apressa-te em socorrer-me.</p>
+<p class="red"><em>Todos juntos</em></p>
+<p>
+  Glória ao Pai, ao Filho e ao Espírito Santo:<br/>
   como era no princípio, agora e sempre. Amém.
   </p>
-
-  <h1 id="sec-confissao">Confissão de Pecados</h1>
-
-  <p class="red"><em>Dirigente</em></p>
-  <p>Coloquemos diante de Deus, nosso Pai, aquilo que pesa em nosso coração e confessemos os nossos pecados.</p>
-
-  <p class="red"><em>Momento de silêncio para reflexão pessoal.</em></p>
-
-  <p class="red"><em>Todos juntos, ajoelhados ou curvados:</em></p>
-  <p>
-    Senhor Deus, aqui estamos diante de ti. Tu conheces nossa vida, nossas preocupações e aquilo que guardamos em silêncio. Nem sempre fazemos o que é certo. Às vezes ferimos quem amamos, pensamos apenas em nós mesmos e deixamos de ajudar quem precisa. Perdoa-nos, Senhor. Não queremos esconder nossas falhas de ti. Confiamos em tua misericórdia e no perdão que recebemos por Jesus Cristo. Renova nossa fé e ensina-nos a viver de maneira diferente. Amém.
-  </p>
-
-  <!-- Anúncio do Perdão da Graça de Deus -->
-  <p class="red"><em>Anúncio da Graça</em></p>
-  <p>
-    Deus, o Pai celestial, teve misericórdia de nós e entregou o seu Filho único à morte por nós, perdoando todos os nossos pecados. A quem crê no seu nome, ele dá o poder de se tornarem filhos e filhas de Deus e concede o Espírito Santo. Amém.
-  </p>
-  
-  <h1 id="sec-cantico">Cântico Bíblico do Dia</h1>
-
-  <div id="cantico-diario">
-    <p class="red">Carregando cântico...</p>
-  </div>
-
-  <!-- SEÇÃO: SALMOS -->
-  <h1 id="sec-salmos">Salmos</h1>
-
-  <p class="red" style="font-style: italic;">
-    Os Salmos reúnem poemas, cânticos e orações de diferentes épocas. Vamos lê-los com atenção e liberdade.
-  </p>
-
-  <p class="red"><em>Oração antes do Salmo</em></p>
-  <p>
-    Senhor Deus, dá-nos serenidade para ler este Salmo com atenção. Ajuda-nos a perceber as experiências, perguntas e esperanças presentes em suas palavras e a refletir sobre elas com sinceridade. Amém.
-  </p>
-
-  <div id="container-salmo-rcl">
-    <p class="red">Carregando Salmo...</p>
-  </div>
-
-  <p class="red"><em>Doxologia (Conclusão do Salmo)</em></p>
-  <p>
-    Glória ao Pai, ao Filho e ao Espírito Santo:<br>
+<p class="red"><em>Oração de entrega</em></p>
+<p>Pai celestial, dou-te graças por Jesus Cristo e por me guardares até esta hora. Guarda-me do pecado e do mal; guia meus pensamentos, palavras e obras. Em tuas mãos entrego meu corpo, minha alma e tudo o que tenho. Fica comigo e concede-me tua paz. Amém.</p>
+<h1 id="sec-confissao">Confissão de Pecados</h1>
+<p class="red"><em>Dirigente</em></p>
+<p>Confessemos nossos pecados diante de Deus, que é santo e rico em misericórdia.</p>
+<p class="red"><em>Momento de silêncio para reflexão pessoal.</em></p>
+<p class="red"><em>Todos juntos, ajoelhados ou curvados:</em></p>
+<p>Deus misericordioso, confesso que pequei em pensamentos, palavras e ações; deixei de fazer o bem e não amei como deveria. Tem piedade de mim por Jesus Cristo. Perdoa meus pecados, renova meu coração e guia-me pelo teu Espírito no caminho do amor. Amém.</p>
+<!-- Anúncio do Perdão da Graça de Deus -->
+<p class="red"><em>Anúncio da Graça</em></p>
+<p>Ouvi a boa-nova: em Jesus Cristo, Deus nos reconcilia consigo. Cristo morreu e ressuscitou; nele há perdão, vida e paz. Recebe esta promessa com fé: a graça de Deus é maior que o nosso pecado. Amém.</p>
+<h1 id="sec-cantico">Cântico Bíblico do Dia</h1>
+<div id="cantico-diario">
+<p class="red">Carregando cântico...</p>
+</div>
+<!-- SEÇÃO: SALMOS -->
+<h1 id="sec-salmos">Salmos</h1>
+<p class="red" style="font-style: italic;"></p>
+<p class="red"><em>Oração antes do Salmo</em></p>
+<p>Senhor, abre meu coração à tua Palavra. Ensina-me a confiar, agradecer, arrepender-me e pedir. Guia-me em teus caminhos. Amém.</p>
+<div id="container-salmo-rcl">
+<p class="red">Carregando Salmo...</p>
+</div>
+<p class="red"><em>Doxologia (Conclusão do Salmo)</em></p>
+<p>
+    Glória ao Pai, ao Filho e ao Espírito Santo:<br/>
     como era no princípio, agora e sempre. Amém.
   </p>
-
-  <p class="red"><em>Oração após o Salmo</em></p>
-  <p>
-    Senhor Jesus, acompanha-nos em nossa caminhada. Que esta leitura nos convide a pensar, a reconhecer a experiência de outras pessoas e a cuidar melhor de quem está ao nosso lado. Amém.
-  </p>
-
-  <!-- TRANSIÇÃO E LEITURAS -->
-  <hr style="border: none; border-top: 1px dashed var(--primary); margin: 32px 0;">
-
-  <h1 id="sec-leituras">Leituras das Escrituras</h1>
-
-  <p class="red" style="font-style: italic;">
-    Escutemos agora as leituras das Escrituras.
-  </p>
-
-  <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: -5px; margin-bottom: 12px;">
-    <em>* Seleção de leituras baseada na 
-      <a href="https://lectionary.library.vanderbilt.edu/" target="_blank" rel="noopener">
+<p class="red"><em>Oração após o Salmo</em></p>
+<p>Senhor Jesus, guarda tua Palavra em meu coração. Fortalece minha fé e ensina-me a servir ao próximo com amor. Amém.</p>
+<!-- TRANSIÇÃO E LEITURAS -->
+<hr style="border: none; border-top: 1px dashed var(--primary); margin: 32px 0;"/>
+<h1 id="sec-leituras">Leituras das Escrituras</h1>
+<p class="red" style="font-style: italic;"></p>
+<p style="font-size: 0.85rem; color: var(--text-muted); margin-top: -5px; margin-bottom: 12px;">
+<em>* Seleção de leituras baseada na 
+      <a href="https://lectionary.library.vanderbilt.edu/" rel="noopener" target="_blank">
         Vanderbilt Divinity Library (RCL Daily Readings)
       </a>.
     </em>
-  </p>
-
-  <p class="red"><em>Oração antes das Leituras</em></p>
-  <p>
-    Senhor Deus, ao nos aproximarmos das Escrituras, dá-nos atenção, humildade e discernimento. Ajuda-nos a compreender esses textos em seus contextos, a reconhecer as perguntas que despertam e a refletir com sinceridade sobre o que significam para nossa fé e nossa vida. Que possamos ler com liberdade, responsabilidade e amor. Por Jesus Cristo. Amém.
-  </p>
-
-  <p class="red" style="font-style: italic; margin-bottom: 15px;">
-    Após cada leitura, faça uma breve pausa em silêncio.
-  </p>
-
-  <div id="container-leituras">
-    <p class="red">Carregando leituras...</p>
-  </div>
-
-  <p class="red"><em>Oração de Ação de Graças após as Leituras</em></p>
-  <p>
-    Senhor, agradecemos por este momento de leitura e reflexão. Ajuda-nos a continuar aprendendo, a fazer perguntas com honestidade e a tratar as pessoas com respeito e amor. Amém.
-  </p>
-
-  <h1 id="sec-credo">O Credo Apostólico</h1>
-
-  <p class="red"><em>Todos em pé</em></p>
-  <p>
+</p>
+<p class="red"><em>Oração antes das Leituras</em></p>
+<p>Deus da verdade, abre-me às Escrituras. Dá-me teu Espírito, revela-me tua graça em Cristo e ensina-me a viver segundo tua Palavra. Amém.</p>
+<p class="red" style="font-style: italic; margin-bottom: 15px;"></p>
+<div id="container-leituras">
+<p class="red">Carregando leituras...</p>
+</div>
+<p class="red"><em>Oração de Ação de Graças após as Leituras</em></p>
+<p>Graças te dou, Senhor, por tua Palavra. Ilumina meus passos, firma-me em Cristo e faze-me fiel no serviço de hoje. Amém.</p>
+<h1 id="sec-credo">O Credo Apostólico</h1>
+<p class="red"><em>Todos em pé</em></p>
+<p>
   Creio em Deus, Pai todo-poderoso,
   <span class="indent">Criador do céu e da terra.</span>
   E em Jesus Cristo, seu Filho unigênito, nosso Senhor,
   <span class="indent">o qual foi concebido pelo Espírito Santo,</span>
-  <span class="indent2">nasceu da virgem Maria,</span>
-  <span class="indent">padeceu sob o poder de Pôncio Pilatos,</span>
-  <span class="indent2">foi crucificado, morto e sepultado,</span>
-  <span class="indent">desceu ao mundo dos mortos,</span>
-  <span class="indent">ressuscitou no terceiro dia,</span>
-  <span class="indent">subiu ao céu,</span>
-  <span class="indent2">e está sentado à direita de Deus Pai, todo-poderoso,</span>
-  <span class="indent">de onde virá para julgar os vivos e os mortos.</span>
+<span class="indent2">nasceu da virgem Maria,</span>
+<span class="indent">padeceu sob o poder de Pôncio Pilatos,</span>
+<span class="indent2">foi crucificado, morto e sepultado,</span>
+<span class="indent">desceu ao mundo dos mortos,</span>
+<span class="indent">ressuscitou no terceiro dia,</span>
+<span class="indent">subiu ao céu,</span>
+<span class="indent2">e está sentado à direita de Deus Pai, todo-poderoso,</span>
+<span class="indent">de onde virá para julgar os vivos e os mortos.</span>
   Creio no Espírito Santo,
   <span class="indent">na santa Igreja cristã,</span>
-  <span class="indent">a comunhão dos santos,</span>
-  <span class="indent">na remissão dos pecados,</span>
-  <span class="indent">na ressurreição do corpo,</span>
-  <span class="indent">e na vida eterna. Amém.</span>
-  </p>
-
-  <h1 id="sec-oracoes">As Orações</h1>
-
-  <p class="red"><em>Dirigente</em></p>
-  <p>O Senhor seja convosco.</p>
-
-  <p class="red"><em>Resposta</em></p>
-  <p>E com o teu espírito.</p>
-
-  <p class="red"><em>Dirigente</em></p>
-  <p>Oremos.</p>
-
-  <h2>Pai Nosso</h2>
-  <p>
-  Pai nosso que estás nos céus,<br>
-  <span class="indent">santificado seja o teu nome,</span>
-  <span class="indent">venha o teu reino,</span>
-  <span class="indent">seja feita a tua vontade,</span>
-  <span class="indent2">assim na terra como no céu.</span>
+<span class="indent">a comunhão dos santos,</span>
+<span class="indent">na remissão dos pecados,</span>
+<span class="indent">na ressurreição do corpo,</span>
+<span class="indent">e na vida eterna. Amém.</span>
+</p>
+<h1 id="sec-oracoes">As Orações</h1>
+<p class="red"><em>Dirigente</em></p>
+<p>O Senhor seja convosco.</p>
+<p class="red"><em>Resposta</em></p>
+<p>E com o teu espírito.</p>
+<p class="red"><em>Dirigente</em></p>
+<p>Oremos.</p>
+<h2>Pai Nosso</h2>
+<p>
+  Pai nosso que estás nos céus,<br/>
+<span class="indent">santificado seja o teu nome,</span>
+<span class="indent">venha o teu reino,</span>
+<span class="indent">seja feita a tua vontade,</span>
+<span class="indent2">assim na terra como no céu.</span>
   O pão nosso de cada dia nos dá hoje.
   <span class="indent">Perdoa-nos as nossas dívidas</span>
-  <span class="indent">assim como nós também perdoamos</span>
-  <span class="indent3">aos nossos devedores.</span>
+<span class="indent">assim como nós também perdoamos</span>
+<span class="indent3">aos nossos devedores.</span>
   E não nos deixes cair em tentação,
   <span class="indent">mas livra-nos do mal.</span>
-  Pois teu é o reino, o poder<br>
-  <span class="indent">e a glória para sempre. Amém.</span>
-  </p>
-
-  <h2>Orações de Petição</h2>
-
-  <p class="red"><em>Pela Igreja</em></p>
-  <p>Senhor, obrigado pelas pessoas com quem partilhamos a fé. Cuida da tua Igreja e, de modo especial, da Igreja Evangélica de Confissão Luterana no Brasil. Sustenta quem anuncia tua Palavra, quem serve nas comunidades e quem se sente distante ou esquecido. Ensina-nos a acolher sem julgar, a ouvir com atenção e a viver o Evangelho também fora do templo. Por Jesus Cristo. Amém.</p>
-
-  <p class="red"><em>Pela Justiça e Paz</em></p>
-  <p>Deus de justiça e paz, vemos notícias de guerras, violência e famílias que perderam tudo. Às vezes nos sentimos pequenos diante de tanto sofrimento. Guia quem governa e toma decisões. Protege quem vive com medo e quem sofre injustiça. Mostra-nos o bem que podemos fazer onde estamos. Por Jesus Cristo. Amém.</p>
-
-  <p class="red"><em>Pelos Aflitos e Necessitados</em></p>
-  <p>Senhor, lembra-te de quem hoje acordou preocupado, de quem não sabe como pagar suas contas, de quem espera uma notícia do hospital e de quem sente falta de alguém que já partiu. Cuida também de quem sofre em silêncio e não encontra palavras para pedir ajuda. Dá-nos olhos atentos para perceber a dor dos outros e disposição para ajudar. Por Jesus Cristo. Amém. 
-  </p>
-
-  <!-- SEÇÃO: ORAÇÕES PESSOAIS -->
-  <h2>Orações Pessoais</h2>
-
-  <p class="red" style="font-style: italic;">
-    Agora é seu momento de falar com Deus com suas próprias palavras.
-  </p>
-
-  <p class="red" style="font-style: italic;">
-    Você pode agradecer, pedir ajuda, falar de alguém que ama ou simplesmente ficar em silêncio.
-  </p>
-
-  <p class="red"><em>Momento de oração silenciosa ou espontânea:</em></p>
-  <p>
-    Apresente a Deus o que está em seu coração. Não há pressa.
-  </p>
-
-  <p class="red" style="font-style: italic; margin-top: 15px;">
+  Pois teu é o reino, o poder<br/>
+<span class="indent">e a glória para sempre. Amém.</span>
+</p>
+<h2>Orações de Petição</h2>
+<p class="red"><em>Pela Igreja</em></p>
+<p>Senhor Jesus Cristo, Cabeça da Igreja, guarda teu povo na verdade e na unidade. Sustenta quem anuncia tua Palavra e serve à tua comunidade. Consola os fracos, busca os que se perderam e faze-nos testemunhas de teu amor. Amém.</p>
+<p class="red"><em>Pela Justiça e Paz</em></p>
+<p>Deus de justiça e paz, concede sabedoria às autoridades. Protege os perseguidos, os que sofrem violência e os que vivem com medo. Afasta de nós o ódio e ensina-nos a buscar a paz e o bem comum. Por Cristo, nosso Senhor. Amém.</p>
+<p class="red"><em>Pelos Aflitos e Necessitados</em></p>
+<p>Pai de misericórdia, lembra-te dos enfermos, enlutados, pobres e solitários. Sê força para quem sofre e esperança para quem está abatido. Mostra-me quem precisa de cuidado e torna-me pronto a servir. Por Cristo. Amém.</p>
+<!-- SEÇÃO: ORAÇÕES PESSOAIS -->
+<h2>Orações Pessoais</h2>
+<p class="red" style="font-style: italic;">Apresenta agora, em poucas palavras, o que trazes diante de Deus.</p>
+<p class="red" style="font-style: italic;">Lembra uma palavra das Escrituras. Confessa, agradece, pede e intercede.</p>
+<p class="red"><em>Momento de oração silenciosa ou espontânea:</em></p>
+<p>Entrega a Deus tuas necessidades e as de teu próximo. Se faltarem palavras, permanece em silêncio ou repete: “Senhor, tem misericórdia”.</p>
+<p class="red" style="font-style: italic; margin-top: 15px;">
     Quando desejar continuar, você pode dizer: <strong>“E a ti, ó Deus, rendemos graças...”</strong>
-  </p>
-  
-  <h2>Ação de Graças</h2>
-  <p>
-    ...pela vida que recebemos, pelo alimento de hoje e por quem caminha ao nosso lado. Obrigado também por nos sustentares nos dias em que tudo parece difícil. Que a gratidão se transforme em cuidado por quem precisa. Por Jesus Cristo. Amém.
-  </p>
-
-  <h1 id="sec-encerramento">Encerramento</h1>
-
-  <h2>Bênção Final</h2>
-  <p class="red"><em>Dirigente</em></p>
-  <p>
-  O Senhor nos abençoe e nos guarde.<br>
-  O Senhor faça resplandecer o seu rosto sobre nós e tenha misericórdia de nós.<br>
-  O Senhor sobre nós levante o seu rosto e nos dê a paz.<br>
+</p>
+<h2>Ação de Graças</h2>
+<p>Pai celestial, dou-te graças pela vida, pelo alimento, pelo trabalho, pelo descanso e por aqueles que me acompanham. Acima de tudo, agradeço-te por Jesus Cristo e pelo perdão que nele recebo. Guarda-me em tua graça e faze-me usar teus dons para o bem. Amém.</p>
+<h1 id="sec-encerramento">Encerramento</h1>
+<h2>Bênção Final</h2>
+<p class="red"><em>Dirigente</em></p>
+<p>
+  O Senhor nos abençoe e nos guarde.<br/>
+  O Senhor faça resplandecer o seu rosto sobre nós e tenha misericórdia de nós.<br/>
+  O Senhor sobre nós levante o seu rosto e nos dê a paz.<br/>
   Em nome do Pai, do Filho e do Espírito Santo. Amém.
   </p>
-<div class="reader-finish"><p>Você chegou ao fim do Ofício. Que a paz de Deus acompanhe o seu dia.</p><a href="index.html" class="reader-start">Voltar à página inicial</a></div>
+<div class="reader-finish"><p>Vai em paz. O Senhor te guarda e te acompanha.</p><a class="reader-start" href="index.html">Voltar à página inicial</a></div>
 </div>
-
 <footer>
-  <p>Organizado e mantido com carinho por Daniel Augusto Ribeiro</p>
-  <p style="margin-top: 4px; font-style: italic;">Oferecido gratuitamente para o fortalecimento da vida de oração.</p>
+<p>Organizado e mantido com carinho por Daniel Augusto Ribeiro</p>
+<p style="margin-top: 4px; font-style: italic;">Oferecido gratuitamente para o fortalecimento da vida de oração.</p>
 </footer>
-
 </div>
 <a class="reader-floating" href="#reader-index">Índice da oração</a>
-
 <script>
 // Lecionário Comum Revisado: 26/11/2026 a 25/11/2027.
 const LEITURAS_ANO_B = {
@@ -1171,7 +1062,7 @@ function traduzirReferencia(ref) {
   return ref;
 }
 
-const BIBLE_API = 'https://bible-api.com/';
+const BIBLE_API = 'https://bible-api.com/';\n// Tradução portuguesa atualmente disponível na Bible API: Bíblia Portuguesa Mundial (bpm).
 const CACHE_BIBLIA = new Map();
 
 function escaparHTML(valor) {
@@ -1187,7 +1078,7 @@ function dividirReferencia(ref) {
 async function buscarParteBiblica(ref) {
   // Purify reference for API lookup (strip out sub-verse letters like 5a/5b)
   const refLimpa = ref.replace(/([0-9]+)[a-z]/gi, '$1');
-  const url = BIBLE_API + encodeURIComponent(refLimpa) + '?translation=almeida';
+  const url = BIBLE_API + encodeURIComponent(refLimpa) + '?translation=bpm';
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 8000);
   
@@ -1213,7 +1104,7 @@ async function buscarTextoBiblico(referencia) {
       return { texto: textos.join('\n\n') };
     } catch (err) {
       console.warn('Falha ao buscar passagem:', referencia, err);
-      return { erro: 'O texto não pôde ser carregado via API externa (possível bloqueio CORS ou conexão indisponível).' };
+      return { erro: 'Não foi possível carregar esta passagem da Bible API. Verifique a conexão e tente novamente. Detalhe: ' + (err?.message || 'erro desconhecido') };
     }
   })();
   
