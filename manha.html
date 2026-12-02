@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"/>
@@ -1205,13 +1204,21 @@ async function carregarLiturgiaParaData(dataAlvo) {
     destino.textContent = 'Carregando leituras...';
     wrapper.append(destino);
     
-    const [textoSalmo, textoAT, textoNT] = await Promise.all([
+    const limiteEspera = new Promise(resolve => setTimeout(() => resolve({
+      erro: 'A consulta demorou demais. Verifique a conexão ou abra a leitura pelo link externo.'
+    }), 12000));
+    const leiturasPromise = Promise.all([
       buscarTextoBiblico(refSalmo),
       buscarTextoBiblico(refAT),
       buscarTextoBiblico(refNT)
     ]);
+    const [textoSalmo, textoAT, textoNT] = await Promise.race([
+      leiturasPromise,
+      limiteEspera.then(erro => [erro, erro, erro])
+    ]);
     
-    if (consulta !== ultimaConsulta || wrapper.querySelector('select')?.value !== opcao) return;
+    const seletorOpcao = wrapper.querySelector('select');
+    if (consulta !== ultimaConsulta || (seletorOpcao && seletorOpcao.value !== opcao)) return;
     
     salmo.innerHTML = renderizarPassagem(refSalmo, textoSalmo);
     destino.innerHTML = '<h2>Primeira Leitura</h2>' + renderizarPassagem(refAT, textoAT) + '<h2>Segunda Leitura</h2>' + renderizarPassagem(refNT, textoNT);
