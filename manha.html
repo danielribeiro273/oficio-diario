@@ -518,7 +518,7 @@
 <em>* Seleção de leituras baseada na 
       <a href="https://lectionary.library.vanderbilt.edu/" rel="noopener" target="_blank">
         Vanderbilt Divinity Library (RCL Daily Readings)
-      </a>.
+      </a>. Versão Bíblica: Almeida Corrigida Fiel (ACF).
     </em>
 </p>
 <p class="red"><em>Oração antes das Leituras</em></p>
@@ -1036,71 +1036,120 @@ const canticosSemana = {
   6: { titulo: "Cântico de Sábado: Cântico do Cordeiro (Apocalipse 15:3–4)", texto: "Grandes e maravilhosas são as tuas obras, Senhor Deus Todo-Poderoso!<br>Justos e verdadeiros são os teus caminhos, ó Rei dos santos.<br>Quem te não temerá, ó Senhor, e não magnificará o teu nome?<br>Porque só tu és santo; por isso todas as nações virão e se prostrarão diante de ti, porque os teus juízos são manifestos." }
 };
 
-const traducaoLivros = {
-  "Genesis": "Gênesis", "Exodus": "Êxodo", "Leviticus": "Levítico", "Numbers": "Números", "Deuteronomy": "Deuteronômio",
-  "Joshua": "Josué", "Judges": "Juízes", "Ruth": "Rute", "1 Samuel": "1 Samuel", "2 Samuel": "2 Samuel",
-  "1 Kings": "1 Reis", "2 Kings": "2 Reis", "1 Chronicles": "1 Crônicas", "2 Chronicles": "2 Crônicas",
-  "Ezra": "Esdras", "Nehemiah": "Neemias", "Esther": "Ester", "Job": "Jó", "Psalm": "Salmos", "Psalms": "Salmos",
-  "Proverbs": "Provérbios", "Ecclesiastes": "Eclesiastes", "Song of Solomon": "Cantares", "Isaiah": "Isaías",
-  "Jeremiah": "Jeremias", "Lamentations": "Lamentações", "Ezekiel": "Ezequiel", "Daniel": "Daniel",
-  "Hosea": "Oséias", "Joel": "Joel", "Amos": "Amós", "Obadiah": "Obadias", "Jonah": "Jonas", "Micah": "Miqueias",
-  "Nahum": "Naum", "Habakkuk": "Habacuque", "Zephaniah": "Sofonias", "Haggai": "Ageu", "Zechariah": "Zacarias", "Malachi": "Malaquias",
-  "Matthew": "Mateus", "Mark": "Marcos", "Luke": "Lucas", "John": "João", "Acts": "Atos", "Romans": "Romanos",
-  "1 Corinthians": "1 Coríntios", "2 Corinthians": "2 Coríntios", "Galatians": "Gálatas", "Ephesians": "Efésios",
-  "Philippians": "Filipenses", "Colossians": "Colossenses", "1 Thessalonians": "1 Tessalonicenses", "2 Thessalonians": "2 Tessalonicenses",
-  "1 Timothy": "1 Timóteo", "2 Timothy": "2 Timóteo", "Titus": "Tito", "Philemon": "Filemom", "Hebrews": "Hebreus",
-  "James": "Tiago", "1 Peter": "1 Pedro", "2 Peter": "2 Pedro", "1 John": "1 João", "2 John": "2 João", "3 John": "3 João",
-  "Jude": "Judas", "Revelation": "Apocalipse", "Wisdom": "Sabedoria"
+// Mapeamento completo dos livros em Inglês para as siglas da API (A Bíblia Digital - Almeida ACF)
+const LIVROS_ABIBLIA = {
+  "Genesis": { abbrev: "gn", nome: "Gênesis" }, "Exodus": { abbrev: "ex", nome: "Êxodo" }, "Leviticus": { abbrev: "lv", nome: "Levítico" },
+  "Numbers": { abbrev: "nm", nome: "Números" }, "Deuteronomy": { abbrev: "dt", nome: "Deuteronômio" }, "Joshua": { abbrev: "js", nome: "Josué" },
+  "Judges": { abbrev: "jz", nome: "Juízes" }, "Ruth": { abbrev: "rt", nome: "Rute" }, "1 Samuel": { abbrev: "1sm", nome: "1 Samuel" },
+  "2 Samuel": { abbrev: "2sm", nome: "2 Samuel" }, "1 Kings": { abbrev: "1rs", nome: "1 Reis" }, "2 Kings": { abbrev: "2rs", nome: "2 Reis" },
+  "1 Chronicles": { abbrev: "1cr", nome: "1 Crônicas" }, "2 Chronicles": { abbrev: "2cr", nome: "2 Crônicas" }, "Ezra": { abbrev: "ezr", nome: "Esdras" },
+  "Nehemiah": { abbrev: "ne", nome: "Neemias" }, "Esther": { abbrev: "et", nome: "Ester" }, "Job": { abbrev: "job", nome: "Jó" },
+  "Psalm": { abbrev: "ps", nome: "Salmos" }, "Psalms": { abbrev: "ps", nome: "Salmos" }, "Proverbs": { abbrev: "pv", nome: "Provérbios" },
+  "Ecclesiastes": { abbrev: "ec", nome: "Eclesiastes" }, "Song of Solomon": { abbrev: "ct", nome: "Cantares" }, "Isaiah": { abbrev: "is", nome: "Isaías" },
+  "Jeremiah": { abbrev: "jr", nome: "Jeremias" }, "Lamentations": { abbrev: "lm", nome: "Lamentações" }, "Ezekiel": { abbrev: "ez", nome: "Ezequiel" },
+  "Daniel": { abbrev: "dn", nome: "Daniel" }, "Hosea": { abbrev: "os", nome: "Oséias" }, "Joel": { abbrev: "jl", nome: "Joel" },
+  "Amos": { abbrev: "am", nome: "Amós" }, "Obadiah": { abbrev: "ob", nome: "Obadias" }, "Jonah": { abbrev: "jn", nome: "Jonas" },
+  "Micah": { abbrev: "mq", nome: "Miqueias" }, "Nahum": { abbrev: "na", nome: "Naum" }, "Habakkuk": { abbrev: "hc", nome: "Habacuque" },
+  "Zephaniah": { abbrev: "sf", nome: "Sofonias" }, "Haggai": { abbrev: "ag", nome: "Ageu" }, "Zechariah": { abbrev: "zc", nome: "Zacarias" },
+  "Malachi": { abbrev: "ml", nome: "Malaquias" }, "Matthew": { abbrev: "mt", nome: "Mateus" }, "Mark": { abbrev: "mc", nome: "Marcos" },
+  "Luke": { abbrev: "lc", nome: "Lucas" }, "John": { abbrev: "jo", nome: "João" }, "Acts": { abbrev: "at", nome: "Atos" },
+  "Romans": { abbrev: "rm", nome: "Romanos" }, "1 Corinthians": { abbrev: "1co", nome: "1 Coríntios" }, "2 Corinthians": { abbrev: "2co", nome: "2 Coríntios" },
+  "Galatians": { abbrev: "gl", nome: "Gálatas" }, "Ephesians": { abbrev: "ef", nome: "Efésios" }, "Philippians": { abbrev: "fp", nome: "Filipenses" },
+  "Colossians": { abbrev: "cl", nome: "Colossenses" }, "1 Thessalonians": { abbrev: "1ts", nome: "1 Tessalonicenses" }, "2 Thessalonians": { abbrev: "2ts", nome: "2 Tessalonicenses" },
+  "1 Timothy": { abbrev: "1tm", nome: "1 Timóteo" }, "2 Timothy": { abbrev: "2tm", nome: "2 Timóteo" }, "Titus": { abbrev: "tt", nome: "Tito" },
+  "Philemon": { abbrev: "fm", nome: "Filemom" }, "Hebrews": { abbrev: "hb", nome: "Hebreus" }, "James": { abbrev: "tg", nome: "Tiago" },
+  "1 Peter": { abbrev: "1pe", nome: "1 Pedro" }, "2 Peter": { abbrev: "2pe", nome: "2 Pedro" }, "1 John": { abbrev: "1jo", nome: "1 João" },
+  "2 John": { abbrev: "2jo", nome: "2 João" }, "3 John": { abbrev: "3jo", nome: "3 João" }, "Jude": { abbrev: "jd", nome: "Judas" },
+  "Revelation": { abbrev: "ap", nome: "Apocalipse" }
 };
 
-function traduzirReferencia(ref) {
-  if (!ref) return '';
-  for (const en of Object.keys(traducaoLivros).sort((a,b)=>b.length-a.length)) {
-    if (ref===en || ref.startsWith(en+' ')) return traducaoLivros[en]+ref.slice(en.length);
-  }
-  return ref;
-}
-
-const BIBLE_API = 'https://bible-api.com/';
-// Tradução portuguesa atualmente disponível na Bible API: Bíblia Portuguesa Mundial (bpm).
 const CACHE_BIBLIA = new Map();
 
 function escaparHTML(valor) {
   return String(valor).replace(/[&<>"']/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 }
 
-function dividirReferencia(ref) {
-  const pedacos=ref.split(/;\s*/).filter(Boolean);
-  const livro=ref.match(/^((?:[1-3] )?[A-Za-z]+(?: of [A-Za-z]+| [A-Za-z]+)*)\s+\d/);
-  return pedacos.map((parte,i)=> i && /^\d/.test(parte) && livro ? livro[1]+' '+parte : parte);
+function parseReferencia(ref) {
+  // Limpa sufixos de versículos como 5a ou 15b
+  const refLimpa = ref.replace(/([0-9]+)[a-z]/gi, '$1').trim();
+  
+  // Extrai nome do livro, capítulo e versículos
+  const match = refLimpa.match(/^((?:[1-3]\s+)?[A-Za-z\s]+?)\s+(\d+)(?::(\d+)(?:-(\d+))?)?/);
+  if (!match) return null;
+  
+  const nomeIngles = match[1].trim();
+  const cap = parseInt(match[2], 10);
+  const vIni = match[3] ? parseInt(match[3], 10) : null;
+  const vFim = match[4] ? parseInt(match[4], 10) : vIni;
+  
+  const infoLivro = LIVROS_ABIBLIA[nomeIngles] || { abbrev: nomeIngles.toLowerCase(), nome: nomeIngles };
+  return { livroIngles: nomeIngles, abbrev: infoLivro.abbrev, nomePT: infoLivro.nome, cap, vIni, vFim, refOriginal: ref };
 }
 
+function traduzirReferencia(ref) {
+  const parsed = parseReferencia(ref);
+  if (!parsed) return ref;
+  let res = `${parsed.nomePT} ${parsed.cap}`;
+  if (parsed.vIni) {
+    res += `:${parsed.vIni}`;
+    if (parsed.vFim && parsed.vFim !== parsed.vIni) res += `-${parsed.vFim}`;
+  }
+  return res;
+}
+
+// Consulta a API da Bíblia Digital (Almeida ACF) com Fallback
 async function buscarParteBiblica(ref) {
-  // Purify reference for API lookup (strip out sub-verse letters like 5a/5b)
-  const refLimpa = ref.replace(/([0-9]+)[a-z]/gi, '$1');
-  const refEmPT = traduzirReferencia(refLimpa);
-  
-  const urlPT = BIBLE_API + encodeURIComponent(refEmPT) + '?translation=bpm';
-  const urlEN = BIBLE_API + encodeURIComponent(refLimpa);
-  
+  const parsed = parseReferencia(ref);
+  if (!parsed) throw new Error("Referência inválida");
+
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 8000);
-  
+
   try {
-    let res = await fetch(urlPT, { signal: controller.signal, headers: { Accept: 'application/json' } });
+    // 1ª Tentativa: A Bíblia Digital (Versão ACF - Almeida Corrigida Fiel)
+    const urlACF = `https://www.abibliadigital.com.br/api/verses/acf/${parsed.abbrev}/${parsed.cap}`;
+    let res = await fetch(urlACF, { signal: controller.signal, headers: { Accept: 'application/json' } });
     
-    // Se der erro 404 buscando pelo nome em português, tenta com a referência original
-    if (!res.ok) {
-      res = await fetch(urlEN, { signal: controller.signal, headers: { Accept: 'application/json' } });
+    if (res.ok) {
+      const data = await res.json();
+      if (data.verses && data.verses.length > 0) {
+        let versiculos = data.verses;
+        if (parsed.vIni) {
+          versiculos = versiculos.filter(v => v.number >= parsed.vIni && v.number <= (parsed.vFim || parsed.vIni));
+        }
+        if (versiculos.length > 0) {
+          return versiculos.map(v => `${v.number}. ${v.text.trim()}`).join('\n');
+        }
+      }
     }
+
+    // 2ª Tentativa Contingência: Bible API padrão (bpm)
+    const urlFallback = `https://bible-api.com/${encodeURIComponent(parsed.nomePT + ' ' + parsed.cap + (parsed.vIni ? ':' + parsed.vIni + (parsed.vFim ? '-' + parsed.vFim : '') : ''))}?translation=bpm`;
+    res = await fetch(urlFallback, { signal: controller.signal, headers: { Accept: 'application/json' } });
     
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    if (data.error || !data.text?.trim()) throw new Error(data.error || 'Texto vazio');
-    return data.text.trim();
+    if (res.ok) {
+      const data = await res.json();
+      if (data.text?.trim()) return data.text.trim();
+    }
+
+    throw new Error("HTTP 404 / Passagem não encontrada");
   } finally {
     clearTimeout(timeout);
   }
+}
+
+function dividirReferencia(ref) {
+  const pedacos = ref.split(/;\s*/).filter(Boolean);
+  const parsed = parseReferencia(ref);
+  if (!parsed) return [ref];
+
+  return pedacos.map((parte, i) => {
+    if (i === 0) return parte;
+    // Se for formato "cap:ver" ou apenas "ver"
+    if (/^\d+:\d+/.test(parte)) return `${parsed.livroIngles} ${parte}`;
+    if (/^\d+/.test(parte)) return `${parsed.livroIngles} ${parsed.cap}:${parte}`;
+    return parte;
+  });
 }
 
 async function buscarTextoBiblico(referencia) {
@@ -1114,7 +1163,7 @@ async function buscarTextoBiblico(referencia) {
       return { texto: textos.join('\n\n') };
     } catch (err) {
       console.warn('Falha ao buscar passagem:', referencia, err);
-      return { erro: 'Não foi possível carregar esta passagem da Bible API. Verifique a conexão e tente novamente. Detalhe: ' + (err?.message || 'erro desconhecido') };
+      return { erro: 'Não foi possível carregar esta passagem. Verifique a conexão e tente novamente.' };
     }
   })();
   
@@ -1127,7 +1176,7 @@ function renderizarPassagem(ref, resultado) {
   if (resultado.texto) {
     return titulo + `<p>${escaparHTML(resultado.texto).replace(/\n/g, '<br>')}</p>`;
   }
-  const url = 'https://www.biblegateway.com/passage/?search=' + encodeURIComponent(ref) + '&version=ARC';
+  const url = 'https://www.biblegateway.com/passage/?search=' + encodeURIComponent(traduzirReferencia(ref)) + '&version=ARC';
   return titulo + `<p class="red">${escaparHTML(resultado.erro)}<br><a href="${url}" target="_blank" rel="noopener noreferrer">Clique aqui para ler a passagem no Bible Gateway</a>.</p>`;
 }
 
