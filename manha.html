@@ -546,7 +546,7 @@
 <span class="indent">de onde virá para julgar os vivos e os mortos.</span>
   Creio no Espírito Santo,
   <span class="indent">na santa Igreja cristã,</span>
-<span class="indent">a comunhão dos santos,</span>
+<span class="indent">na comunhão dos santos,</span>
 <span class="indent">na remissão dos pecados,</span>
 <span class="indent">na ressurreição do corpo,</span>
 <span class="indent">e na vida eterna. Amém.</span>
@@ -1078,12 +1078,22 @@ function dividirReferencia(ref) {
 async function buscarParteBiblica(ref) {
   // Purify reference for API lookup (strip out sub-verse letters like 5a/5b)
   const refLimpa = ref.replace(/([0-9]+)[a-z]/gi, '$1');
-  const url = BIBLE_API + encodeURIComponent(refLimpa) + '?translation=bpm';
+  const refEmPT = traduzirReferencia(refLimpa);
+  
+  const urlPT = BIBLE_API + encodeURIComponent(refEmPT) + '?translation=bpm';
+  const urlEN = BIBLE_API + encodeURIComponent(refLimpa);
+  
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 8000);
   
   try {
-    const res = await fetch(url, { signal: controller.signal, headers: { Accept: 'application/json' } });
+    let res = await fetch(urlPT, { signal: controller.signal, headers: { Accept: 'application/json' } });
+    
+    // Se der erro 404 buscando pelo nome em português, tenta com a referência original
+    if (!res.ok) {
+      res = await fetch(urlEN, { signal: controller.signal, headers: { Accept: 'application/json' } });
+    }
+    
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     if (data.error || !data.text?.trim()) throw new Error(data.error || 'Texto vazio');
