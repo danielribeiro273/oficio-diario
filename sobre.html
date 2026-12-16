@@ -1,390 +1,376 @@
 <!DOCTYPE html>
-
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"/>
-<title>Sobre o projeto — Ofício Diário</title>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<!-- PWA Manifest & Theme -->
-<link href="manifest.json" rel="manifest"/>
-<meta content="#7a1c1c" name="theme-color"/>
-<link href="icon-512.png" rel="apple-touch-icon"/>
-<!-- Fontes de alta legibilidade -->
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Lora:ital,wght@0,400;0,600;1,400;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sobre o projeto — Ofício Diário</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#385E0F" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
+  <meta name="description" content="Conheça o projeto Ofício Diário, o funcionamento das orações e o Lecionário Comum Revisado." />
+  <script>
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js')
-          .then(() => console.log('PWA Service Worker Registrado com Sucesso!'))
-          .catch((err) => console.log('Falha ao registrar Service Worker:', err));
-      });
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(console.warn));
     }
   </script>
-<style>
-    :focus-visible { outline: 3px solid #1769aa; outline-offset: 3px; }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
-    :root {
-      --bg-main: #fcfaf7;
-      --bg-card: #ffffff;
-      --text-main: #2c2926;
-      --text-muted: #615a55;
-      --primary: #7a1c1c; /* Vermelho sacro */
-      --primary-hover: #5d1313;
-      --accent-gold: #b08d57;
-      --accent-bg: #faf6f0;
-      --border-color: #e8e2d9;
-      --radius: 12px;
-      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
-      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.06);
-    }
+
+  <style>
+    @charset "UTF-8";
 
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
     }
 
     html {
+      font-family: Georgia, serif;
       scroll-behavior: smooth;
     }
 
     body {
-      background-color: var(--bg-main);
-      color: var(--text-main);
-      font-family: 'Lora', Georgia, serif;
-      font-size: 1.05rem;
-      line-height: 1.7;
-      padding: 24px 16px;
-      -webkit-font-smoothing: antialiased;
+      font-size: 105%;
+      background-color: #e4dbbf; /* fundo pergaminho da index */
+      color: #000;
+      line-height: 165%;
     }
 
-    #stuffing {
-      max-width: 760px;
-      margin: 0 auto;
-      background-color: var(--bg-card);
-      padding: 36px 28px;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-md);
-      border: 1px solid var(--border-color);
+    /* ================ SHELL RESPONSIVO (#allofit) ================ */
+    @media (max-width: 360px) {
+      #allofit {
+        background-color: #fff7e6; /* creme das orações */
+        color: #000;
+        margin: 0;
+        padding: 3%;
+      }
+      p { margin: 0 2% 3% 2%; }
+      .indent { margin: 2% 2% 3% 5%; }
     }
 
-    /* TYPOGRAPHY */
-    h1 {
-      font-family: 'Cinzel', serif;
-      font-size: 1.8rem;
-      color: var(--primary);
-      margin-top: 12px;
-      margin-bottom: 16px;
-      border-bottom: 2px solid var(--primary);
-      font-weight: 700;
-      padding-bottom: 8px;
-      letter-spacing: 0.5px;
+    @media (min-width: 361px) and (max-width: 789px) {
+      #allofit {
+        background-color: #fff7e6;
+        color: #000;
+        margin: 0 10% 0 10%;
+        padding: 2.5%;
+      }
+      p { margin: 0 2% 2.2% 2%; }
+      .indent { margin: 1.5% 2% 2.2% 5%; }
     }
 
-    p {
-      margin-bottom: 14px;
+    @media (min-width: 790px) {
+      #allofit {
+        background-color: #fff7e6;
+        color: #000;
+        margin: 0 16% 0 16%;
+        padding: 2.5%;
+      }
+      p { margin: 0 2% 1.8% 2%; }
+      .indent { margin: 1% 2% 1.8% 5%; }
     }
 
-    /* NAV VOLTAR */
-    .nav-voltar {
-      margin-bottom: 20px;
+    /* ================ TOP UTILITY NAV ================ */
+    .topnav {
+      padding: 8px 2%;
+      font-size: 90%;
     }
 
-    .btn-voltar-topo {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700;
-      font-size: 1rem;
-      color: var(--primary);
-      text-decoration: none;
-      background-color: var(--accent-bg);
-      padding: 8px 16px;
-      border-radius: 20px;
-      border: 1px solid var(--border-color);
-      transition: all 0.2s ease;
-    }
-
-    .btn-voltar-topo:hover {
-      background-color: var(--primary);
-      color: #ffffff;
-    }
-
-    /* CAIXA DE RESUMO EM LINGUAGEM SIMPLES */
-    .caixa-resumo {
-      background-color: #fff9f0;
-      border: 2px solid var(--accent-gold);
-      border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 24px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .caixa-resumo h2 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.15rem;
-      color: var(--primary);
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .caixa-resumo ul {
-      list-style: none;
-      padding: 0;
+    /* ================ BANNERS DA INDEX ================ */
+    #heading {
       margin: 0;
+      width: 100%;
+      background-color: GoldenRod;
+      padding: 0.4em 1em;
     }
 
-    .caixa-resumo li {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.98rem;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      line-height: 1.5;
-    }
-
-    .caixa-resumo li:last-child {
-      margin-bottom: 0;
-    }
-
-    /* CAIXA DE ALÍVIO / SEM PRESSÃO */
-    .caixa-paz {
-      background-color: #f0f7f4;
-      border: 1px solid #c8e6d9;
-      border-left: 4px solid #2e7d32;
-      border-radius: 8px;
-      padding: 16px;
-      margin: 20px 0;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.95rem;
-      color: #1b4332;
-    }
-
-    .caixa-paz strong {
-      color: #2e7d32;
-    }
-
-    /* SEÇÕES EXPANSÍVEIS (ACORDEÃO) */
-    .secao-expansivel {
-      background-color: #ffffff;
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius);
-      margin-bottom: 14px;
-      overflow: hidden;
-      transition: border-color 0.2s;
-    }
-
-    .secao-expansivel[open] {
-      border-color: var(--primary);
-    }
-
-    .secao-expansivel summary {
-      padding: 16px 20px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: var(--primary);
-      cursor: pointer;
-      background-color: var(--bg-main);
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .secao-expansivel summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .secao-expansivel summary::after {
-      content: '＋';
-      font-size: 1rem;
-    }
-
-    .secao-expansivel[open] summary::after {
-      content: '−';
-    }
-
-    .conteudo-expansivel {
-      padding: 20px;
-      border-top: 1px solid var(--border-color);
-    }
-
-    /* GLOSSÁRIO DE TERMOS */
-    .grid-glossario {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 12px;
-      margin: 16px 0;
-    }
-
-    .item-glossario {
-      background-color: var(--accent-bg);
-      padding: 12px 16px;
-      border-radius: 8px;
-      border-left: 3px solid var(--accent-gold);
-    }
-
-    .item-glossario strong {
-      display: block;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      color: var(--primary);
-      font-size: 0.95rem;
-      margin-bottom: 4px;
-    }
-
-    .item-glossario p {
-      font-size: 1rem;
+    #heading h1 {
+      font-size: 125%;
+      color: #FFF;
       margin: 0;
-      line-height: 1.4;
-    }
-
-    /* LISTA DE FASES DO ANO */
-    .etapas-ano {
-      list-style: none;
-      padding: 0;
-      margin: 14px 0;
-    }
-
-    .etapas-ano li {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.95rem;
-      padding: 8px 12px;
-      margin-bottom: 6px;
-      background-color: var(--accent-bg);
-      border-radius: 6px;
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    /* CAIXAS DE AVISO */
-    .caixa-aviso {
-      background-color: var(--accent-bg);
-      border-left: 4px solid var(--primary);
-      padding: 14px 18px;
-      border-radius: 6px;
-      font-size: 0.95rem;
-      margin: 14px 0;
+    #litheading {
+      display: block;
+      background-color: #F2DEAE;
+      width: 100%;
+      color: #000;
+      padding: 0.3em 1em;
+      margin: 0 0 16px 0;
     }
 
-    /* LINKS */
-    a {
-      color: var(--primary);
+    #litheading h2 {
+      font-size: 95%;
+      color: #946D07;
+      margin: 0;
+    }
+
+    /* ================ TIPOGRAFIA E RUBRICAS DAS ORAÇÕES ================ */
+    h2.rubrica {
+      margin: 2.5% 2% 1% 2%;
+      font-size: 108%;
+      color: rgba(255, 0, 0, 1); /* vermelho litúrgico das orações */
+    }
+
+    .lead {
+      font-style: italic;
+      color: #3a2e08;
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid #c9b999;
+      margin: 20px 2%;
+    }
+
+    a:link, a:visited {
+      color: #105F63;
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: #385E0F;
       text-decoration: underline;
     }
 
-    /* FOOTER */
-    footer {
-      text-align: center;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      margin-top: 36px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border-color);
+    a:active {
+      color: #3AAACF;
+      text-decoration: underline;
     }
 
-    footer p {
+    /* ================ CAIXAS ESTILO INDEX ================ */
+    .direct-box {
+      margin: 14px 2%;
+      padding: 12px 14px;
+      background-color: #FBF1DC;
+      border: 2px inset #000;
+    }
+
+    .direct-box p {
+      margin: 0 0 8px 0;
+    }
+
+    .direct-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .ref {
+      font-size: 88%;
+      color: #444;
+    }
+
+    /* ================ DETALHES EXPANSÍVEIS (ESTILO ORAÇÕES) ================ */
+    details.faq-detalhe {
+      margin: 10px 2%;
+      padding: 8px 12px;
+      background-color: #FBF1DC;
+      border: 1px solid #c9b999;
+    }
+
+    details.faq-detalhe summary {
+      color: rgba(255, 0, 0, 1);
+      font-weight: bold;
+      cursor: pointer;
+      line-height: 150%;
+    }
+
+    details.faq-detalhe summary:hover {
+      text-decoration: underline;
+    }
+
+    details.faq-detalhe .detalhe-corpo {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dotted #b8a682;
+    }
+
+    details.faq-detalhe p {
+      margin: 0 0 10px 0;
+    }
+
+    details.faq-detalhe p:last-child {
+      margin-bottom: 0;
+    }
+
+    details.faq-detalhe ul {
+      margin: 6px 0 4px 22px;
+    }
+
+    details.faq-detalhe li {
+      margin-bottom: 6px;
+    }
+
+    /* ================ FOOTER VERDE (#lastly) ================ */
+    #lastly {
+      display: block;
+      width: 100%;
+      margin: 24px 0 0 0;
+      padding: 12px 2%;
+      background-color: #385E0F;
+      color: #FFF;
+      font-size: 85%;
+    }
+
+    #lastly p {
       margin: 4px 0;
     }
 
-    /* AJUSTES RESPONSIVOS PARA CELULAR E PC */
-    @media only screen and (max-width: 600px) {
-      body {
-        padding: 12px 8px;
-      }
-
-      #stuffing {
-        padding: 20px 14px;
-      }
-
-      h1 {
-        font-size: 1.45rem;
-      }
-
-      .grid-glossario {
-        grid-template-columns: 1fr;
-      }
-
-      .secao-expansivel summary {
-        padding: 14px 16px;
-        font-size: 0.98rem;
-      }
-
-      .conteudo-expansivel {
-        padding: 16px 14px;
-      }
+    #lastly a:link,
+    #lastly a:visited {
+      color: #FFF;
+      text-decoration: underline;
     }
 
-    /* Texto e componentes fluidos para telas pequenas e zoom de acessibilidade */
-    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-    body { overflow-wrap: anywhere; }
-    #stuffing { width: 100%; min-width: 0; }
-    #stuffing * { min-width: 0; }
-    p, li, summary, a, h1, h2, strong { overflow-wrap: anywhere; }
-    img, svg, video, iframe { max-width: 100%; height: auto; }
-    .secao-expansivel summary { gap: 12px; }
-    .secao-expansivel summary::after { flex: 0 0 auto; }
-    .grid-glossario { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
-    @media (max-width: 600px) {
-      body { font-size: 1rem; line-height: 1.65; padding: 8px; }
-      #stuffing { padding: clamp(14px, 4vw, 22px); }
-      h1 { font-size: clamp(1.35rem, 5vw, 1.65rem); line-height: 1.3; }
-      .caixa-resumo, .caixa-paz, .conteudo-expansivel { padding: 14px; }
-      .secao-expansivel summary { font-size: 1rem; line-height: 1.45; }
-      .btn-voltar-topo { max-width: 100%; white-space: normal; }
-    }
-    @media (max-width: 360px) {
-      body { padding: 4px; }
-      #stuffing { padding: 12px; }
-      .secao-expansivel summary { padding: 12px; }
+    #lastly a:hover {
+      color: #F2DEAE;
     }
   </style>
-<style>
-.eyebrow{font:700 .75rem 'Plus Jakarta Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-gold);margin-bottom:5px}
-h1{border-bottom:0;line-height:1.3;margin:8px 0 15px;font-size:clamp(1.7rem,4vw,2.3rem)}
-.lead{font-size:1.13rem;line-height:1.75;color:var(--text-muted);margin-bottom:30px}
-.caixa-resumo{border:1px solid var(--border-color);background:var(--accent-bg);padding:24px}
-.caixa-resumo h2,.explain h2,.more-heading{font-family:'Cinzel',serif;font-size:1.25rem;color:var(--primary);margin:0 0 13px}
-.quick-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
-.quick-links a{display:flex;flex-direction:column;gap:9px;text-decoration:none;background:white;border:1px solid var(--border-color);border-radius:10px;padding:17px;color:var(--text-main)}
-.quick-links a:hover{border-color:var(--accent-gold)}
-.quick-links strong{font:700 .96rem 'Plus Jakarta Sans',sans-serif;color:var(--primary)}
-.quick-links span{font-size:.88rem;line-height:1.5;flex:1}
-.quick-links b{font:700 .8rem 'Plus Jakarta Sans',sans-serif;color:var(--primary)}
-.explain{margin:32px 0}.explain p{line-height:1.8}.more-heading{margin:36px 0 16px}
-.source-list{padding-left:20px}.source-list li{margin:9px 0}
-@media(max-width:650px){.quick-links{grid-template-columns:1fr}.caixa-resumo{padding:18px}.lead{font-size:1.04rem}}
-</style></head>
-<body>
-<main id="stuffing">
-<nav aria-label="Navegação" class="nav-voltar"><a class="btn-voltar-topo" href="index.html">← Voltar ao início</a></nav>
-<p class="eyebrow">Conheça o projeto</p>
-<h1>Um espaço para ler, orar e refletir</h1>
-<p class="lead">Você não precisa conhecer a liturgia, saber o que é um lecionário ou pertencer a uma igreja luterana para usar este site. Aqui há palavras para acompanhar o dia, ler a Bíblia com atenção e reservar um momento de oração.</p>
-<section class="caixa-resumo"><h2>O que há aqui?</h2><p>Três caminhos de oração, para momentos diferentes:</p>
-<div class="quick-links"><a href="manha.html"><strong>Ofício Diário</strong><span>Salmos, leituras bíblicas e orações para acompanhar o dia.</span><b>Começar →</b></a><a href="noite.html"><strong>Breve Ofício da Noite</strong><span>Uma oração mais curta para recordar o dia e descansar.</span><b>Abrir →</b></a><a href="paz.html"><strong>Ofício pela Paz</strong><span>Orações pelas pessoas que sofrem com guerras, violência e conflitos.</span><b>Abrir →</b></a></div></section>
-<section class="explain"><h2>Como funciona, na prática?</h2><p>Abra uma das orações e acompanhe o texto na ordem em que aparece. Você pode ler em voz alta ou em silêncio, fazer pausas e seguir no seu ritmo. Se estiver em grupo, as indicações de quem dirige e de quem responde ajudam a dividir a leitura. Sozinho, você pode ler as duas partes.</p><p>As leituras do Ofício Diário mudam conforme a data. No entanto, não é necessário começar pelo primeiro dia do ano nem recuperar dias anteriores.</p></section>
-<section class="explain"><h2>Por que as leituras mudam?</h2><p>Para os cristãos, o domingo é o dia central da semana de oração e culto, ligado à celebração da ressurreição de Jesus. Por isso, no calendário da igreja, cada domingo geralmente serve de referência para organizar os dias ao seu redor.</p><p>Este site apresenta as leituras de segunda a sábado, não as leituras do culto de domingo. De segunda a quarta, os textos geralmente retomam o domingo anterior; de quinta a sábado, preparam o domingo seguinte.</p><p>Essa organização vem do Lecionário Comum Revisado, um calendário de leituras bíblicas compartilhado por diferentes igrejas. As leituras dos domingos seguem um ciclo de três anos, chamado A, B e C.</p><p>Esse plano costuma fazer ainda mais sentido para quem participa, aos domingos, de uma comunidade que também utiliza o Lecionário Comum Revisado — no Brasil, geralmente são as igrejas que fazem parte do Conselho Nacional de Igrejas Cristãs (CONIC). Assim, as leituras dos dias da semana dialogam com as que a comunidade ouve no culto. No entanto, não é preciso ser luterano nem frequentar uma dessas igrejas para acompanhar as orações aqui.</p></section>
-<section class="explain"><h2>O que significa ser um projeto luterano?</h2><p>Este espaço nasce da tradição cristã luterana, ligada à Reforma do século XVI e a Martim Lutero. Essa herança aparece na importância dada às Escrituras, aos Salmos, à oração cotidiana e à confiança na graça de Deus.</p><p>O site é aberto a quem deseja conhecer essa tradição, orar ou simplesmente acompanhar as leituras. Cada pessoa pode se aproximar dos textos bíblicos com suas próprias perguntas, experiências e maneiras de compreendê-los.</p></section>
-<h2 class="more-heading">Se quiser entender um pouco mais</h2>
-<details class="secao-expansivel"><summary>O que é um ofício de oração?</summary><div class="conteudo-expansivel"><p>É uma forma organizada de oração, com uma sequência de abertura, salmos, leituras e preces. A palavra “ofício” aqui não significa trabalho ou obrigação: é o nome tradicional dado a esses momentos de oração.</p></div></details>
-<details class="secao-expansivel"><summary>O que são os anos A, B e C?</summary><div class="conteudo-expansivel"><p>É um ciclo de três anos usado para organizar especialmente as leituras dos domingos. No Ano A, há maior presença de Mateus; no Ano B, de Marcos; e no Ano C, de Lucas. João aparece nos três anos. Ao fim do ciclo, a sequência recomeça.</p></div></details>
-<details class="secao-expansivel"><summary>Quantos domingos existem no calendário de leituras?</summary><div class="conteudo-expansivel"><p>Um ano tem normalmente <strong>52 domingos</strong> e, em alguns casos, <strong>53</strong>. O lecionário acompanha esses domingos, mas não os numera simplesmente de 1 a 52: eles recebem nomes conforme o período do ano cristão, como domingos do Advento, da Quaresma e da Páscoa.</p><p>Alguns períodos têm duração variável, porque a data da Páscoa muda de ano para ano. Por isso, certos domingos do tempo após a Epifania ou após Pentecostes podem variar conforme o calendário.</p><p>O ciclo A–B–C abrange <strong>três anos litúrgicos completos</strong>. Depois do Ano C, volta-se ao Ano A.</p></div></details>
-<details class="secao-expansivel"><summary>Como são escolhidas as leituras de cada domingo?</summary><div class="conteudo-expansivel"><p>As leituras são organizadas antecipadamente no Lecionário Comum Revisado. Em geral, cada domingo reúne uma leitura do Antigo Testamento, um salmo, uma leitura do Novo Testamento e um trecho de um dos Evangelhos.</p><p>A escolha acompanha o calendário cristão: no Advento, no Natal, na Quaresma e na Páscoa, por exemplo, as passagens se relacionam com essas celebrações. Ao longo das demais semanas, as leituras também ajudam a conhecer diferentes partes da Bíblia.</p></div></details>
-<details class="secao-expansivel"><summary>Quem organizou esse calendário?</summary><div class="conteudo-expansivel"><p>O <strong>Lecionário Comum Revisado</strong> foi preparado por representantes de diferentes tradições cristãs reunidos na <em>Consulta sobre Textos Comuns</em> (<em>Consultation on Common Texts</em>), e publicado em 1992.</p><p>Ele desenvolveu trabalhos ecumênicos anteriores e dialoga com o lecionário dominical católico elaborado após o Concílio Vaticano II. A intenção era oferecer um conjunto compartilhado de leituras para que comunidades de diferentes igrejas pudessem acompanhar muitos dos mesmos textos bíblicos.</p><p>Não se trata de uma ordem criada por uma única pessoa, nem de uma lista de passagens escolhidas diariamente pelo responsável por este site.</p></div></details>
-<details class="secao-expansivel"><summary>E como funcionam as leituras de segunda a sábado?</summary><div class="conteudo-expansivel"><p>O domingo é o ponto de referência: as leituras diárias do site acompanham a semana em torno dele, sem repetir necessariamente os textos lidos no culto dominical.</p><p>De segunda a quarta, as leituras costumam retomar o domingo anterior. De quinta a sábado, preparam o próximo. Cada dia normalmente traz um salmo e duas leituras bíblicas.</p><p>Você pode começar pela leitura de hoje, sem precisar recuperar os dias anteriores.</p></div></details>
-<details class="secao-expansivel"><summary>Por que o Ano A não começa em janeiro?</summary><div class="conteudo-expansivel"><p>O ano litúrgico começa no <strong>primeiro domingo do Advento</strong>, geralmente no fim de novembro ou no começo de dezembro. É nesse momento que se passa de um ano do ciclo para o próximo.</p><p>Assim, um mesmo ano civil pode conter o fim de um ano litúrgico e o começo de outro. O nome A, B ou C se refere ao ciclo das leituras, não ao ano do calendário civil.</p></div></details>
-<details class="secao-expansivel"><summary>O que é o ano litúrgico?</summary><div class="conteudo-expansivel"><p>É a maneira como as igrejas organizam o ano em torno de acontecimentos e temas da tradição cristã. Começa com o Advento, antes do Natal, e passa por tempos como Epifania, Quaresma, Páscoa e Pentecostes. Entre as grandes celebrações, há semanas de acompanhamento da vida e dos ensinamentos de Jesus.</p></div></details>
-<details class="secao-expansivel"><summary>Onde posso consultar as fontes das leituras?</summary><div class="conteudo-expansivel"><p>Para quem deseja conferir o calendário e conhecer melhor o lecionário:</p><ul class="source-list"><li><a href="https://portal-luterano-files.ieclb.org.br/_arquivos/201111/d5e4da0ead8ba8cd2962216e686c0a5b.pdf" rel="noopener" target="_blank">Tabela do Lecionário — IECLB (PDF)</a></li><li><a href="https://lectionary.library.vanderbilt.edu/" rel="noopener" target="_blank">Vanderbilt Divinity Library — Revised Common Lectionary</a></li></ul></div></details>
-<footer><p>Organizado e mantido por <strong>Daniel Augusto Ribeiro</strong></p><p>Sola Gratia · Sola Fide · Solus Christus · Sola Scriptura</p></footer>
-</main>
+</head>
+
+<body id="topo">
+
+  <!-- Barra superior igual à Index -->
+  <p class="topnav">
+    <a href="index.html">← Início</a> |
+    <a href="#como-funciona">Como funciona</a> |
+    <a href="#lecionario">O Lecionário</a> |
+    <a href="#duvidas">Entenda mais</a> |
+    <a href="faq.html">Perguntas Frequentes</a>
+  </p>
+
+  <!-- Banner Principal (Index) -->
+  <div id="heading" role="banner">
+    <h1 title="Ofício Diário">✝ Ofício Diário</h1>
+  </div>
+
+  <!-- Sub-banner (Index) -->
+  <div id="litheading">
+    <h2>Conheça o Projeto — Um espaço para ler, orar e refletir</h2>
+  </div>
+
+  <!-- Folha de leitura (#allofit em creme das orações) -->
+  <div id="allofit">
+
+    <p class="lead">Você não precisa conhecer a liturgia, saber o que é um lecionário ou pertencer a uma igreja luterana para usar este site. Aqui há palavras para acompanhar o dia, ler a Bíblia com atenção e reservar um momento de oração.</p>
+
+    <!-- Caixa de caminhos rápidos estilo Index -->
+    <div class="direct-box">
+      <p><strong>O que há aqui?</strong> Três caminhos de oração, para momentos diferentes:</p>
+      <p>
+        <a href="manha.html"><strong>Ofício Diário</strong></a> — Salmos, leituras bíblicas e orações para acompanhar o dia.<br />
+        <a href="noite.html"><strong>Breve Ofício da Noite</strong></a> — Uma oração mais curta para recordar o dia e descansar.<br />
+        <a href="paz.html"><strong>Ofício pela Paz</strong></a> — Orações pelas pessoas que sofrem com guerras, violência e conflitos.
+      </p>
+    </div>
+
+    <hr />
+
+    <h2 class="rubrica" id="como-funciona">Como funciona, na prática?</h2>
+    <p>Abra uma das orações e acompanhe o texto na ordem em que aparece. Você pode ler em voz alta ou em silêncio, fazer pausas e seguir no seu ritmo. Se estiver em grupo, as indicações de quem dirige e de quem responde ajudam a dividir a leitura. Sozinho, você pode ler as duas partes.</p>
+    <p>As leituras do Ofício Diário mudam conforme a data. No entanto, não é necessário começar pelo primeiro dia do ano nem recuperar dias anteriores.</p>
+
+    <h2 class="rubrica" id="lecionario">Por que as leituras mudam?</h2>
+    <p>Para os cristãos, o domingo é o dia central da semana de oração e culto, ligado à celebração da ressurreição de Jesus. Por isso, no calendário da igreja, cada domingo geralmente serve de referência para organizar os dias ao seu redor.</p>
+    <p>Este site apresenta as leituras de segunda a sábado, não as leituras do culto de domingo. De segunda a quarta, os textos geralmente retomam o domingo anterior; de quinta a sábado, preparam o domingo seguinte.</p>
+    <p>Essa organização vem do Lecionário Comum Revisado, um calendário de leituras bíblicas compartilhado por diferentes igrejas. As leituras dos domingos seguem um ciclo de três anos, chamado A, B e C.</p>
+    <p>Esse plano costuma fazer ainda mais sentido para quem participa, aos domingos, de uma comunidade que também utiliza o Lecionário Comum Revisado — no Brasil, geralmente são as igrejas que fazem parte do Conselho Nacional de Igrejas Cristãs (CONIC). Assim, as leituras dos dias da semana dialogam com as que a comunidade ouve no culto. No entanto, não é preciso ser luterano nem frequentar uma dessas igrejas para acompanhar as orações aqui.</p>
+
+    <h2 class="rubrica">O que significa ser um projeto luterano?</h2>
+    <p>Este espaço nasce da tradição cristã luterana, ligada à Reforma do século XVI e a Martim Lutero. Essa herança aparece na importância dada às Escrituras, aos Salmos, à oração cotidiana e à confiança na graça de Deus.</p>
+    <p>O site é aberto a quem deseja conhecer essa tradição, orar ou simplesmente acompanhar as leituras. Cada pessoa pode se aproximar dos textos bíblicos com suas próprias perguntas, experiências e maneiras de compreendê-los.</p>
+
+    <hr />
+
+    <h2 class="rubrica" id="duvidas">Se quiser entender um pouco mais</h2>
+
+    <details class="faq-detalhe">
+      <summary>O que é um ofício de oração?</summary>
+      <div class="detalhe-corpo">
+        <p>É uma forma organizada de oração, com uma sequência de abertura, salmos, leituras e preces. A palavra “ofício” aqui não significa trabalho ou obrigação: é o nome tradicional dado a esses momentos de oração.</p>
+      </div>
+    </details>
+
+    <details class="faq-detalhe">
+      <summary>O que são os anos A, B e C?</summary>
+      <div class="detalhe-corpo">
+        <p>É um ciclo de três anos usado para organizar especialmente as leituras dos domingos. No Ano A, há maior presença de Mateus; no Ano B, de Marcos; e no Ano C, de Lucas. João aparece nos três anos. Ao fim do ciclo, a sequência recomeça.</p>
+      </div>
+    </details>
+
+    <details class="faq-detalhe">
+      <summary>Quantos domingos existem no calendário de leituras?</summary>
+      <div class="detalhe-corpo">
+        <p>Um ano tem normalmente <strong>52 domingos</strong> e, em alguns casos, <strong>53</strong>. O lecionário acompanha esses domingos, mas não os numera simplesmente de 1 a 52: eles recebem nomes conforme o período do ano cristão, como domingos do Advento, da Quaresma e da Páscoa.</p>
+        <p>Alguns períodos têm duração variável, porque a data da Páscoa muda de ano para ano. Por isso, certos domingos do tempo após a Epifania ou após Pentecostes podem variar conforme o calendário.</p>
+        <p>O ciclo A–B–C abrange <strong>três anos litúrgicos completos</strong>. Depois do Ano C, volta-se ao Ano A.</p>
+      </div>
+    </details>
+
+    <details class="faq-detalhe">
+      <summary>Como são escolhidas as leituras de cada domingo?</summary>
+      <div class="detalhe-corpo">
+        <p>As leituras são organizadas antecipadamente no Lecionário Comum Revisado. Em geral, cada domingo reúne uma leitura do Antigo Testamento, um salmo, uma leitura do Novo Testamento e um trecho de um dos Evangelhos.</p>
+        <p>A escolha acompanha o calendário cristão: no Advento, no Natal, na Quaresma e na Páscoa, por exemplo, as passagens se relacionam com essas celebrações. Ao longo das demais semanas, as leituras também ajudam a conhecer diferentes partes da Bíblia.</p>
+      </div>
+    </details>
+
+    <details class="faq-detalhe">
+      <summary>Quem organizou esse calendário?</summary>
+      <div class="detalhe-corpo">
+        <p>O <strong>Lecionário Comum Revisado</strong> foi preparado por representantes de diferentes tradições cristãs reunidos na <em>Consulta sobre Textos Comuns</em> (<em>Consultation on Common Texts</em>), e publicado em 1992.</p>
+        <p>Ele desenvolveu trabalhos ecumênicos anteriores e dialoga com o lecionário dominical católico elaborado após o Concílio Vaticano II. A intenção era oferecer um conjunto compartilhado de leituras para que comunidades de diferentes igrejas pudessem acompanhar muitos dos mesmos textos bíblicos.</p>
+        <p>Não se trata de uma ordem criada por uma única pessoa, nem de uma lista de passagens escolhidas diariamente pelo responsável por este site.</p>
+      </div>
+    </details>
+
+    <details class="faq-detalhe">
+      <summary>E como funcionam as leituras de segunda a sábado?</summary>
+      <div class="detalhe-corpo">
+        <p>O domingo é o ponto de referência: as leituras diárias do site acompanham a semana em torno dele, sem repetir necessariamente os textos lidos no culto dominical.</p>
+        <p>De segunda a quarta, as leituras costumam retomar o domingo anterior. De quinta a sábado, preparam o próximo. Cada dia normalmente traz um salmo e duas leituras bíblicas.</p>
+        <p>Você pode começar pela leitura de hoje, sem precisar recuperar os dias anteriores.</p>
+      </div>
+    </details>
+
+    <details class="faq-detalhe">
+      <summary>Por que o Ano A não começa em janeiro?</summary>
+      <div class="detalhe-corpo">
+        <p>O ano litúrgico começa no <strong>primeiro domingo do Advento</strong>, geralmente no fim de novembro ou no começo de dezembro. É nesse momento que se passa de um ano do ciclo para o próximo.</p>
+        <p>Assim, um mesmo ano civil pode conter o fim de um ano litúrgico e o começo de outro. O nome A, B ou C se refere ao ciclo das leituras, não ao ano do calendário civil.</p>
+      </div>
+    </details>
+
+    <details class="faq-detalhe">
+      <summary>O que é o ano litúrgico?</summary>
+      <div class="detalhe-corpo">
+        <p>É a maneira como as igrejas organizam o ano em torno de acontecimentos e temas da tradição cristã. Começa com o Advento, antes do Natal, e passa por tempos como Epifania, Quaresma, Páscoa e Pentecostes. Entre as grandes celebrações, há semanas de acompanhamento da vida e dos ensinamentos de Jesus.</p>
+      </div>
+    </details>
+
+    <details class="faq-detalhe">
+      <summary>Onde posso consultar as fontes das leituras?</summary>
+      <div class="detalhe-corpo">
+        <p>Para quem deseja conferir o calendário e conhecer melhor o lecionário:</p>
+        <ul>
+          <li><a href="https://portal-luterano-files.ieclb.org.br/_arquivos/201111/d5e4da0ead8ba8cd2962216e686c0a5b.pdf" rel="noopener" target="_blank">Tabela do Lecionário — IECLB (PDF)</a></li>
+          <li><a href="https://lectionary.library.vanderbilt.edu/" rel="noopener" target="_blank">Vanderbilt Divinity Library — Revised Common Lectionary</a></li>
+        </ul>
+      </div>
+    </details>
+
+    <p style="margin-top: 20px;">
+      <a href="#topo">↑ Voltar ao topo</a> | <a href="index.html">Voltar à página inicial</a>
+    </p>
+
+    <!-- Rodapé verde igual ao da Index -->
+    <div id="lastly">
+      <p>Organizado e mantido por <strong>Daniel Augusto Ribeiro</strong></p>
+      <p>Sola Gratia · Sola Fide · Solus Christus · Sola Scriptura</p>
+    </div>
+
+  </div><!-- id="allofit" -->
+
 </body>
 </html>
