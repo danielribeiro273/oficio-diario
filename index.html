@@ -30,7 +30,7 @@
 
     body {
       font-size: 100%;
-      background-color: #e4dbbf; /* parchment beige from Code 2 */
+      background-color: #e4dbbf;
       color: #000;
       line-height: 170%;
     }
@@ -107,6 +107,34 @@
       margin: 0;
     }
 
+    /* ================ CRUCIFIX DEVOTIONAL FRAME ================ */
+    .crucifix-box {
+      text-align: center;
+      margin: 10px 2% 18px 2%;
+    }
+
+    .crucifix-link {
+      display: inline-block;
+      text-decoration: none !important;
+      cursor: pointer;
+    }
+
+    .crucifix-box img {
+      max-width: 280px;
+      width: 100%;
+      height: auto;
+      background-color: #FBF1DC;
+      border: 2px ridge #c9b999;
+      padding: 6px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .crucifix-link:hover img {
+      background-color: #F2DEAE;
+      border-color: #946D07;
+    }
+
     /* ================ TYPOGRAPHY & LINKS ================ */
     h1, h2, h3 {
       margin: 2% 2% 1% 2%;
@@ -138,7 +166,7 @@
       text-decoration: underline;
     }
 
-    /* ================ DIRECT PRAYER CALLOUT (Code 2 Style) ================ */
+    /* ================ DIRECT PRAYER CALLOUT ================ */
     .direct-box {
       margin: 12px 2%;
       padding: 12px 14px;
@@ -159,6 +187,7 @@
     .verse {
       font-style: italic;
       color: #523F05;
+      text-align: center;
     }
 
     .ref {
@@ -166,7 +195,7 @@
       color: #555;
     }
 
-    /* ================ GUESTBOOK (Styled in Code 2 Aesthetic) ================ */
+    /* ================ GUESTBOOK ================ */
     .guestbook-box {
       margin: 12px 2%;
       padding: 12px;
@@ -272,7 +301,7 @@
 
 <body>
 
-  <!-- Top Utility Links (Matching Code 2) -->
+  <!-- Top Utility Links -->
   <p class="topnav">
     <a href="#oracoes">Orações</a> |
     <a href="#recursos">Recursos</a> |
@@ -294,10 +323,17 @@
   <!-- Centered White Reading Sheet (#allofit) -->
   <div id="allofit">
 
+    <!-- Clickable Devotional Crucifix Image -->
+    <div class="crucifix-box" id="crucifixContainer">
+      <a id="crucifixPrayerLink" class="crucifix-link" href="manha.html" title="Toque para ir para a oração deste horário" onclick="goToPrayer(); return false;">
+        <img src="crucifixo.png" alt="Crucifixo — Toque para iniciar a oração" onerror="document.getElementById('crucifixContainer').style.display='none';" />
+      </a>
+    </div>
+
     <p class="verse">“O Senhor seja a tua luz e a tua salvação.”</p>
     <p>Encontre aqui um espaço para a leitura das Escrituras, a oração e a paz ao longo do dia.</p>
 
-    <!-- Direct Tap-to-Pray Box (Dynamic Morning / Evening Link from Code 1 + Code 2 interaction) -->
+    <!-- Direct Tap-to-Pray Box -->
     <div class="direct-box" id="directPrayerBox" onclick="goToPrayer()">
       <p class="littleref">
         <strong><a id="primaryPrayerLink" href="manha.html">Toque nesta frase</a></strong> para ir diretamente para a oração deste horário (<span id="prayerTimeLabel">Ofício Diário</span>).<br />
@@ -309,7 +345,7 @@
 
     <p>Ou selecione uma das opções abaixo:</p>
 
-    <!-- Quick Index (Code 2 style) -->
+    <!-- Quick Index -->
     <p id="recursos"><strong>Índice</strong></p>
     <p>
       <a href="#oracoes">Orações Diárias</a><br />
@@ -386,7 +422,7 @@
       </div>
     </div>
 
-    <!-- Bottom Green Banner (#lastly from Code 2) -->
+    <!-- Bottom Green Banner (#lastly) -->
     <div id="lastly">
       <p>Organizado e mantido por <strong>Daniel Augusto Ribeiro</strong></p>
       <p>
@@ -397,7 +433,7 @@
 
   </div><!-- id="allofit" -->
 
-  <!-- REAL-TIME FIREBASE INTEGRATION (Preserved from Code 1) -->
+  <!-- REAL-TIME FIREBASE INTEGRATION -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
     import { getFirestore, doc, onSnapshot, setDoc, updateDoc, increment, collection, addDoc, serverTimestamp, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
@@ -508,7 +544,7 @@
     }
   </script>
 
-  <!-- AUTOMATIC DAY/NIGHT PRAYER SELECTION (Preserved from Code 1 + Code 2 goToURL behavior) -->
+  <!-- AUTOMATIC DAY/NIGHT PRAYER SELECTION -->
   <script>
     const HORA_INICIO_NOITE = 18;
     const HORA_INICIO_DIA = 5;
@@ -520,9 +556,11 @@
       const label = document.getElementById('prayerTimeLabel');
       const desc = document.getElementById('prayerDesc');
       const link = document.getElementById('primaryPrayerLink');
+      const crucifixLink = document.getElementById('crucifixPrayerLink');
 
       urlAtual = noite ? 'noite.html' : 'manha.html';
       if (link) link.href = urlAtual;
+      if (crucifixLink) crucifixLink.href = urlAtual;
       if (label) {
         label.textContent = noite
           ? 'Breve Ofício para Encerrar o Dia'
