@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ofício Diário — Devoção e Oração</title>
+  <title>Sobre o projeto — Ofício Diário</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#385E0F" />
   <link rel="apple-touch-icon" href="icon-512.png" />
-  <meta name="description" content="Roteiro principal com cânticos, Salmo do dia e leituras bíblicas do Lecionário Comum Revisado." />
+  <meta name="description" content="Conheça o projeto Ofício Diário, o funcionamento das orações e o Lecionário Comum Revisado." />
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(console.warn));
@@ -29,44 +29,44 @@
     }
 
     body {
-      font-size: 100%;
-      background-color: #e4dbbf;
+      font-size: 105%;
+      background-color: #e4dbbf; /* fundo pergaminho da index */
       color: #000;
-      line-height: 170%;
+      line-height: 165%;
     }
 
-    /* ================ RESPONSIVE SHELL (#allofit) ================ */
+    /* ================ SHELL RESPONSIVO (#allofit) ================ */
     @media (max-width: 360px) {
       #allofit {
-        background-color: #fff;
+        background-color: #fff7e6; /* creme das orações */
         color: #000;
         margin: 0;
-        padding: 2%;
+        padding: 3%;
       }
-      p { margin: 0 2% 2% 2%; }
-      .indent { margin: 2% 2% 2% 4%; }
+      p { margin: 0 2% 3% 2%; }
+      .indent { margin: 2% 2% 3% 5%; }
     }
 
     @media (min-width: 361px) and (max-width: 789px) {
       #allofit {
-        background-color: #fff;
+        background-color: #fff7e6;
         color: #000;
         margin: 0 10% 0 10%;
-        padding: 2%;
+        padding: 2.5%;
       }
-      p { margin: 0 2% 2% 2%; }
-      .indent { margin: 2% 2% 2% 4%; }
+      p { margin: 0 2% 2.2% 2%; }
+      .indent { margin: 1.5% 2% 2.2% 5%; }
     }
 
     @media (min-width: 790px) {
       #allofit {
-        background-color: #fff;
+        background-color: #fff7e6;
         color: #000;
         margin: 0 16% 0 16%;
-        padding: 2%;
+        padding: 2.5%;
       }
-      p { margin: 0 2% 1.5% 2%; }
-      .indent { margin: 1% 2% 1% 4%; }
+      p { margin: 0 2% 1.8% 2%; }
+      .indent { margin: 1% 2% 1.8% 5%; }
     }
 
     /* ================ TOP UTILITY NAV ================ */
@@ -75,7 +75,7 @@
       font-size: 90%;
     }
 
-    /* ================ LITURGICAL BANNERS ================ */
+    /* ================ BANNERS DA INDEX ================ */
     #heading {
       margin: 0;
       width: 100%;
@@ -107,41 +107,27 @@
       margin: 0;
     }
 
-    /* ================ CRUCIFIX DEVOTIONAL FRAME ================ */
-    .crucifix-box {
-      text-align: center;
-      margin: 8px 2% 16px 2%;
+    /* ================ TIPOGRAFIA E RUBRICAS DAS ORAÇÕES ================ */
+    h2.rubrica {
+      margin: 2.5% 2% 1% 2%;
+      font-size: 108%;
+      color: rgba(255, 0, 0, 1); /* vermelho litúrgico das orações */
     }
 
-    .crucifix-box img {
-      max-width: 155px;
-      width: 100%;
-      height: auto;
-      background-color: #FBF1DC;
-      border: 2px ridge #c9b999;
-      padding: 5px;
-      display: inline-block;
-    }
-
-    /* ================ TYPOGRAPHY & LINKS ================ */
-    h1, h2, h3 {
-      margin: 2% 2% 1% 2%;
-      font-size: 105%;
+    .lead {
+      font-style: italic;
+      color: #3a2e08;
     }
 
     hr {
       border: 0;
-      border-top: 1px solid #ccc;
-      margin: 18px 2%;
+      border-top: 1px solid #c9b999;
+      margin: 20px 2%;
     }
 
-    a:link {
+    a:link, a:visited {
       color: #105F63;
       text-decoration: none;
-    }
-
-    a:visited {
-      color: #105F63;
     }
 
     a:hover {
@@ -154,113 +140,69 @@
       text-decoration: underline;
     }
 
-    /* ================ DIRECT PRAYER CALLOUT ================ */
+    /* ================ CAIXAS ESTILO INDEX ================ */
     .direct-box {
-      margin: 12px 2%;
+      margin: 14px 2%;
       padding: 12px 14px;
       background-color: #FBF1DC;
       border: 2px inset #000;
-      cursor: pointer;
     }
 
-    .direct-box:hover {
-      background-color: #F2DEAE;
+    .direct-box p {
+      margin: 0 0 8px 0;
     }
 
-    .littleref {
-      margin: 0 !important;
-      cursor: pointer;
-    }
-
-    .verse {
-      font-style: italic;
-      color: #523F05;
-      text-align: center;
+    .direct-box p:last-child {
+      margin-bottom: 0;
     }
 
     .ref {
-      font-size: 85%;
-      color: #555;
+      font-size: 88%;
+      color: #444;
     }
 
-    /* ================ GUESTBOOK ================ */
-    .guestbook-box {
-      margin: 12px 2%;
-      padding: 12px;
+    /* ================ DETALHES EXPANSÍVEIS (ESTILO ORAÇÕES) ================ */
+    details.faq-detalhe {
+      margin: 10px 2%;
+      padding: 8px 12px;
       background-color: #FBF1DC;
       border: 1px solid #c9b999;
     }
 
-    .btn-classic {
-      font-family: Georgia, serif;
-      font-size: 90%;
-      background-color: #EADBBA;
-      color: #000;
-      border: 2px outset #8c7a53;
-      padding: 4px 12px;
+    details.faq-detalhe summary {
+      color: rgba(255, 0, 0, 1);
+      font-weight: bold;
       cursor: pointer;
+      line-height: 150%;
     }
 
-    .btn-classic:hover {
-      background-color: #94E6EA;
+    details.faq-detalhe summary:hover {
+      text-decoration: underline;
     }
 
-    .btn-classic:active {
-      border-style: inset;
-    }
-
-    .form-field {
-      margin-bottom: 10px;
-    }
-
-    .form-field label {
-      display: block;
-      font-size: 85%;
-      font-weight: bold;
-      margin-bottom: 3px;
-    }
-
-    .form-field input,
-    .form-field textarea {
-      width: 100%;
-      font-family: Georgia, serif;
-      font-size: 90%;
-      padding: 6px;
-      border: 1px solid #8c7a53;
-      background-color: #fff;
-    }
-
-    .entries-list {
-      max-height: 300px;
-      overflow-y: auto;
-      background: #fff;
-      border: 1px solid #c9b999;
-      padding: 8px 12px;
+    details.faq-detalhe .detalhe-corpo {
       margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dotted #b8a682;
     }
 
-    .entry-item {
-      border-bottom: 1px solid #e4dbbf;
-      padding: 8px 0;
+    details.faq-detalhe p {
+      margin: 0 0 10px 0;
     }
 
-    .entry-item:last-child {
-      border-bottom: 0;
+    details.faq-detalhe p:last-child {
+      margin-bottom: 0;
     }
 
-    .entry-meta {
-      font-size: 80%;
-      color: #523F05;
-      font-weight: bold;
+    details.faq-detalhe ul {
+      margin: 6px 0 4px 22px;
     }
 
-    .entry-msg {
-      margin: 4px 0 0 0 !important;
-      font-size: 92%;
-      overflow-wrap: anywhere;
+    details.faq-detalhe li {
+      margin-bottom: 6px;
     }
 
-    /* ================ FOOTER BANNER (#lastly) ================ */
+    /* ================ FOOTER VERDE (#lastly) ================ */
     #lastly {
       display: block;
       width: 100%;
@@ -287,286 +229,148 @@
   </style>
 </head>
 
-<body>
+<body id="topo">
 
-  <!-- Top Utility Links -->
+  <!-- Barra superior igual à Index -->
   <p class="topnav">
-    <a href="#oracoes">Orações</a> |
-    <a href="#recursos">Recursos</a> |
-    <a href="#livro">Livro de Visitas</a> |
-    <a href="sobre.html">Sobre o Projeto</a> |
+    <a href="index.html">← Início</a> |
+    <a href="#como-funciona">Como funciona</a> |
+    <a href="#lecionario">O Lecionário</a> |
+    <a href="#duvidas">Entenda mais</a> |
     <a href="faq.html">Perguntas Frequentes</a>
   </p>
 
-  <!-- Main Liturgical Banner -->
+  <!-- Banner Principal (Index) -->
   <div id="heading" role="banner">
     <h1 title="Ofício Diário">✝ Ofício Diário</h1>
   </div>
 
-  <!-- Sub-banner -->
+  <!-- Sub-banner (Index) -->
   <div id="litheading">
-    <h2 class="litheading">Devoção, Escrituras e Oração — Lecionário Comum Revisado</h2>
+    <h2>Conheça o Projeto — Um espaço para ler, orar e refletir</h2>
   </div>
 
-  <!-- Centered White Reading Sheet (#allofit) -->
+  <!-- Folha de leitura (#allofit em creme das orações) -->
   <div id="allofit">
 
-    <!-- Devotional Crucifix Image (upload crucifix.png to the same folder in your GitHub repo) -->
-    <div class="crucifix-box" id="crucifixContainer">
-      <img src="crucifixo.png" alt="Crucifixo" onerror="document.getElementById('crucifixContainer').style.display='none';" />
-    </div>
+    <p class="lead">Você não precisa conhecer a liturgia, saber o que é um lecionário ou pertencer a uma igreja luterana para usar este site. Aqui há palavras para acompanhar o dia, ler a Bíblia com atenção e reservar um momento de oração.</p>
 
-    <p class="verse">“O Senhor seja a tua luz e a tua salvação.”</p>
-    <p>Encontre aqui um espaço para a leitura das Escrituras, a oração e a paz ao longo do dia.</p>
-
-    <!-- Direct Tap-to-Pray Box -->
-    <div class="direct-box" id="directPrayerBox" onclick="goToPrayer()">
-      <p class="littleref">
-        <strong><a id="primaryPrayerLink" href="manha.html">Toque nesta frase</a></strong> para ir diretamente para a oração deste horário (<span id="prayerTimeLabel">Ofício Diário</span>).<br />
-        <span class="ref" id="prayerDesc">Roteiro principal com cânticos, Salmo do dia e leituras bíblicas do Lecionário Comum Revisado.</span>
+    <!-- Caixa de caminhos rápidos estilo Index -->
+    <div class="direct-box">
+      <p><strong>O que há aqui?</strong> Três caminhos de oração, para momentos diferentes:</p>
+      <p>
+        <a href="manha.html"><strong>Ofício Diário</strong></a> — Salmos, leituras bíblicas e orações para acompanhar o dia.<br />
+        <a href="noite.html"><strong>Breve Ofício da Noite</strong></a> — Uma oração mais curta para recordar o dia e descansar.<br />
+        <a href="paz.html"><strong>Ofício pela Paz</strong></a> — Orações pelas pessoas que sofrem com guerras, violência e conflitos.
       </p>
     </div>
 
     <hr />
 
-    <p>Ou selecione uma das opções abaixo:</p>
+    <h2 class="rubrica" id="como-funciona">Como funciona, na prática?</h2>
+    <p>Abra uma das orações e acompanhe o texto na ordem em que aparece. Você pode ler em voz alta ou em silêncio, fazer pausas e seguir no seu ritmo. Se estiver em grupo, as indicações de quem dirige e de quem responde ajudam a dividir a leitura. Sozinho, você pode ler as duas partes.</p>
+    <p>As leituras do Ofício Diário mudam conforme a data. No entanto, não é necessário começar pelo primeiro dia do ano nem recuperar dias anteriores.</p>
 
-    <!-- Quick Index -->
-    <p id="recursos"><strong>Índice</strong></p>
-    <p>
-      <a href="#oracoes">Orações Diárias</a><br />
-      <a href="#sobre">Sobre o Projeto e Lecionário</a><br />
-      <a href="#livro">Livro de Visitas &amp; Orações</a>
-    </p>
+    <h2 class="rubrica" id="lecionario">Por que as leituras mudam?</h2>
+    <p>Para os cristãos, o domingo é o dia central da semana de oração e culto, ligado à celebração da ressurreição de Jesus. Por isso, no calendário da igreja, cada domingo geralmente serve de referência para organizar os dias ao seu redor.</p>
+    <p>Este site apresenta as leituras de segunda a sábado, não as leituras do culto de domingo. De segunda a quarta, os textos geralmente retomam o domingo anterior; de quinta a sábado, preparam o domingo seguinte.</p>
+    <p>Essa organização vem do Lecionário Comum Revisado, um calendário de leituras bíblicas compartilhado por diferentes igrejas. As leituras dos domingos seguem um ciclo de três anos, chamado A, B e C.</p>
+    <p>Esse plano costuma fazer ainda mais sentido para quem participa, aos domingos, de uma comunidade que também utiliza o Lecionário Comum Revisado — no Brasil, geralmente são as igrejas que fazem parte do Conselho Nacional de Igrejas Cristãs (CONIC). Assim, as leituras dos dias da semana dialogam com as que a comunidade ouve no culto. No entanto, não é preciso ser luterano nem frequentar uma dessas igrejas para acompanhar as orações aqui.</p>
 
-    <hr />
-
-    <!-- Prayers Section -->
-    <p id="oracoes"><strong>Orações Diárias</strong></p>
-
-    <p class="indent">
-      <a href="manha.html"><strong>Ofício Diário (Manhã / Dia)</strong></a><br />
-      <span class="ref">Roteiro principal com cânticos, Salmo do dia e leituras bíblicas do Lecionário Comum Revisado.</span>
-    </p>
-
-    <p class="indent">
-      <a href="noite.html"><strong>Breve Ofício para Encerrar o Dia (Noite)</strong></a><br />
-      <span class="ref">Para o fim do dia: recolhimento, exame de consciência, entrega e descanso.</span>
-    </p>
-
-    <p class="indent">
-      <a href="paz.html"><strong>Ofício pela Paz no Mundo</strong></a><br />
-      <span class="ref">Oração especial: reconciliação, desarmamento, fim das guerras e clamor pelas nações.</span>
-    </p>
-
-    <!-- Project & FAQ Section -->
-    <p id="sobre"><strong>Guia e Informações</strong></p>
-
-    <p class="indent">
-      <a href="sobre.html">Conheça o Projeto e o Guia do Lecionário</a><br />
-      <span class="ref">Entenda o ciclo litúrgico, os anos A, B e C e a história do lecionário.</span>
-    </p>
-
-    <p class="indent">
-      <a href="faq.html">Perguntas Frequentes</a><br />
-      <span class="ref">Respostas a dúvidas sobre o luteranismo, a fé cristã e a vida de oração.</span>
-    </p>
+    <h2 class="rubrica">O que significa ser um projeto luterano?</h2>
+    <p>Este espaço nasce da tradição cristã luterana, ligada à Reforma do século XVI e a Martim Lutero. Essa herança aparece na importância dada às Escrituras, aos Salmos, à oração cotidiana e à confiança na graça de Deus.</p>
+    <p>O site é aberto a quem deseja conhecer essa tradição, orar ou simplesmente acompanhar as leituras. Cada pessoa pode se aproximar dos textos bíblicos com suas próprias perguntas, experiências e maneiras de compreendê-los.</p>
 
     <hr />
 
-    <!-- Community Guestbook & Like Counter -->
-    <p id="livro"><strong>Livro de Visitas &amp; Orações</strong></p>
-    <p>Deixe sua bênção, pedido de oração ou assinatura para os irmãos.</p>
+    <h2 class="rubrica" id="duvidas">Se quiser entender um pouco mais</h2>
 
-    <p class="indent">
-      <button id="btnLike" class="btn-classic" type="button">
-        <span>Amém / Curtir</span> (<strong id="likeCount">0</strong>)
-      </button>
-    </p>
-
-    <div class="guestbook-box">
-      <p style="margin-left:0;"><strong>Assinar o livro</strong></p>
-      <form id="guestbookForm">
-        <div class="form-field">
-          <label for="inputName">Nome:</label>
-          <input id="inputName" type="text" placeholder="Seu nome" required />
-        </div>
-        <div class="form-field">
-          <label for="inputLocation">Cidade/Estado (opcional):</label>
-          <input id="inputLocation" type="text" placeholder="Ex.: São Paulo / SP" />
-        </div>
-        <div class="form-field">
-          <label for="inputMessage">Mensagem ou oração:</label>
-          <textarea id="inputMessage" rows="3" placeholder="Escreva uma mensagem de paz ou intenção..." required></textarea>
-        </div>
-        <button type="submit" class="btn-classic" id="btnSubmit">Publicar assinatura</button>
-      </form>
-
-      <p style="margin: 14px 0 4px 0;"><strong>Mensagens da comunidade</strong></p>
-      <div id="entriesList" class="entries-list" aria-live="polite">
-        <p id="emptyNotice" class="ref" style="margin:0;">Ainda não há assinaturas. Seja o primeiro a assinar!</p>
+    <details class="faq-detalhe">
+      <summary>O que é um ofício de oração?</summary>
+      <div class="detalhe-corpo">
+        <p>É uma forma organizada de oração, com uma sequência de abertura, salmos, leituras e preces. A palavra “ofício” aqui não significa trabalho ou obrigação: é o nome tradicional dado a esses momentos de oração.</p>
       </div>
-    </div>
+    </details>
 
-    <!-- Bottom Green Banner (#lastly) -->
+    <details class="faq-detalhe">
+      <summary>O que são os anos A, B e C?</summary>
+      <div class="detalhe-corpo">
+        <p>É um ciclo de três anos usado para organizar especialmente as leituras dos domingos. No Ano A, há maior presença de Mateus; no Ano B, de Marcos; e no Ano C, de Lucas. João aparece nos três anos. Ao fim do ciclo, a sequência recomeça.</p>
+      </div>
+    </details>
+
+    <details class="faq-detalhe">
+      <summary>Quantos domingos existem no calendário de leituras?</summary>
+      <div class="detalhe-corpo">
+        <p>Um ano tem normalmente <strong>52 domingos</strong> e, em alguns casos, <strong>53</strong>. O lecionário acompanha esses domingos, mas não os numera simplesmente de 1 a 52: eles recebem nomes conforme o período do ano cristão, como domingos do Advento, da Quaresma e da Páscoa.</p>
+        <p>Alguns períodos têm duração variável, porque a data da Páscoa muda de ano para ano. Por isso, certos domingos do tempo após a Epifania ou após Pentecostes podem variar conforme o calendário.</p>
+        <p>O ciclo A–B–C abrange <strong>três anos litúrgicos completos</strong>. Depois do Ano C, volta-se ao Ano A.</p>
+      </div>
+    </details>
+
+    <details class="faq-detalhe">
+      <summary>Como são escolhidas as leituras de cada domingo?</summary>
+      <div class="detalhe-corpo">
+        <p>As leituras são organizadas antecipadamente no Lecionário Comum Revisado. Em geral, cada domingo reúne uma leitura do Antigo Testamento, um salmo, uma leitura do Novo Testamento e um trecho de um dos Evangelhos.</p>
+        <p>A escolha acompanha o calendário cristão: no Advento, no Natal, na Quaresma e na Páscoa, por exemplo, as passagens se relacionam com essas celebrações. Ao longo das demais semanas, as leituras também ajudam a conhecer diferentes partes da Bíblia.</p>
+      </div>
+    </details>
+
+    <details class="faq-detalhe">
+      <summary>Quem organizou esse calendário?</summary>
+      <div class="detalhe-corpo">
+        <p>O <strong>Lecionário Comum Revisado</strong> foi preparado por representantes de diferentes tradições cristãs reunidos na <em>Consulta sobre Textos Comuns</em> (<em>Consultation on Common Texts</em>), e publicado em 1992.</p>
+        <p>Ele desenvolveu trabalhos ecumênicos anteriores e dialoga com o lecionário dominical católico elaborado após o Concílio Vaticano II. A intenção era oferecer um conjunto compartilhado de leituras para que comunidades de diferentes igrejas pudessem acompanhar muitos dos mesmos textos bíblicos.</p>
+        <p>Não se trata de uma ordem criada por uma única pessoa, nem de uma lista de passagens escolhidas diariamente pelo responsável por este site.</p>
+      </div>
+    </details>
+
+    <details class="faq-detalhe">
+      <summary>E como funcionam as leituras de segunda a sábado?</summary>
+      <div class="detalhe-corpo">
+        <p>O domingo é o ponto de referência: as leituras diárias do site acompanham a semana em torno dele, sem repetir necessariamente os textos lidos no culto dominical.</p>
+        <p>De segunda a quarta, as leituras costumam retomar o domingo anterior. De quinta a sábado, preparam o próximo. Cada dia normalmente traz um salmo e duas leituras bíblicas.</p>
+        <p>Você pode começar pela leitura de hoje, sem precisar recuperar os dias anteriores.</p>
+      </div>
+    </details>
+
+    <details class="faq-detalhe">
+      <summary>Por que o Ano A não começa em janeiro?</summary>
+      <div class="detalhe-corpo">
+        <p>O ano litúrgico começa no <strong>primeiro domingo do Advento</strong>, geralmente no fim de novembro ou no começo de dezembro. É nesse momento que se passa de um ano do ciclo para o próximo.</p>
+        <p>Assim, um mesmo ano civil pode conter o fim de um ano litúrgico e o começo de outro. O nome A, B ou C se refere ao ciclo das leituras, não ao ano do calendário civil.</p>
+      </div>
+    </details>
+
+    <details class="faq-detalhe">
+      <summary>O que é o ano litúrgico?</summary>
+      <div class="detalhe-corpo">
+        <p>É a maneira como as igrejas organizam o ano em torno de acontecimentos e temas da tradição cristã. Começa com o Advento, antes do Natal, e passa por tempos como Epifania, Quaresma, Páscoa e Pentecostes. Entre as grandes celebrações, há semanas de acompanhamento da vida e dos ensinamentos de Jesus.</p>
+      </div>
+    </details>
+
+    <details class="faq-detalhe">
+      <summary>Onde posso consultar as fontes das leituras?</summary>
+      <div class="detalhe-corpo">
+        <p>Para quem deseja conferir o calendário e conhecer melhor o lecionário:</p>
+        <ul>
+          <li><a href="https://portal-luterano-files.ieclb.org.br/_arquivos/201111/d5e4da0ead8ba8cd2962216e686c0a5b.pdf" rel="noopener" target="_blank">Tabela do Lecionário — IECLB (PDF)</a></li>
+          <li><a href="https://lectionary.library.vanderbilt.edu/" rel="noopener" target="_blank">Vanderbilt Divinity Library — Revised Common Lectionary</a></li>
+        </ul>
+      </div>
+    </details>
+
+    <p style="margin-top: 20px;">
+      <a href="#topo">↑ Voltar ao topo</a> | <a href="index.html">Voltar à página inicial</a>
+    </p>
+
+    <!-- Rodapé verde igual ao da Index -->
     <div id="lastly">
       <p>Organizado e mantido por <strong>Daniel Augusto Ribeiro</strong></p>
-      <p>
-        <a href="sobre.html">Conheça o projeto e o lecionário</a> |
-        <a href="faq.html">Perguntas frequentes</a>
-      </p>
+      <p>Sola Gratia · Sola Fide · Solus Christus · Sola Scriptura</p>
     </div>
 
   </div><!-- id="allofit" -->
-
-  <!-- REAL-TIME FIREBASE INTEGRATION -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getFirestore, doc, onSnapshot, setDoc, updateDoc, increment, collection, addDoc, serverTimestamp, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyCSMB6IM_ACKvJw7RngqN_0aXblv4YgvQI",
-      authDomain: "oficio-diario.firebaseapp.com",
-      projectId: "oficio-diario",
-      storageBucket: "oficio-diario.firebasestorage.app",
-      messagingSenderId: "705969502164",
-      appId: "1:705969502164:web:b907b793265eeffc670841"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-
-    const btnLike = document.getElementById('btnLike');
-    const likeCount = document.getElementById('likeCount');
-    const guestbookForm = document.getElementById('guestbookForm');
-    const entriesList = document.getElementById('entriesList');
-    const emptyNotice = document.getElementById('emptyNotice');
-
-    const likeDocRef = doc(db, "stats", "likes");
-
-    function aplicarBloqueioCurtida() {
-      btnLike.disabled = true;
-      btnLike.style.opacity = "0.75";
-      btnLike.style.cursor = "default";
-      btnLike.querySelector('span:first-child').innerText = "✓ Você curtiu";
-    }
-
-    if (localStorage.getItem('site_oficio_curtiu')) {
-      aplicarBloqueioCurtida();
-    }
-
-    onSnapshot(likeDocRef, (docSnap) => {
-      if (docSnap.exists()) {
-        likeCount.innerText = docSnap.data().count || 0;
-      } else {
-        likeCount.innerText = 0;
-      }
-    });
-
-    btnLike.addEventListener('click', async () => {
-      if (localStorage.getItem('site_oficio_curtiu')) return;
-
-      localStorage.setItem('site_oficio_curtiu', 'true');
-      aplicarBloqueioCurtida();
-
-      try {
-        await updateDoc(likeDocRef, { count: increment(1) });
-      } catch (e) {
-        await setDoc(likeDocRef, { count: 1 });
-      }
-    });
-
-    const q = query(collection(db, "guestbook"), orderBy("timestamp", "desc"), limit(50));
-
-    onSnapshot(q, (snapshot) => {
-      if (snapshot.empty) {
-        emptyNotice.style.display = "block";
-        entriesList.innerHTML = "";
-        entriesList.appendChild(emptyNotice);
-        return;
-      }
-
-      emptyNotice.style.display = "none";
-      entriesList.innerHTML = "";
-
-      snapshot.forEach((doc) => {
-        const data = doc.data();
-        const dateStr = data.timestamp ? new Date(data.timestamp.toDate()).toLocaleDateString('pt-BR') : 'Hoje';
-
-        const entryDiv = document.createElement('div');
-        entryDiv.className = 'entry-item';
-        entryDiv.innerHTML = `
-          <div class="entry-meta">
-            ${escapeHtml(data.name)} ${data.location ? `(${escapeHtml(data.location)})` : ''} — ${dateStr}
-          </div>
-          <p class="entry-msg">${escapeHtml(data.message)}</p>
-        `;
-        entriesList.appendChild(entryDiv);
-      });
-    });
-
-    guestbookForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const name = document.getElementById('inputName').value;
-      const location = document.getElementById('inputLocation').value;
-      const message = document.getElementById('inputMessage').value;
-
-      try {
-        await addDoc(collection(db, "guestbook"), {
-          name: name,
-          location: location,
-          message: message,
-          timestamp: serverTimestamp()
-        });
-        guestbookForm.reset();
-      } catch (err) {
-        alert("Certifique-se de que o Firestore Database está ativo no painel do Firebase.");
-      }
-    });
-
-    function escapeHtml(str) {
-      if (!str) return '';
-      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    }
-  </script>
-
-  <!-- AUTOMATIC DAY/NIGHT PRAYER SELECTION -->
-  <script>
-    const HORA_INICIO_NOITE = 18;
-    const HORA_INICIO_DIA = 5;
-    let urlAtual = 'manha.html';
-
-    function atualizarOracaoPrincipal() {
-      const hora = new Date().getHours();
-      const noite = hora >= HORA_INICIO_NOITE || hora < HORA_INICIO_DIA;
-      const label = document.getElementById('prayerTimeLabel');
-      const desc = document.getElementById('prayerDesc');
-      const link = document.getElementById('primaryPrayerLink');
-
-      urlAtual = noite ? 'noite.html' : 'manha.html';
-      if (link) link.href = urlAtual;
-      if (label) {
-        label.textContent = noite
-          ? 'Breve Ofício para Encerrar o Dia'
-          : 'Ofício Diário';
-      }
-      if (desc) {
-        desc.textContent = noite
-          ? 'Oração para a noite: recolhimento, exame de consciência, entrega e descanso.'
-          : 'Roteiro principal com cânticos, Salmo do dia e leituras bíblicas do Lecionário Comum Revisado.';
-      }
-    }
-
-    function goToPrayer() {
-      window.location.href = urlAtual;
-    }
-
-    atualizarOracaoPrincipal();
-    setInterval(atualizarOracaoPrincipal, 60000);
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) atualizarOracaoPrincipal();
-    });
-  </script>
 
 </body>
 </html>
