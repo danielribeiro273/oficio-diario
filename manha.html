@@ -1,577 +1,544 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ofício Diário - Com leituras do LCR (2026–2027)</title>
-<link href="manifest.json" rel="manifest"/>
-<meta content="#7a1c1c" name="theme-color"/>
-<link href="icon-512.png" rel="apple-touch-icon"/>
-<!-- Fontes de alta legibilidade para texto devocional longo -->
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Lora:ital,wght@0,400;0,600;1,400;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="manifest.json" rel="manifest">
+<meta content="#ff0000" name="theme-color">
+<link href="icon-512.png" rel="apple-touch-icon">
 <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js')
-          .then(() => console.log('PWA Service Worker Registrado com Sucesso!'))
-          .catch((err) => console.log('Falha ao registrar Service Worker:', err));
-      });
-    }
-  </script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .then(() => console.log('PWA Service Worker Registrado com Sucesso!'))
+        .catch((err) => console.log('Falha ao registrar Service Worker:', err));
+    });
+  }
+</script>
 <style>
-    :root {
-      --bg-main: #fcfaf7;
-      --bg-card: #ffffff;
-      --text-main: #2c2926;
-      --text-muted: #615a55;
-      --primary: #7a1c1c; /* Vermelho sacro / rubrica */
-      --primary-hover: #5d1313;
-      --accent-gold: #b08d57;
-      --accent-bg: #faf6f0;
-      --border-color: #e8e2d9;
-      --radius: 12px;
-      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
-      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.06);
-    }
+@charset "utf-8";
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+body {
+  background: rgba(255, 247, 230, 1.0);
+  font-size: 1.4em;
+  color: #000000;
+}
 
-    html {
-      scroll-behavior: smooth;
-    }
+#stuffing {
+  padding: 2px;
+  background: rgba(255, 247, 230, 1.0);
+}
 
-    body {
-      background-color: var(--bg-main);
-      color: var(--text-main);
-      font-family: 'Lora', Georgia, serif;
-      font-size: 1.1rem;
-      line-height: 1.8;
-      padding: 32px 16px;
-      -webkit-font-smoothing: antialiased;
-    }
+h1 {
+  font-size: 108%;
+  color: rgba(255, 0, 0, 1);
+  margin-top: 2%;
+  margin-right: 10%;
+  margin-left: 10%;
+  margin-bottom: 2%;
+}
 
-    #stuffing {
-      max-width: 760px;
-      margin: 0 auto;
-      background-color: var(--bg-card);
-      padding: 48px 40px;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-md);
-      border: 1px solid var(--border-color);
-    }
+h2 {
+  font-size: 104%;
+  margin-top: 2%;
+  margin-right: 10%;
+  margin-left: 10%;
+  margin-bottom: 1%;
+}
 
-    /* TYPOGRAPHY */
-    h1 {
-      font-family: 'Cinzel', serif;
-      font-size: 1.8rem;
-      color: var(--primary);
-      margin-top: 36px;
-      margin-bottom: 16px;
-      border-bottom: 2px solid var(--primary);
-      font-weight: 700;
-      padding-bottom: 6px;
-      letter-spacing: 0.5px;
-    }
+h3 {
+  font-size: 102%;
+  margin-top: 1%;
+  margin-right: 2%;
+  margin-left: 10%;
+  margin-bottom: .5%;
+}
 
-    h2 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.25rem;
-      color: var(--text-main);
-      margin-top: 24px;
-      margin-bottom: 12px;
-      font-weight: 700;
-    }
+p {
+  font-size: 100%;
+  margin-top: 0;
+  margin-right: 30%;
+  margin-left: 10%;
+  margin-bottom: 1%;
+  line-height: 150%;
+}
 
-    h3 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.1rem;
-      margin-top: 18px;
-      margin-bottom: 8px;
-      color: var(--text-muted);
-    }
+audio {
+  margin-top: .5%;
+  margin-right: 2%;
+  margin-left: 10%;
+  margin-bottom: .25%;
+  border: 3px solid red;
+}
 
-    p {
-      margin-bottom: 16px;
-    }
+.red {
+  color: rgba(255, 0, 0, 1);
+}
 
-    .red {
-      color: var(--primary);
-      font-weight: 600;
-    }
+.indent {
+  padding-left: 2%;
+  display: inline-block;
+}
 
-    em .red, .red em {
-      font-style: italic;
-      font-weight: normal;
-    }
+.indent2 {
+  padding-left: 4%;
+  display: inline-block;
+}
 
-    .indent { padding-left: 24px; display: block; }
-    .indent2 { padding-left: 48px; display: block; }
-    .indent3 { padding-left: 72px; display: block; }
+.indent3 {
+  padding-left: 6%;
+  display: inline-block;
+}
 
-    /* LINKS */
-    a {
-      color: var(--primary);
-      text-decoration: underline;
-      transition: color 0.2s;
-    }
+a:link, a:visited, a:active {
+  color: rgba(51, 102, 255, 1);
+  text-decoration: none;
+}
 
-    a:hover {
-      color: var(--primary-hover);
-    }
+a:hover {
+  color: rgba(51, 102, 255, 1);
+  text-decoration: underline;
+}
 
-    hr {
-      border: none;
-      border-top: 1px solid var(--border-color);
-      margin: 32px 0;
-    }
+hr {
+  margin-left: 10%;
+  margin-right: 30%;
+}
 
-    /* SELETOR DE DATA & SUBCABEÇALHO */
-    .seletor-data {
-      background-color: var(--accent-bg);
-      padding: 16px 20px;
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius);
-      margin-bottom: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: var(--shadow-sm);
-    }
+/* Ajustes mínimos para os controles de data e seleção de leitura do seu site */
+.controles-simples {
+  margin-top: 1%;
+  margin-right: 30%;
+  margin-left: 10%;
+  margin-bottom: 1.5%;
+  font-size: 85%;
+}
 
-    .blue-label {
-      color: var(--primary);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
+.controles-simples input,
+.controles-simples select,
+.controles-simples button {
+  font-size: 90%;
+  font-family: inherit;
+}
 
-    .seletor-data input[type="date"] {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.95rem;
-      padding: 8px 12px;
-      background: #ffffff;
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      color: var(--text-main);
-      outline: none;
-      transition: border-color 0.2s;
-    }
+details#msg-orar {
+  margin-left: 10%;
+  margin-right: 30%;
+  margin-bottom: 1.5%;
+}
 
-    .seletor-data input[type="date"]:focus {
-      border-color: var(--primary);
-    }
+details#msg-orar summary {
+  color: rgba(255, 0, 0, 1);
+  cursor: pointer;
+}
 
-    .subcabecalho-info {
-      background-color: var(--primary);
-      color: #ffffff;
-      padding: 16px 20px;
-      border-radius: var(--radius);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 600;
-      margin-bottom: 28px;
-      text-align: center;
-      line-height: 1.5;
-      box-shadow: var(--shadow-sm);
-    }
+details#msg-orar p {
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 0.5em;
+}
 
-    /* BLOCO EXPANSÍVEL "ANTES DE COMECAR" */
-    details#msg-orar {
-      background-color: var(--accent-bg) !important;
-      border: 1px solid var(--border-color) !important;
-      border-radius: var(--radius) !important;
-      padding: 16px 20px !important;
-      margin-bottom: 28px !important;
-      font-size: 1rem !important;
-      box-shadow: var(--shadow-sm);
-    }
+.video-container {
+  margin-left: 10%;
+  margin-right: 30%;
+  margin-bottom: 1%;
+}
 
-    details#msg-orar summary {
-      color: var(--primary) !important;
-      font-family: 'Plus Jakarta Sans', sans-serif !important;
-      font-weight: 700 !important;
-      cursor: pointer;
-      font-size: 1.05rem !important;
-      outline: none;
-      user-select: none;
-    }
+.video-container iframe {
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
 
-    /* SUNDAY CARD */
-    .card-domingo {
-      background-color: var(--accent-bg);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius);
-      padding: 28px;
-      margin: 24px 0;
-      box-shadow: var(--shadow-sm);
-    }
+@media print {
+  body, #stuffing {
+    background: rgba(255, 255, 255, 1.0);
+  }
+  .red, h1 {
+    color: rgba(255, 0, 0, 1);
+  }
+  .controles-simples {
+    display: none;
+  }
+}
 
-    .card-domingo h2 {
-      font-family: 'Cinzel', serif;
-      color: var(--primary);
-      margin-top: 0;
-    }
+@media only screen and (max-width: 480px) {
+  body, #stuffing {
+    background: rgba(255, 247, 230, 1.0);
+    font-size: 1.4em;
+  }
+  h1 {
+    font-size: 106%;
+    margin-right: 2px;
+    margin-left: 0%;
+  }
+  h2 {
+    font-size: 104%;
+    margin-right: 6%;
+    margin-left: 0%;
+  }
+  h3 {
+    font-size: 102%;
+    margin-right: 2px;
+    margin-left: 0%;
+  }
+  p, .controles-simples, details#msg-orar, hr, .video-container {
+    margin-right: 1%;
+    margin-left: 0%;
+  }
+  audio {
+    margin-right: 2%;
+    margin-left: 0%;
+    border: 1px solid red;
+  }
+}
 
-    /* AUDIO PLAYERS & VIDEO */
-    audio {
-      width: 100%;
-      margin: 16px 0;
-      border-radius: 8px;
-    }
+@media only screen and (min-width: 568px) {
+  h1, h2, h3, p, .controles-simples, details#msg-orar, hr, .video-container {
+    margin-right: 6%;
+    margin-left: 2%;
+  }
+  audio {
+    margin-left: 2%;
+    border: 1px solid red;
+  }
+}
 
-    .video-container {
-      position: relative;
-      padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
-      height: 0;
-      overflow: hidden;
-      border-radius: var(--radius);
-      border: 1px solid var(--border-color);
-      margin: 20px 0;
-      background: #000;
-      box-shadow: var(--shadow-sm);
-    }
+@media only screen and (min-width: 640px) {
+  h1, h2, h3, p, .controles-simples, details#msg-orar, hr, .video-container {
+    margin-right: 6%;
+    margin-left: 4%;
+  }
+  audio {
+    margin-left: 4%;
+    border: 1px solid red;
+  }
+}
 
-    .video-container iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
+@media only screen and (min-width: 768px) {
+  h1, h2, h3, p, .controles-simples, details#msg-orar, hr, .video-container {
+    margin-right: 6%;
+    margin-left: 4%;
+  }
+  audio {
+    margin-left: 4%;
+    border: 1px solid red;
+  }
+}
 
-    /* FOOTER */
-    footer {
-      text-align: center;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-top: 40px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border-color);
-    }
+@media only screen and (min-width: 960px) {
+  h1, h2, h3, p, .controles-simples, details#msg-orar, hr, .video-container {
+    margin-right: 12%;
+    margin-left: 4%;
+  }
+  audio {
+    margin-left: 4%;
+    border: 1px solid red;
+  }
+}
 
-    footer p {
-      margin: 4px 0;
-    }
+@media only screen and (min-width: 1024px) {
+  h1, h2 {
+    margin-right: 10%;
+    margin-left: 10%;
+  }
+  h3 {
+    margin-right: 2%;
+    margin-left: 10%;
+  }
+  p, .controles-simples, details#msg-orar, hr, .video-container {
+    margin-right: 30%;
+    margin-left: 10%;
+  }
+  audio {
+    margin-left: 10%;
+    border: 3px solid red;
+  }
+}
 
-    /* RESPONSIVIDADE CELULARES */
-    @media only screen and (max-width: 600px) {
-      body {
-        padding: 12px 8px;
-        font-size: 1rem;
-      }
-
-      #stuffing {
-        padding: 24px 18px;
-        border-radius: 8px;
-      }
-
-      h1 {
-        font-size: 1.5rem;
-      }
-
-      h2 {
-        font-size: 1.15rem;
-      }
-
-      .seletor-data {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 14px;
-      }
-
-      .seletor-data input[type="date"] {
-        width: 100%;
-      }
-
-      .card-domingo {
-        padding: 20px 16px;
-      }
-
-      .indent { padding-left: 14px; }
-      .indent2 { padding-left: 28px; }
-      .indent3 { padding-left: 42px; }
-    }
-
-    /* EXPERIÊNCIA DE LEITURA */
-    :root { --reader-scale: 1; }
-    body { padding-top: 18px; }
-    #stuffing { max-width: 820px; }
-    .reader-top { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:22px; font-family:'Plus Jakarta Sans',sans-serif; }
-    .reader-brand { font-family:'Cinzel',serif; font-size:1.22rem; font-weight:700; color:var(--primary); text-decoration:none; }
-    .reader-back { font-size:.84rem; font-weight:700; text-decoration:none; border:1px solid var(--border-color); padding:8px 13px; border-radius:9px; }
-    .reader-hero { text-align:center; padding:25px 16px 20px; background:linear-gradient(150deg,#fffdf9,#faf3e9); border:1px solid #e8dcca; border-radius:16px; margin-bottom:20px; }
-    .reader-eyebrow { font-family:'Plus Jakarta Sans',sans-serif; color:var(--accent-gold); font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:2px; }
-    .reader-hero h2 { font-family:'Cinzel',serif; font-size:1.65rem; color:var(--primary); margin:9px 0 7px; }
-    .reader-hero p { font-size:.94rem; color:var(--text-muted); margin-bottom:17px; }
-    .reader-start { display:inline-flex; justify-content:center; align-items:center; min-height:48px; padding:11px 24px; background:var(--primary); color:white; text-decoration:none; border-radius:10px; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:.95rem; }
-    .reader-start:hover { background:var(--primary-hover); color:white; }
-    .reader-tools { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:13px 15px; border:1px solid var(--border-color); border-radius:12px; margin:0 0 18px; font-family:'Plus Jakarta Sans',sans-serif; font-size:.84rem; }
-    .reader-tool-group { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-    .reader-tools button, .reader-date-nav button, .reader-index-toggle { background:#fff; color:var(--primary); border:1px solid #d8c8b7; border-radius:8px; padding:9px 12px; min-height:40px; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; cursor:pointer; }
-    .reader-tools button:hover, .reader-date-nav button:hover { background:var(--accent-bg); }
-    .reader-date-nav { display:flex; gap:8px; align-items:center; }
-    .reader-date-nav button { white-space:nowrap; font-size:.83rem; }
-    .reader-index { margin:16px 0 26px; border:1px solid var(--border-color); border-radius:12px; overflow:hidden; }
-    .reader-index summary { cursor:pointer; padding:14px 18px; background:var(--accent-bg); color:var(--primary); font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; }
-    .reader-index nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding:14px; }
-    .reader-index a { display:block; padding:10px 12px; border:1px solid var(--border-color); border-radius:9px; text-decoration:none; font-family:'Plus Jakarta Sans',sans-serif; font-size:.83rem; font-weight:600; }
-    .reader-index a:hover { background:var(--accent-bg); }
-    #conteudo-semana { font-size:calc(1em * var(--reader-scale)); }
-    #conteudo-semana > h1 { scroll-margin-top:70px; }
-    #conteudo-semana p { line-height:1.9; }
-    .reader-progress { position:fixed; top:0; left:0; width:0; height:4px; background:var(--accent-gold); z-index:100; transition:width .1s linear; }
-    .reader-floating { position:fixed; right:18px; bottom:20px; z-index:90; background:var(--primary); color:white; border-radius:50px; padding:12px 17px; text-decoration:none; font-family:'Plus Jakarta Sans',sans-serif; font-size:.82rem; font-weight:700; box-shadow:0 5px 20px #0002; }
-    .reader-floating:hover { color:white; background:var(--primary-hover); }
-    .reader-finish { margin:30px 0; text-align:center; padding:22px; border:1px solid #e8dcca; border-radius:14px; background:var(--accent-bg); }
-    .reader-finish p { margin-bottom:14px; }
-    body.reader-night { --bg-main:#171614; --bg-card:#25221f; --text-main:#f2e9dc; --text-muted:#c7b9a8; --primary:#e7b4a5; --primary-hover:#f1c5b7; --accent-bg:#302a24; --border-color:#55473b; --accent-gold:#d3b37c; }
-    body.reader-night .reader-hero { background:#302a24; border-color:#55473b; }
-    body.reader-night .reader-start, body.reader-night .reader-floating { background:#81352d; color:#fff; }
-    body.reader-night .reader-tools button, body.reader-night .reader-date-nav button { background:#302a24; }
-    body.reader-night .seletor-data input, body.reader-night .reader-index a { background:#302a24; color:var(--text-main); }
-    body.reader-night .subcabecalho-info { background:#65302a; }
-    body.reader-night audio { color-scheme:dark; }
-    @media(max-width:600px) { .reader-hero h2 { font-size:1.35rem; } .reader-index nav { grid-template-columns:1fr; } .reader-date-nav { width:100%; justify-content:space-between; } .reader-date-nav button { flex:1; } .reader-tools { align-items:stretch; } .reader-floating { bottom:12px; right:12px; padding:11px 14px; } }
-    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
-  </style>
+@media only screen and (min-width: 1200px) {
+  h1, h2 {
+    margin-right: 10%;
+    margin-left: 10%;
+  }
+  h3 {
+    margin-right: 2%;
+    margin-left: 10%;
+  }
+  p, .controles-simples, details#msg-orar, hr, .video-container {
+    margin-right: 30%;
+    margin-left: 10%;
+  }
+  audio {
+    margin-left: 10%;
+    border: 3px solid red;
+  }
+}
+</style>
 </head>
 <body>
 <div id="stuffing">
-<div aria-hidden="true" class="reader-progress" id="reader-progress"></div>
-<div class="reader-top"><a class="reader-brand" href="index.html">Ofício Diário</a><a class="reader-back" href="index.html">Voltar ao início</a></div>
-<section aria-label="Começar oração" class="reader-hero"><div class="reader-eyebrow">Liturgia e oração</div><h2>Um tempo diante de Deus</h2><p>Respire. Recolha o coração. Comece quando estiver pronto.</p><a class="reader-start" href="#pausa-inicial" id="reader-start">Entrar em oração</a></section>
-<div class="reader-tools"><div class="reader-tool-group"><span>Leitura</span><button aria-label="Diminuir tamanho do texto" id="reader-smaller" type="button">A−</button><button aria-label="Aumentar tamanho do texto" id="reader-larger" type="button">A+</button><button aria-pressed="false" id="reader-night" type="button">Modo noturno</button></div><div class="reader-date-nav"><button id="reader-prev" type="button">Dia anterior</button><button id="reader-today" type="button">Hoje</button><button id="reader-next" type="button">Próximo dia</button></div></div>
-<div class="seletor-data">
-<label class="blue-label" for="test-date">Selecionar data (2026–2027): </label>
-<input id="test-date" onchange="testarData(this.value)" type="date"/>
+
+<p>
+<a href="index.html">Voltar ao início</a>
+</p>
+
+<div class="controles-simples">
+  <label class="red" for="test-date">Data (2026–2027): </label>
+  <input id="test-date" onchange="testarData(this.value)" type="date">
+  <button id="reader-prev" type="button">Anterior</button>
+  <button id="reader-today" type="button">Hoje</button>
+  <button id="reader-next" type="button">Próximo</button>
 </div>
-<div class="subcabecalho-info" id="subcabecalho-info">
-  Carregando informações do dia...
-</div>
-<!-- Orientação de Leitura e Oração com ID id="msg-orar" em formato expansível -->
+
+<p id="subcabecalho-info">
+Carregando informações do dia...
+</p>
+
 <details id="msg-orar">
-<summary>Silêncio diante de Deus</summary>
-<div style="margin-top: 12px;">
-<p>Respira e permanece em silêncio diante de Deus. Vem como estás; ele conhece teu coração.</p>
-<p>Ora com os Salmos, escuta as Escrituras e apresenta a Deus tua vida e teu próximo.</p>
-<p style="margin-bottom: 0;">Lê devagar. Guarda silêncio sempre que precisares.</p>
-</div>
+  <summary><em>Silêncio diante de Deus</em></summary>
+  <p>Respira e permanece em silêncio diante de Deus. Vem como estás; ele conhece teu coração.</p>
+  <p>Ora com os Salmos, escuta as Escrituras e apresenta a Deus tua vida e teu próximo.</p>
+  <p>Lê devagar. Guarda silêncio sempre que precisares.</p>
 </details>
-<details class="reader-index" id="reader-index"><summary>Índice da oração — toque para navegar</summary><nav aria-label="Etapas da oração">
-<a href="#inicio-oracao">Início</a><a href="#sec-abertura">Abertura</a><a href="#sec-confissao">Confissão</a><a href="#sec-cantico">Cântico</a><a href="#sec-salmos">Salmos</a><a href="#sec-leituras">Leituras</a><a href="#sec-credo">Credo</a><a href="#sec-oracoes">Orações</a><a href="#sec-encerramento">Encerramento</a>
-</nav></details>
+
 <div id="conteudo-domingo" style="display: none;">
-<div class="card-domingo" id="inicio-domingo">
-<h2>Dia do Senhor (Domingo)</h2>
-<p class="red" id="domingo-festa-nome" style="font-size: 1.1em;"></p>
-<p>O Domingo é o dia da ressurreição do Senhor.</p>
-<p>No Domingo, a Igreja se reúne para ouvir a Palavra, celebrar a ressurreição de Cristo e participar da comunhão.</p>
-<p>“Onde dois ou três estiverem reunidos em meu nome, ali estou eu no meio deles.” (Mateus 18:20)</p>
-<p>Durante a semana, as leituras do Lecionário nos acompanham; no Domingo, a Igreja se reúne para o culto.</p>
-<hr/>
-<h2>Tempo de reflexão e descanso</h2>
-<p>Guarda este dia para o descanso, a oração e a comunhão. Na Ceia do Senhor, Cristo fortalece a fé e renova a esperança.</p>
-<p class="red"><strong>Que o Senhor te conceda um Domingo santo e repousante.</strong></p>
-<hr/>
-<p><strong>LCI 503 — Quem só em Deus, o Pai, confia</strong></p>
-<div class="video-container">
-<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" src="https://www.youtube.com/embed/4I41k8TUPDo" title="LCI 503 - Quem só em Deus, o Pai, confia">
-</iframe>
-</div>
-<p style="margin-top: 10px;">
-<a href="https://www.youtube.com/watch?v=4I41k8TUPDo" rel="noopener" target="_blank">
-<strong>Ouvir no YouTube: LCI 503 - Quem só em Deus, o Pai, confia</strong>
-</a>
-</p>
-</div>
-</div>
-<div id="conteudo-semana">
-<h1 id="inicio-oracao">Ofício Diário</h1>
-<section id="pausa-inicial" style="text-align:center; padding:28px 20px; margin:12px 0 30px; background:var(--accent-bg); border:1px solid var(--border-color); border-radius:var(--radius);">
-<p class="red" style="margin-bottom:10px;"><em>Silêncio e oração pessoal</em></p>
-<p style="margin-bottom:12px;">Aquieta-te diante de Deus. Respira, lembra-te de sua misericórdia e apresenta-lhe em silêncio o que trazes no coração.</p>
-<p style="font-style:italic; color:var(--text-muted); margin-bottom:0;">Permanece em silêncio. Quando estiveres pronto, começa a oração.</p>
-</section>
-<p class="red"><em>Todos juntos</em></p>
-<p>
-    Em nome do Pai, do Filho e do Espírito Santo.<br/>
-<strong>Amém.</strong>
-</p>
-<p class="red" style="font-style: italic; margin-top: 15px; margin-bottom: 8px;">Cante com o áudio ou siga diretamente para a Abertura.</p>
-<audio controls="" preload="metadata">
-<source src="deustrino.mp3" type="audio/mpeg"/>
-    Seu navegador não suporta o elemento de áudio.
-  </audio>
-<div style="background-color: var(--accent-bg); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 18px 20px; margin: 20px 0;">
-<p class="blue-label" style="margin-top: 0; margin-bottom: 5px;">
-      LCI 003 — Deus Trino
-    </p>
-<p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px; font-style: italic;">
-<strong>Letra e Música:</strong> Paullo Roberto (1994) | <strong>Uso Litúrgico:</strong> Acolhida e Invocação
-    </p>
-<p style="line-height: 1.6; margin-bottom: 0;">
-      //: Em nome do Pai,<br/>
-      e do Filho,<br/>
-      e do Espírito Santo,<br/>
-      estamos aqui. ://<br/><br/>
-      Para louvar e agradecer,<br/>
-      bendizer e adorar,<br/>
-      estamos aqui, Senhor,<br/>
-      ao teu dispor.<br/><br/>
-      Para louvar e agradecer,<br/>
-      bendizer e adorar,<br/>
-      te aclamar,<br/>
-      Deus trino de amor.
-    </p>
-</div>
-<h1 id="sec-abertura">Abertura</h1>
-<h2>Orações Iniciais</h2>
-<p class="red"><em>Dirigente</em></p>
-<p>Senhor, abre os meus lábios.</p>
-<p class="red"><em>Resposta</em></p>
-<p>E a minha boca anunciará o teu louvor.</p>
-<p class="red"><em>Dirigente</em></p>
-<p>Ó Deus, vem em meu auxílio.</p>
-<p class="red"><em>Resposta</em></p>
-<p>Senhor, apressa-te em socorrer-me.</p>
-<p class="red"><em>Todos juntos</em></p>
-<p>
-  Glória ao Pai, ao Filho e ao Espírito Santo:<br/>
-  como era no princípio, agora e sempre. Amém.
+  <h1 id="inicio-domingo">Dia do Senhor (Domingo)</h1>
+  <p class="red" id="domingo-festa-nome"></p>
+  <p>O Domingo é o dia da ressurreição do Senhor.</p>
+  <p>No Domingo, a Igreja se reúne para ouvir a Palavra, celebrar a ressurreição de Cristo e participar da comunhão.</p>
+  <p>“Onde dois ou três estiverem reunidos em meu nome, ali estou eu no meio deles.” <em>Mateus 18:20</em></p>
+  <p>Durante a semana, as leituras do Lecionário nos acompanham; no Domingo, a Igreja se reúne para o culto.</p>
+
+  <h2>Tempo de reflexão e descanso</h2>
+  <p>Guarda este dia para o descanso, a oração e a comunhão. Na Ceia do Senhor, Cristo fortalece a fé e renova a esperança.</p>
+  <p class="red"><em>Que o Senhor te conceda um Domingo santo e repousante.</em></p>
+
+  <h2>Hino: LCI 503 — Quem só em Deus, o Pai, confia</h2>
+  <div class="video-container">
+    <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen src="https://www.youtube.com/embed/4I41k8TUPDo" title="LCI 503 - Quem só em Deus, o Pai, confia"></iframe>
+  </div>
+  <p>
+    <a href="https://www.youtube.com/watch?v=4I41k8TUPDo" rel="noopener" target="_blank">Ouvir no YouTube: LCI 503 - Quem só em Deus, o Pai, confia</a>
   </p>
-<p class="red"><em>Oração de entrega</em></p>
-<p>Pai celestial, dou-te graças por Jesus Cristo e por me guardares até esta hora. Guarda-me do pecado e do mal; guia meus pensamentos, palavras e obras. Em tuas mãos entrego meu corpo, minha alma e tudo o que tenho. Fica comigo e concede-me tua paz. Amém.</p>
-<h1 id="sec-confissao">Confissão de Pecados</h1>
-<p class="red"><em>Dirigente</em></p>
-<p>Confessemos nossos pecados diante de Deus, que é santo e rico em misericórdia.</p>
-<p class="red"><em>Momento de silêncio para reflexão pessoal.</em></p>
-<p class="red"><em>Todos juntos, ajoelhados ou curvados:</em></p>
-<p>Deus misericordioso, confesso que pequei em pensamentos, palavras e ações; deixei de fazer o bem e não amei como deveria. Tem piedade de mim por Jesus Cristo. Perdoa meus pecados, renova meu coração e guia-me pelo teu Espírito no caminho do amor. Amém.</p>
-<p class="red"><em>Anúncio da Graça</em></p>
-<p>Ouvi a boa-nova: em Jesus Cristo, Deus nos reconcilia consigo. Cristo morreu e ressuscitou; nele há perdão, vida e paz. Recebe esta promessa com fé: a graça de Deus é maior que o nosso pecado. Amém.</p>
-<h1 id="sec-cantico">Cântico Bíblico do Dia</h1>
-<div id="cantico-diario">
-<p class="red">Carregando cântico...</p>
 </div>
-<h1 id="sec-salmos">Salmos</h1>
-<p class="red" style="font-style: italic;"></p>
-<p class="red"><em>Oração antes do Salmo</em></p>
-<p>Senhor, abre meu coração à tua Palavra. Ensina-me a confiar, agradecer, arrepender-me e pedir. Guia-me em teus caminhos. Amém.</p>
-<div id="container-salmo-rcl">
-<p class="red">Carregando Salmo...</p>
-</div>
-<p class="red"><em>Doxologia (Conclusão do Salmo)</em></p>
-<p>
-    Glória ao Pai, ao Filho e ao Espírito Santo:<br/>
+
+<div id="conteudo-semana">
+
+  <h1 id="inicio-oracao">Ofício Diário</h1>
+
+  <p class="red"><em>Silêncio e oração pessoal</em></p>
+  <p>Aquieta-te diante de Deus. Respira, lembra-te de sua misericórdia e apresenta-lhe em silêncio o que trazes no coração. Permanece em silêncio. Quando estiveres pronto, começa a oração.</p>
+
+  <p class="red"><em>Todos juntos</em></p>
+  <p>
+    Em nome do Pai, do Filho e do Espírito Santo.<br>
+    Amen.
+  </p>
+
+  <audio src="deustrino.mp3" preload="metadata" controls></audio>
+
+  <h2>Hino: LCI 003 — Deus Trino</h2>
+  <p><em>Letra e Música: Paullo Roberto (1994) | Uso Litúrgico: Acolhida e Invocação</em></p>
+  <p>
+    //: Em nome do Pai,<br>
+    e do Filho,<br>
+    e do Espírito Santo,<br>
+    estamos aqui. ://
+  </p>
+  <p>
+    Para louvar e agradecer,<br>
+    bendizer e adorar,<br>
+    estamos aqui, Senhor,<br>
+    ao teu dispor.
+  </p>
+  <p>
+    Para louvar e agradecer,<br>
+    bendizer e adorar,<br>
+    te aclamar,<br>
+    Deus trino de amor.
+  </p>
+
+  <h1 id="sec-abertura">Abertura</h1>
+
+  <h2>Orações Iniciais</h2>
+
+  <p class="red"><em>Dirigente</em></p>
+  <p>Senhor, abre os meus lábios.</p>
+
+  <p class="red"><em>Resposta</em></p>
+  <p>E a minha boca anunciará o teu louvor.</p>
+
+  <p class="red"><em>Dirigente</em></p>
+  <p>Ó Deus, vem em meu auxílio.</p>
+
+  <p class="red"><em>Resposta</em></p>
+  <p>Senhor, apressa-te em socorrer-me.</p>
+
+  <p class="red"><em>Todos juntos</em></p>
+  <p>
+    Glória ao Pai, ao Filho e ao Espírito Santo:<br>
     como era no princípio, agora e sempre. Amém.
   </p>
-<p class="red"><em>Oração após o Salmo</em></p>
-<p>Senhor Jesus, guarda tua Palavra em meu coração. Fortalece minha fé e ensina-me a servir ao próximo com amor. Amém.</p>
-<hr style="border: none; border-top: 1px dashed var(--primary); margin: 32px 0;"/>
-<h1 id="sec-leituras">Leituras das Escrituras</h1>
-<p class="red" style="font-style: italic;"></p>
-<p style="font-size: 0.85rem; color: var(--text-muted); margin-top: -5px; margin-bottom: 12px;">
-<em>* Seleção de leituras baseada na 
-      <a href="https://lectionary.library.vanderbilt.edu/" rel="noopener" target="_blank">
-        Vanderbilt Divinity Library (RCL Daily Readings)
-      </a>. Versão Bíblica: Almeida Corrigida Fiel (ACF) / Revista e Corrigida (ARC).
-    </em>
-</p>
-<p class="red"><em>Oração antes das Leituras</em></p>
-<p>Deus da verdade, abre-me às Escrituras. Dá-me teu Espírito, revela-me tua graça em Cristo e ensina-me a viver segundo tua Palavra. Amém.</p>
-<p class="red" style="font-style: italic; margin-bottom: 15px;"></p>
-<div id="container-leituras">
-<p class="red">Carregando leituras...</p>
-</div>
-<p class="red"><em>Oração de Ação de Graças após as Leituras</em></p>
-<p>Graças te dou, Senhor, por tua Palavra. Ilumina meus passos, firma-me em Cristo e faze-me fiel no serviço de hoje. Amém.</p>
-<h1 id="sec-credo">O Credo Apostólico</h1>
-<p class="red"><em>Todos em pé</em></p>
-<p>
-  Creio em Deus, Pai todo-poderoso,
-  <span class="indent">Criador do céu e da terra.</span>
-  E em Jesus Cristo, seu Filho unigênito, nosso Senhor,
-  <span class="indent">o qual foi concebido pelo Espírito Santo,</span>
-<span class="indent2">nasceu da virgem Maria,</span>
-<span class="indent">padeceu sob o poder de Pôncio Pilatos,</span>
-<span class="indent2">foi crucificado, morto e sepultado,</span>
-<span class="indent">desceu ao mundo dos mortos,</span>
-<span class="indent">ressuscitou no terceiro dia,</span>
-<span class="indent">subiu ao céu,</span>
-<span class="indent2">e está sentado à direita de Deus Pai, todo-poderoso,</span>
-<span class="indent">de onde virá para julgar os vivos e os mortos.</span>
-  Creio no Espírito Santo,
-  <span class="indent">na santa Igreja cristã,</span>
-<span class="indent">na comunhão dos santos,</span>
-<span class="indent">na remissão dos pecados,</span>
-<span class="indent">na ressurreição do corpo,</span>
-<span class="indent">e na vida eterna. Amém.</span>
-</p>
-<h1 id="sec-oracoes">As Orações</h1>
-<p class="red"><em>Dirigente</em></p>
-<p>O Senhor seja convosco.</p>
-<p class="red"><em>Resposta</em></p>
-<p>E com o teu espírito.</p>
-<p class="red"><em>Dirigente</em></p>
-<p>Oremos.</p>
-<h2>Pai Nosso</h2>
-<p>
-  Pai nosso que estás nos céus,<br/>
-<span class="indent">santificado seja o teu nome,</span>
-<span class="indent">venha o teu reino,</span>
-<span class="indent">seja feita a tua vontade,</span>
-<span class="indent2">assim na terra como no céu.</span>
-  O pão nosso de cada dia nos dá hoje.
-  <span class="indent">Perdoa-nos as nossas dívidas</span>
-<span class="indent">assim como nós também perdoamos</span>
-<span class="indent3">aos nossos devedores.</span>
-  E não nos deixes cair em tentação,
-  <span class="indent">mas livra-nos do mal.</span>
-  Pois teu é o reino, o poder<br/>
-<span class="indent">e a glória para sempre. Amém.</span>
-</p>
-<h2>Orações de Petição</h2>
-<p class="red"><em>Pela Igreja</em></p>
-<p>Senhor Jesus Cristo, Cabeça da Igreja, guarda teu povo na verdade e na unidade. Sustenta quem anuncia tua Palavra e serve à tua comunidade. Consola os fracos, busca os que se perderam e faze-nos testemunhas de teu amor. Amém.</p>
-<p class="red"><em>Pela Justiça e Paz</em></p>
-<p>Deus de justiça e paz, concede sabedoria às autoridades. Protege os perseguidos, os que sofrem violência e os que vivem com medo. Afasta de nós o ódio e ensina-nos a buscar a paz e o bem comum. Por Cristo, nosso Senhor. Amém.</p>
-<p class="red"><em>Pelos Aflitos e Necessitados</em></p>
-<p>Pai de misericórdia, lembra-te dos enfermos, enlutados, pobres e solitários. Sê força para quem sofre e esperança para quem está abatido. Mostra-me quem precisa de cuidado e torna-me pronto a servir. Por Cristo. Amém.</p>
-<h2>Orações Pessoais</h2>
-<p class="red" style="font-style: italic;">Apresenta agora, em poucas palavras, o que trazes diante de Deus.</p>
-<p class="red" style="font-style: italic;">Lembra uma palavra das Escrituras. Confessa, agradece, pede e intercede.</p>
-<p class="red"><em>Momento de oração silenciosa ou espontânea:</em></p>
-<p>Entrega a Deus tuas necessidades e as de teu próximo. Se faltarem palavras, permanece em silêncio ou repete: “Senhor, tem misericórdia”.</p>
-<p class="red" style="font-style: italic; margin-top: 15px;">
-    Quando desejar continuar, você pode dizer: <strong>“E a ti, ó Deus, rendemos graças...”</strong>
-</p>
-<h2>Ação de Graças</h2>
-<p>Pai celestial, dou-te graças pela vida, pelo alimento, pelo trabalho, pelo descanso e por aqueles que me acompanham. Acima de tudo, agradeço-te por Jesus Cristo e pelo perdão que nele recebo. Guarda-me em tua graça e faze-me usar teus dons para o bem. Amém.</p>
-<h1 id="sec-encerramento">Encerramento</h1>
-<h2>Bênção Final</h2>
-<p class="red"><em>Dirigente</em></p>
-<p>
-  O Senhor nos abençoe e nos guarde.<br/>
-  O Senhor faça resplandecer o seu rosto sobre nós e tenha misericórdia de nós.<br/>
-  O Senhor sobre nós levante o seu rosto e nos dê a paz.<br/>
-  Em nome do Pai, do Filho e do Espírito Santo. Amém.
+
+  <h2>Oração de entrega</h2>
+  <p>Pai celestial, dou-te graças por Jesus Cristo e por me guardares até esta hora. Guarda-me do pecado e do mal; guia meus pensamentos, palavras e obras. Em tuas mãos entrego meu corpo, minha alma e tudo o que tenho. Fica comigo e concede-me tua paz. Amém.</p>
+
+  <h1 id="sec-confissao">Confissão de Pecados</h1>
+
+  <p class="red"><em>Dirigente</em></p>
+  <p>Confessemos nossos pecados diante de Deus, que é santo e rico em misericórdia.</p>
+
+  <p class="red"><em>Momento de silêncio para reflexão pessoal.</em></p>
+
+  <p class="red"><em>Todos juntos, ajoelhados ou curvados:</em></p>
+  <p>Deus misericordioso, confesso que pequei em pensamentos, palavras e ações; deixei de fazer o bem e não amei como deveria. Tem piedade de mim por Jesus Cristo. Perdoa meus pecados, renova meu coração e guia-me pelo teu Espírito no caminho do amor. Amém.</p>
+
+  <p class="red"><em>Anúncio da Graça</em></p>
+  <p>Ouvi a boa-nova: em Jesus Cristo, Deus nos reconcilia consigo. Cristo morreu e ressuscitou; nele há perdão, vida e paz. Recebe esta promessa com fé: a graça de Deus é maior que o nosso pecado. Amém.</p>
+
+  <h1 id="sec-cantico">Cântico Bíblico do Dia</h1>
+  <div id="cantico-diario">
+    <p class="red">Carregando cântico...</p>
+  </div>
+
+  <h1 id="sec-salmos">Salmos</h1>
+
+  <p class="red"><em>Oração antes do Salmo</em></p>
+  <p>Senhor, abre meu coração à tua Palavra. Ensina-me a confiar, agradecer, arrepender-me e pedir. Guia-me em teus caminhos. Amém.</p>
+
+  <div id="container-salmo-rcl">
+    <p class="red">Carregando Salmo...</p>
+  </div>
+
+  <p class="red"><em>Ao final do Salmo diz-se</em></p>
+  <h2>Gloria Patri</h2>
+  <p>
+    Glória ao Pai, ao Filho e ao Espírito Santo:<br>
+    como era no princípio, agora e sempre. Amém.
   </p>
-<div class="reader-finish"><p>Vai em paz. O Senhor te guarda e te acompanha.</p><a class="reader-start" href="index.html">Voltar à página inicial</a></div>
+
+  <p class="red"><em>Oração após o Salmo</em></p>
+  <p>Senhor Jesus, guarda tua Palavra em meu coração. Fortalece minha fé e ensina-me a servir ao próximo com amor. Amém.</p>
+
+  <h1 id="sec-leituras">Leituras das Escrituras</h1>
+
+  <p>
+    <em>Seleção de leituras baseada na <a href="https://lectionary.library.vanderbilt.edu/" rel="noopener" target="_blank">Vanderbilt Divinity Library (RCL Daily Readings)</a>. Versão Bíblica: Almeida Corrigida Fiel (ACF) / Revista e Corrigida (ARC).</em>
+  </p>
+
+  <p class="red"><em>Oração antes das Leituras</em></p>
+  <p>Deus da verdade, abre-me às Escrituras. Dá-me teu Espírito, revela-me tua graça em Cristo e ensina-me a viver segundo tua Palavra. Amém.</p>
+
+  <div id="container-leituras">
+    <p class="red">Carregando leituras...</p>
+  </div>
+
+  <p class="red"><em>Oração de Ação de Graças após as Leituras</em></p>
+  <p>Graças te dou, Senhor, por tua Palavra. Ilumina meus passos, firma-me em Cristo e faze-me fiel no serviço de hoje. Amém.</p>
+
+  <h1 id="sec-credo">O Credo Apostólico</h1>
+
+  <p class="red"><em>Todos em pé</em></p>
+  <p>
+    Creio em Deus, Pai todo-poderoso,<br>
+    <span class="indent">Criador do céu e da terra.</span><br>
+    E em Jesus Cristo, seu Filho unigênito, nosso Senhor,<br>
+    <span class="indent">o qual foi concebido pelo Espírito Santo,</span><br>
+    <span class="indent2">nasceu da virgem Maria,</span><br>
+    <span class="indent">padeceu sob o poder de Pôncio Pilatos,</span><br>
+    <span class="indent2">foi crucificado, morto e sepultado,</span><br>
+    <span class="indent">desceu ao mundo dos mortos,</span><br>
+    <span class="indent">ressuscitou no terceiro dia,</span><br>
+    <span class="indent">subiu ao céu,</span><br>
+    <span class="indent2">e está sentado à direita de Deus Pai, todo-poderoso,</span><br>
+    <span class="indent">de onde virá para julgar os vivos e os mortos.</span><br>
+    Creio no Espírito Santo,<br>
+    <span class="indent">na santa Igreja cristã,</span><br>
+    <span class="indent">na comunhão dos santos,</span><br>
+    <span class="indent">na remissão dos pecados,</span><br>
+    <span class="indent">na ressurreição do corpo,</span><br>
+    <span class="indent">e na vida eterna. Amém.</span>
+  </p>
+
+  <h1 id="sec-oracoes">As Orações</h1>
+
+  <p class="red"><em>Dirigente</em></p>
+  <p>O Senhor seja convosco.</p>
+
+  <p class="red"><em>Resposta</em></p>
+  <p>E com o teu espírito.</p>
+
+  <p class="red"><em>Dirigente</em></p>
+  <p>Oremos.</p>
+
+  <h2>Pai Nosso</h2>
+  <p>
+    Pai nosso que estás nos céus,<br>
+    <span class="indent">santificado seja o teu nome,</span><br>
+    <span class="indent">venha o teu reino,</span><br>
+    <span class="indent">seja feita a tua vontade,</span><br>
+    <span class="indent2">assim na terra como no céu.</span><br>
+    O pão nosso de cada dia nos dá hoje.<br>
+    <span class="indent">Perdoa-nos as nossas dívidas</span><br>
+    <span class="indent">assim como nós também perdoamos</span><br>
+    <span class="indent3">aos nossos devedores.</span><br>
+    E não nos deixes cair em tentação,<br>
+    <span class="indent">mas livra-nos do mal.</span><br>
+    Pois teu é o reino, o poder<br>
+    <span class="indent">e a glória para sempre. Amém.</span>
+  </p>
+
+  <h2>Orações de Petição</h2>
+
+  <p class="red"><em>Pela Igreja</em></p>
+  <p>Senhor Jesus Cristo, Cabeça da Igreja, guarda teu povo na verdade e na unidade. Sustenta quem anuncia tua Palavra e serve à tua comunidade. Consola os fracos, busca os que se perderam e faze-nos testemunhas de teu amor. Amém.</p>
+
+  <p class="red"><em>Pela Justiça e Paz</em></p>
+  <p>Deus de justiça e paz, concede sabedoria às autoridades. Protege os perseguidos, os que sofrem violência e os que vivem com medo. Afasta de nós o ódio e ensina-nos a buscar a paz e o bem comum. Por Cristo, nosso Senhor. Amém.</p>
+
+  <p class="red"><em>Pelos Aflitos e Necessitados</em></p>
+  <p>Pai de misericórdia, lembra-te dos enfermos, enlutados, pobres e solitários. Sê força para quem sofre e esperança para quem está abatido. Mostra-me quem precisa de cuidado e torna-me pronto a servir. Por Cristo. Amém.</p>
+
+  <h2>Orações Pessoais</h2>
+
+  <p class="red"><em>Apresenta agora, em poucas palavras, o que trazes diante de Deus. Lembra uma palavra das Escrituras. Confessa, agradece, pede e intercede.</em></p>
+
+  <p class="red"><em>Momento de oração silenciosa ou espontânea:</em></p>
+  <p>Entrega a Deus tuas necessidades e as de teu próximo. Se faltarem palavras, permanece em silêncio ou repete: “Senhor, tem misericórdia”.</p>
+
+  <p class="red"><em>Quando desejar continuar, você pode dizer: “E a ti, ó Deus, rendemos graças...”</em></p>
+
+  <h2>Ação de Graças</h2>
+  <p>Pai celestial, dou-te graças pela vida, pelo alimento, pelo trabalho, pelo descanso e por aqueles que me acompanham. Acima de tudo, agradeço-te por Jesus Cristo e pelo perdão que nele recebo. Guarda-me em tua graça e faze-me usar teus dons para o bem. Amém.</p>
+
+  <h1 id="sec-encerramento">Encerramento</h1>
+
+  <h2>Bênção Final</h2>
+
+  <p class="red"><em>Dirigente</em></p>
+  <p>
+    O Senhor nos abençoe e nos guarde.<br>
+    O Senhor faça resplandecer o seu rosto sobre nós e tenha misericórdia de nós.<br>
+    O Senhor sobre nós levante o seu rosto e nos dê a paz.<br>
+    Em nome do Pai, do Filho e do Espírito Santo. Amém.
+  </p>
+
+  <p>Vai em paz. O Senhor te guarda e te acompanha. <a href="index.html">Voltar à página inicial</a></p>
+
 </div>
-<footer>
-<p>Organizado e mantido com carinho por Daniel Augusto Ribeiro</p>
-<p style="margin-top: 4px; font-style: italic;">Oferecido gratuitamente para o fortalecimento da vida de oração.</p>
-</footer>
+
+<hr>
+
+<p>
+  Organizado e mantido com carinho por Daniel Augusto Ribeiro<br>
+  <em>Oferecido gratuitamente para o fortalecimento da vida de oração.</em>
+</p>
+
 </div>
-<a class="reader-floating" href="#reader-index">Índice da oração</a>
+
 <script>
 // Lecionário Comum Revisado: 26/11/2026 a 25/11/2027.
 const LEITURAS_ANO_B = {
@@ -978,15 +945,16 @@ function obterProprioOuFesta(data) {
 }
 
 function atualizarSubcabecalho(data) {
-  const semana=data.toLocaleDateString('pt-BR',{weekday:'long'});
-  document.getElementById('subcabecalho-info').textContent =
-    `${semana[0].toUpperCase()+semana.slice(1)} — Ofício Diário — ${obterProprioOuFesta(data)}`;
+  const semana = data.toLocaleDateString('pt-BR', {weekday:'long'});
+  const diaFormatado = semana[0].toUpperCase() + semana.slice(1);
+  document.getElementById('subcabecalho-info').innerHTML =
+    `${diaFormatado}<br>Ofício Diário<br>${obterProprioOuFesta(data)}`;
 }
 
 function atualizarDomingoFesta(chave) {
-  const festas=LEITURAS_ANO_B[chave]?.celebrations||[];
-  document.getElementById('domingo-festa-nome').textContent =
-    festas.length ? `Celebrando: ${festas.map(c=>nomeCelebracao(c.name)).join(' / ')}` : 'Domingo do Ano Litúrgico';
+  const festas = LEITURAS_ANO_B[chave]?.celebrations || [];
+  document.getElementById('domingo-festa-nome').innerHTML =
+    festas.length ? `<em>Celebrando: ${festas.map(c=>nomeCelebracao(c.name)).join(' / ')}</em>` : '<em>Domingo do Ano Litúrgico</em>';
 }
 
 const canticosSemana = {
@@ -999,7 +967,6 @@ const canticosSemana = {
   6: { titulo: "Cântico de Sábado: Cântico do Cordeiro (Apocalipse 15:3–4)", texto: "Grandes e maravilhosas são as tuas obras, Senhor Deus Todo-Poderoso!<br>Justos e verdadeiros são os teus caminhos, ó Rei dos santos.<br>Quem te não temerá, ó Senhor, e não magnificará o teu nome?<br>Porque só tu és santo; por isso todas as nações virão e se prostrarão diante de ti, porque os teus juízos são manifestos." }
 };
 
-// Mapeamento dos livros para a base estática GitHub (thiagobodruk/bible - pt_acf.json)
 const LIVROS_THIAGOBODRUK = {
   "Genesis": { abbrev: "gn", nome: "Gênesis" }, "Exodus": { abbrev: "ex", nome: "Êxodo" }, "Leviticus": { abbrev: "lv", nome: "Levítico" },
   "Numbers": { abbrev: "nm", nome: "Números" }, "Deuteronomy": { abbrev: "dt", nome: "Deuteronômio" }, "Joshua": { abbrev: "js", nome: "Josué" },
@@ -1072,7 +1039,6 @@ async function buscarParteBiblica(ref) {
   if (!parsed) throw new Error("Referência inválida");
 
   try {
-    // 1ª Tentativa: GitHub estático em JSON (Almeida ACF)
     const bibliaData = await carregarBibliaJSON();
     const livroObj = bibliaData.find(l => l.abbrev === parsed.abbrev);
     
@@ -1084,18 +1050,17 @@ async function buscarParteBiblica(ref) {
       const maxV = parsed.vFim ? parsed.vFim : capituloVersos.length;
       
       for (let i = minV - 1; i < maxV && i < capituloVersos.length; i++) {
-        versiculosRetornados.push(`${i + 1}. ${capituloVersos[i].trim()}`);
+        versiculosRetornados.push(`<sup>${i + 1}</sup> ${escaparHTML(capituloVersos[i].trim())}`);
       }
       
       if (versiculosRetornados.length > 0) {
-        return versiculosRetornados.join('\n');
+        return { html: versiculosRetornados.join('<br>') };
       }
     }
   } catch (e) {
     console.warn('Falha na fonte estática do GitHub, tentando fallback...', e);
   }
 
-  // 2ª Tentativa Contingência: Bible API pública (bpm - português)
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 8000);
 
@@ -1104,7 +1069,7 @@ async function buscarParteBiblica(ref) {
     const res = await fetch(urlFallback, { signal: controller.signal, headers: { Accept: 'application/json' } });
     if (res.ok) {
       const data = await res.json();
-      if (data.text?.trim()) return data.text.trim();
+      if (data.text?.trim()) return { html: escaparHTML(data.text.trim()).replace(/\n/g, '<br>') };
     }
     throw new Error("Não foi possível encontrar a passagem");
   } finally {
@@ -1132,8 +1097,8 @@ async function buscarTextoBiblico(referencia) {
   const tarefa = (async () => {
     try {
       const partes = dividirReferencia(referencia);
-      const textos = await Promise.all(partes.map(buscarParteBiblica));
-      return { texto: textos.join('\n\n') };
+      const resultados = await Promise.all(partes.map(buscarParteBiblica));
+      return { html: resultados.map(r => r.html).join('<br><br>') };
     } catch (err) {
       console.warn('Falha ao buscar passagem:', referencia, err);
       return { erro: 'Não foi possível carregar esta passagem. Verifique a conexão e tente novamente.' };
@@ -1146,8 +1111,8 @@ async function buscarTextoBiblico(referencia) {
 
 function renderizarPassagem(ref, resultado) {
   const titulo = `<h2>${escaparHTML(traduzirReferencia(ref))}</h2>`;
-  if (resultado.texto) {
-    return titulo + `<p>${escaparHTML(resultado.texto).replace(/\n/g, '<br>')}</p>`;
+  if (resultado.html) {
+    return titulo + `<p>${resultado.html}</p>`;
   }
   const url = 'https://www.biblegateway.com/passage/?search=' + encodeURIComponent(traduzirReferencia(ref)) + '&version=ARC';
   return titulo + `<p class="red">${escaparHTML(resultado.erro)}<br><a href="${url}" target="_blank" rel="noopener noreferrer">Clique aqui para ler a passagem no Bible Gateway</a>.</p>`;
@@ -1208,8 +1173,10 @@ async function carregarLiturgiaParaData(dataAlvo) {
   const wrapper = document.createElement('div');
   
   if (nomes.length > 1) {
+    const pSelect = document.createElement('p');
     const label = document.createElement('label');
     label.htmlFor = 'opcao-lecionario';
+    label.className = 'red';
     label.textContent = 'Sequência de leituras: ';
     const select = document.createElement('select');
     select.id = 'opcao-lecionario';
@@ -1221,7 +1188,8 @@ async function carregarLiturgiaParaData(dataAlvo) {
     }
     select.value = preferida;
     select.addEventListener('change', () => mostrarLeituras(select.value));
-    wrapper.append(label, select);
+    pSelect.append(label, select);
+    wrapper.append(pSelect);
   }
   
   leituras.replaceChildren(wrapper);
@@ -1233,7 +1201,7 @@ async function carregarLiturgiaParaData(dataAlvo) {
     const destino = document.createElement('div');
     wrapper.querySelector('.resultado-leituras')?.remove();
     destino.className = 'resultado-leituras';
-    destino.textContent = 'Carregando leituras...';
+    destino.innerHTML = '<p class="red">Carregando leituras...</p>';
     wrapper.append(destino);
     
     const limiteEspera = new Promise(resolve => setTimeout(() => resolve({
@@ -1253,7 +1221,10 @@ async function carregarLiturgiaParaData(dataAlvo) {
     if (consulta !== ultimaConsulta || (seletorOpcao && seletorOpcao.value !== opcao)) return;
     
     salmo.innerHTML = renderizarPassagem(refSalmo, textoSalmo);
-    destino.innerHTML = '<h2>Primeira Leitura</h2>' + renderizarPassagem(refAT, textoAT) + '<h2>Segunda Leitura</h2>' + renderizarPassagem(refNT, textoNT);
+    destino.innerHTML =
+      '<p class="red"><em>Primeira Leitura</em></p>' + renderizarPassagem(refAT, textoAT) +
+      '<p class="red"><em>Segunda Leitura</em></p>' + renderizarPassagem(refNT, textoNT) +
+      '<p>Palavra do Senhor.</p><p class="red"><em>Todos</em></p><p>Graças a Deus.</p>';
   }
   
   await mostrarLeituras(preferida);
@@ -1280,68 +1251,37 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   carregarLiturgiaParaData(dataInicial);
-});
 
-// Controles de leitura e navegação
-(function () {
-  let escala = 1;
-  const progresso = document.getElementById('reader-progress');
-  const campo = document.getElementById('test-date');
-  
-  const atualizarEscala = () => document.documentElement.style.setProperty('--reader-scale', escala);
-  document.getElementById('reader-larger').addEventListener('click', () => { escala = Math.min(1.45, +(escala + .1).toFixed(2)); atualizarEscala(); });
-  document.getElementById('reader-smaller').addEventListener('click', () => { escala = Math.max(.85, +(escala - .1).toFixed(2)); atualizarEscala(); });
-  
-  const night = document.getElementById('reader-night');
-  night.addEventListener('click', () => { 
-    const ativo = document.body.classList.toggle('reader-night'); 
-    night.setAttribute('aria-pressed', String(ativo)); 
-    night.textContent = ativo ? 'Modo claro' : 'Modo noturno'; 
-  });
-  
   const dataLocal = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-  
+
   function mudarDia(delta) {
-    if (!campo.value) return;
-    const [a,m,d] = campo.value.split('-').map(Number);
+    if (!inputDate.value) return;
+    const [a,m,d] = inputDate.value.split('-').map(Number);
     const nova = new Date(a,m-1,d+delta,12);
     const chave = dataLocal(nova);
     if (chave >= CONFIG_ANO.dataInicio && chave <= CONFIG_ANO.dataFim) testarData(chave);
   }
-  
+
   document.getElementById('reader-prev').addEventListener('click', () => mudarDia(-1));
   document.getElementById('reader-next').addEventListener('click', () => mudarDia(1));
-  document.getElementById('reader-today').addEventListener('click', () => { 
-    const hoje = dataLocal(new Date()); 
-    if (hoje >= CONFIG_ANO.dataInicio && hoje <= CONFIG_ANO.dataFim) testarData(hoje); 
+  document.getElementById('reader-today').addEventListener('click', () => {
+    const hoje = dataLocal(new Date());
+    if (hoje >= CONFIG_ANO.dataInicio && hoje <= CONFIG_ANO.dataFim) testarData(hoje);
   });
-  
+
   function atualizarNavegacao() {
-    const atual = campo.value;
+    const atual = inputDate.value;
     if (!atual) return;
     const [a,m,d] = atual.split('-').map(Number);
     document.getElementById('reader-prev').disabled = dataLocal(new Date(a,m-1,d-1,12)) < CONFIG_ANO.dataInicio;
     document.getElementById('reader-next').disabled = dataLocal(new Date(a,m-1,d+1,12)) > CONFIG_ANO.dataFim;
-    const domingo = new Date(a,m-1,d,12).getDay() === 0;
-    document.getElementById('reader-start').href = domingo ? '#inicio-domingo' : '#inicio-oracao';
-    document.getElementById('reader-index').style.display = domingo ? 'none' : '';
   }
-  
-  campo.addEventListener('change', atualizarNavegacao);
-  document.addEventListener('DOMContentLoaded', atualizarNavegacao);
-  
-  function atualizarProgresso() {
-    const altura = document.documentElement.scrollHeight - innerHeight;
-    progresso.style.width = `${altura > 0 ? Math.min(100, scrollY / altura * 100) : 0}%`;
-  }
-  
-  window.addEventListener('scroll', atualizarProgresso, {passive:true});
-  window.addEventListener('resize', atualizarProgresso);
-  atualizarProgresso();
-  
+
+  inputDate.addEventListener('change', atualizarNavegacao);
   const observador = new MutationObserver(atualizarNavegacao);
   observador.observe(document.getElementById('conteudo-domingo'), {attributes:true, attributeFilter:['style']});
-})();
+  atualizarNavegacao();
+});
 </script>
 </body>
 </html>
