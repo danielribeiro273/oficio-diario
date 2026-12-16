@@ -1,477 +1,424 @@
 <!DOCTYPE html>
-
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ofício pela Paz - Devoção e Oração</title>
-<!-- PWA Manifest & Theme -->
-<link href="manifest.json" rel="manifest"/>
-<meta content="#7a1c1c" name="theme-color"/>
-<link href="icon-512.png" rel="apple-touch-icon"/>
-<!-- Fontes de alta legibilidade para leitura devocional -->
-<link href="https://fonts.googleapis.com/" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Lora:ital,wght@0,400;0,600;1,400;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<!-- Register Service Worker -->
+<link href="manifest.json" rel="manifest">
+<meta content="#ff0000" name="theme-color">
+<link href="icon-512.png" rel="apple-touch-icon">
 <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js')
-          .then(() => console.log('PWA Service Worker Registrado com Sucesso!'))
-          .catch((err) => console.log('Falha ao registrar Service Worker:', err));
-      });
-    }
-  </script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .then(() => console.log('PWA Service Worker Registrado com Sucesso!'))
+        .catch((err) => console.log('Falha ao registrar Service Worker:', err));
+    });
+  }
+</script>
 <style>
-    :root {
-      --bg-main: #fcfaf7;
-      --bg-card: #ffffff;
-      --text-main: #2c2926;
-      --text-muted: #615a55;
-      --primary: #7a1c1c; /* Vermelho sacro / rubrica */
-      --primary-hover: #5d1313;
-      --accent-gold: #b08d57;
-      --accent-bg: #faf6f0;
-      --border-color: #e8e2d9;
-      --radius: 12px;
-      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
-      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.06);
-    }
+@charset "utf-8";
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+body {
+  background: rgba(255, 247, 230, 1.0);
+  font-size: 1.4em;
+  color: #000000;
+}
 
-    html {
-      scroll-behavior: smooth;
-    }
+#stuffing {
+  padding: 2px;
+  background: rgba(255, 247, 230, 1.0);
+}
 
-    body {
-      background-color: var(--bg-main);
-      color: var(--text-main);
-      font-family: 'Lora', Georgia, serif;
-      font-size: 1.1rem;
-      line-height: 1.8;
-      padding: 32px 16px;
-      -webkit-font-smoothing: antialiased;
-    }
+h1 {
+  font-size: 108%;
+  color: rgba(255, 0, 0, 1);
+  margin-top: 2%;
+  margin-right: 10%;
+  margin-left: 10%;
+  margin-bottom: 2%;
+}
 
-    #stuffing {
-      max-width: 760px;
-      margin: 0 auto;
-      background-color: var(--bg-card);
-      padding: 48px 40px;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-md);
-      border: 1px solid var(--border-color);
-    }
+h2 {
+  font-size: 104%;
+  margin-top: 2%;
+  margin-right: 10%;
+  margin-left: 10%;
+  margin-bottom: 1%;
+}
 
-    /* TYPOGRAPHY */
-    h1 {
-      font-family: 'Cinzel', serif;
-      font-size: 2rem;
-      color: var(--primary);
-      margin-top: 10px;
-      margin-bottom: 8px;
-      text-align: center;
-      font-weight: 700;
-      border-bottom: 2px solid var(--primary);
-      padding-bottom: 8px;
-      letter-spacing: 0.5px;
-    }
+h3 {
+  font-size: 102%;
+  margin-top: 1%;
+  margin-right: 2%;
+  margin-left: 10%;
+  margin-bottom: .5%;
+}
 
-    p.subtitulo {
-      font-family: 'Lora', serif;
-      font-size: 1.1rem;
-      margin-bottom: 24px;
-      text-align: center;
-      color: var(--primary);
-      font-style: italic;
-    }
+p {
+  font-size: 100%;
+  margin-top: 0;
+  margin-right: 30%;
+  margin-left: 10%;
+  margin-bottom: 1%;
+  line-height: 150%;
+}
 
-    h2 {
-      font-family: 'Cinzel', serif;
-      font-size: 1.35rem;
-      color: var(--primary);
-      margin-top: 28px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border-color);
-      padding-bottom: 6px;
-      font-weight: 700;
-    }
+audio {
+  margin-top: .5%;
+  margin-right: 2%;
+  margin-left: 10%;
+  margin-bottom: .25%;
+  border: 3px solid red;
+}
 
-    h3 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.15rem;
-      margin-top: 18px;
-      margin-bottom: 8px;
-      color: var(--primary);
-      text-align: center;
-      font-weight: 700;
-    }
+.red {
+  color: rgba(255, 0, 0, 1);
+}
 
-    p {
-      margin-bottom: 16px;
-    }
+.indent {
+  padding-left: 2%;
+  display: inline-block;
+}
 
-    .red {
-      color: var(--primary);
-      font-weight: 600;
-    }
+.indent2 {
+  padding-left: 4%;
+  display: inline-block;
+}
 
-    .blue {
-      color: #1e3a8a;
-    }
+.indent3 {
+  padding-left: 6%;
+  display: inline-block;
+}
 
-    /* RUBRICAS LITÚRGICAS */
-    .rubrica {
-      color: var(--primary);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 600;
-      margin-top: 18px;
-      margin-bottom: 10px;
-      display: block;
-      font-style: italic;
-    }
+a:link, a:visited, a:active {
+  color: rgba(51, 102, 255, 1);
+  text-decoration: none;
+}
 
-    /* BLOCO EXPANSÍVEL SOBRE O OFÍCIO */
-    details.caixa-introducao {
-      background-color: var(--accent-bg) !important;
-      border: 1px solid var(--border-color) !important;
-      border-radius: var(--radius) !important;
-      padding: 16px 20px !important;
-      margin-bottom: 28px !important;
-      font-size: 1rem !important;
-      box-shadow: var(--shadow-sm);
-    }
+a:hover {
+  color: rgba(51, 102, 255, 1);
+  text-decoration: underline;
+}
 
-    details.caixa-introducao summary {
-      color: var(--primary) !important;
-      font-family: 'Plus Jakarta Sans', sans-serif !important;
-      font-weight: 700 !important;
-      cursor: pointer;
-      font-size: 1.05rem !important;
-      outline: none;
-      user-select: none;
-    }
+hr {
+  margin-left: 10%;
+  margin-right: 30%;
+}
 
-    /* SEÇÃO DE ORAÇÃO E CONTEÚDO LITÚRGICO */
-    .secao-oracao {
-      background-color: var(--bg-card);
-      margin-bottom: 20px;
-    }
+details#msg-orar {
+  margin-left: 10%;
+  margin-right: 30%;
+  margin-bottom: 1.5%;
+}
 
-    .versiculo-destaque {
-      font-style: italic;
-      background-color: var(--accent-bg);
-      border-left: 4px solid var(--primary);
-      padding: 14px 18px;
-      margin: 20px 0;
-      border-radius: 0 var(--radius) var(--radius) 0;
-      color: var(--text-main);
-    }
+details#msg-orar summary {
+  color: rgba(255, 0, 0, 1);
+  cursor: pointer;
+}
 
-    /* BLOCOS DE REFLEXÃO MEDITATIVA */
-    .caixa-reflexao {
-      background-color: var(--accent-bg);
-      border: 1px dashed var(--accent-gold);
-      padding: 16px 20px;
-      margin: 20px 0;
-      font-style: italic;
-      font-size: 1rem;
-      line-height: 1.7;
-      border-radius: var(--radius);
-    }
+details#msg-orar p {
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 0.5em;
+}
 
-    .caixa-reflexao strong.titulo-reflexao {
-      color: var(--primary);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-style: normal;
-      display: block;
-      margin-bottom: 6px;
-      text-transform: uppercase;
-      font-size: 0.85rem;
-      letter-spacing: 1px;
-      font-weight: 700;
-    }
+@media print {
+  body, #stuffing {
+    background: rgba(255, 255, 255, 1.0);
+  }
+  .red, h1 {
+    color: rgba(255, 0, 0, 1);
+  }
+}
 
-    /* BLOCO DA CANÇÃO E PLAYER */
-    .caixa-musica {
-      background-color: var(--accent-bg);
-      border: 1px solid var(--border-color);
-      padding: 24px;
-      margin: 24px 0;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-sm);
-    }
+@media only screen and (max-width: 480px) {
+  body, #stuffing {
+    background: rgba(255, 247, 230, 1.0);
+    font-size: 1.4em;
+  }
+  h1 {
+    font-size: 106%;
+    margin-right: 2px;
+    margin-left: 0%;
+  }
+  h2 {
+    font-size: 104%;
+    margin-right: 6%;
+    margin-left: 0%;
+  }
+  h3 {
+    font-size: 102%;
+    margin-right: 2px;
+    margin-left: 0%;
+  }
+  p, details#msg-orar, hr {
+    margin-right: 1%;
+    margin-left: 0%;
+  }
+  audio {
+    margin-right: 2%;
+    margin-left: 0%;
+    border: 1px solid red;
+  }
+}
 
-    .caixa-musica .autor {
-      text-align: center;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-      font-style: italic;
-    }
+@media only screen and (min-width: 568px) {
+  h1, h2, h3, p, details#msg-orar, hr {
+    margin-right: 6%;
+    margin-left: 2%;
+  }
+  audio {
+    margin-left: 2%;
+    border: 1px solid red;
+  }
+}
 
-    .player-audio {
-      width: 100%;
-      margin-bottom: 18px;
-      border-radius: 8px;
-    }
+@media only screen and (min-width: 640px) {
+  h1, h2, h3, p, details#msg-orar, hr {
+    margin-right: 6%;
+    margin-left: 4%;
+  }
+  audio {
+    margin-left: 4%;
+    border: 1px solid red;
+  }
+}
 
-    .letra-musica {
-      font-size: 1.05rem;
-      line-height: 1.7;
-      text-align: center;
-      background-color: #ffffff;
-      padding: 20px;
-      border-radius: 8px;
-      border: 1px solid var(--border-color);
-    }
+@media only screen and (min-width: 768px) {
+  h1, h2, h3, p, details#msg-orar, hr {
+    margin-right: 6%;
+    margin-left: 4%;
+  }
+  audio {
+    margin-left: 4%;
+    border: 1px solid red;
+  }
+}
 
-    /* TEXTOS DE ORAÇÃO E PROCLAMAÇÃO */
-    .texto-oracao {
-      font-size: 1.1rem;
-      line-height: 1.8;
-    }
+@media only screen and (min-width: 960px) {
+  h1, h2, h3, p, details#msg-orar, hr {
+    margin-right: 12%;
+    margin-left: 4%;
+  }
+  audio {
+    margin-left: 4%;
+    border: 1px solid red;
+  }
+}
 
-    .texto-oracao p {
-      margin-bottom: 12px;
-    }
+@media only screen and (min-width: 1024px) {
+  h1, h2 {
+    margin-right: 10%;
+    margin-left: 10%;
+  }
+  h3 {
+    margin-right: 2%;
+    margin-left: 10%;
+  }
+  p, details#msg-orar, hr {
+    margin-right: 30%;
+    margin-left: 10%;
+  }
+  audio {
+    margin-left: 10%;
+    border: 3px solid red;
+  }
+}
 
-    /* BOTÃO VOLTAR */
-    .btn-voltar-container {
-      text-align: center;
-      margin-top: 36px;
-    }
-
-    .btn-voltar {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px 28px;
-      background-color: var(--primary);
-      color: #ffffff;
-      text-decoration: none;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700;
-      font-size: 1rem;
-      border-radius: 30px;
-      box-shadow: 0 4px 12px rgba(122, 28, 28, 0.2);
-      transition: all 0.2s ease;
-    }
-
-    .btn-voltar:hover {
-      background-color: var(--primary-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(122, 28, 28, 0.3);
-      color: #ffffff;
-    }
-
-    /* FOOTER */
-    footer {
-      text-align: center;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-top: 40px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border-color);
-    }
-
-    footer p {
-      margin: 4px 0;
-    }
-
-    footer a {
-      color: var(--primary);
-      text-decoration: underline;
-    }
-
-    footer a:hover {
-      color: var(--primary-hover);
-    }
-
-    /* ADAPTAÇÃO PARA CELULARES */
-    @media only screen and (max-width: 600px) {
-      body {
-        padding: 12px 8px;
-        font-size: 1rem;
-      }
-
-      #stuffing {
-        padding: 24px 18px;
-        border-radius: 8px;
-      }
-
-      h1 {
-        font-size: 1.6rem;
-      }
-
-      h2 {
-        font-size: 1.2rem;
-      }
-
-      .caixa-musica {
-        padding: 16px;
-      }
-
-      .letra-musica {
-        padding: 14px;
-        font-size: 0.98rem;
-      }
-    }
-  
-
-/* Experiência de leitura alinhada aos demais ofícios */
-:root {--reader-scale:1;}
-body {font-size:calc(1.08rem * var(--reader-scale));}
-#stuffing {position:relative;}
-.reader-tools {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--accent-bg);border:1px solid var(--border-color);border-radius:12px;padding:12px 14px;margin:0 0 26px;font-family:'Plus Jakarta Sans',sans-serif;}
-.reader-tools .tool-group {display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
-.reader-tools button,.start-prayer {font:600 .88rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;border:1px solid var(--border-color);border-radius:9px;background:var(--bg-card);color:var(--text-main);padding:10px 12px;min-height:42px;transition:background .2s,transform .2s;}
-.reader-tools button:hover,.reader-tools button:focus-visible {background:var(--border-color);}
-.start-prayer {display:block;width:max-content;max-width:100%;margin:0 auto 26px;background:var(--primary);color:white;text-decoration:none;padding:13px 24px;border-color:var(--primary);text-align:center;}
-.start-prayer:hover {background:var(--primary-hover);color:white;transform:translateY(-1px);}
-.reading-nav {display:flex;gap:8px;overflow-x:auto;padding:4px 0 16px;margin-bottom:16px;scrollbar-width:thin;}
-.reading-nav a {flex:0 0 auto;text-decoration:none;font:600 .82rem 'Plus Jakarta Sans',sans-serif;padding:8px 12px;border-radius:20px;border:1px solid var(--border-color);color:var(--primary);background:var(--accent-bg);}
-.reading-nav a:hover {border-color:var(--primary);}
-.read-progress {display:block;position:fixed;top:0;left:0;height:3px;background:var(--primary);width:0;z-index:1000;pointer-events:none;}
-.secao-oracao h2 {scroll-margin-top:26px;}
-.secao-oracao h2:not(:first-child) {margin-top:38px;}
-.caixa-reflexao {font-style:normal;line-height:1.75;}
-.rubrica {line-height:1.6;}
-.texto-oracao {font-size:1em;line-height:1.9;}
-.texto-oracao p {margin-bottom:18px;}
-.caixa-musica {padding:20px;}
-.letra-musica {background:var(--bg-card);}
-body.dark {--bg-main:#161616;--bg-card:#232220;--text-main:#f1ebe2;--text-muted:#c5bcb1;--primary:#d9a49a;--primary-hover:#efc0b6;--accent-gold:#c5a475;--accent-bg:#2c2926;--border-color:#4b423b;--shadow-sm:none;--shadow-md:none;color-scheme:dark;}
-body.dark .btn-voltar {background:#7a1c1c;color:#fff;}
-body.dark .start-prayer {background:#7a1c1c;color:#fff;}
-body.dark .blue {color:#b7c9ff;}
-body.dark .letra-musica {background:var(--bg-card);}
-body.dark .versiculo-destaque {background:var(--accent-bg);}
-@media(max-width:600px){.reader-tools{padding:10px}.reader-tools .tool-group{gap:5px}.reader-tools button{padding:9px 10px}.reading-nav{margin-left:-4px;margin-right:-4px}body{font-size:calc(1rem * var(--reader-scale));}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.start-prayer{transition:none}}
+@media only screen and (min-width: 1200px) {
+  h1, h2 {
+    margin-right: 10%;
+    margin-left: 10%;
+  }
+  h3 {
+    margin-right: 2%;
+    margin-left: 10%;
+  }
+  p, details#msg-orar, hr {
+    margin-right: 30%;
+    margin-left: 10%;
+  }
+  audio {
+    margin-left: 10%;
+    border: 3px solid red;
+  }
+}
 </style>
 </head>
-<body><div aria-hidden="true" id="reading-progress"></div>
+<body id="topo">
 <div id="stuffing">
-<h1>Ofício pela Paz</h1>
-<p class="subtitulo"><em>"Bem-aventurados os pacificadores, porque serão chamados filhos de Deus."</em> — Mateus 5:9</p><div aria-label="Preferências de leitura" class="reader-tools"><span style="font-size:.83rem;font-weight:700">Sua leitura</span><div class="tool-group"><button aria-label="Diminuir letra" id="font-minus" type="button">A−</button><button aria-label="Aumentar letra" id="font-plus" type="button">A+</button><button aria-pressed="false" id="night-mode" type="button">Modo noturno</button></div></div><a class="start-prayer" href="#inicio-oracao">Iniciar oração</a><nav aria-label="Navegar pelas partes da oração" class="reading-nav"><a href="#inicio-oracao">Abertura</a><a href="#secao-2">Cântico</a><a href="#secao-3">Reconciliação</a><a href="#secao-4">Litania</a><a href="#secao-5">Oração pela paz</a><a href="#secao-6">Intercessões</a><a href="#secao-7">Compromisso</a><a href="#secao-8">Saudação</a><a href="#secao-9">Bênção</a></nav>
-<details class="caixa-introducao">
-<summary>
-      Sobre o Ofício pela Paz
-    </summary>
-<div style="margin-top: 12px;"><p>Este ofício é um espaço para orar pela paz: em nossas relações, nas comunidades e nos lugares marcados pela guerra e pela injustiça. Podemos chegar com esperança, indignação, tristeza ou sem saber o que dizer.</p><p>Oramos a Deus e lembramos que a paz também se constrói com escuta, justiça e cuidado. Pode ser rezado a sós ou em grupo. <strong>L</strong> indica quem conduz e <strong>C</strong> a resposta de todas as pessoas.</p></div>
+
+<p>
+<a href="index.html">Voltar ao início</a>
+</p>
+
+<details id="msg-orar">
+  <summary><em>Sobre o Ofício pela Paz</em></summary>
+  <p>Este ofício é um espaço para orar pela paz: em nossas relações, nas comunidades e nos lugares marcados pela guerra e pela injustiça. Podemos chegar com esperança, indignação, tristeza ou sem saber o que dizer.</p>
+  <p>Oramos a Deus e lembramos que a paz também se constrói com escuta, justiça e cuidado. Pode ser rezado a sós ou em grupo. <strong>L</strong> indica quem conduz e <strong>C</strong> a resposta de todas as pessoas.</p>
 </details>
-<!-- LITURGIA ESTRUTURADA PELA PAZ -->
-<div class="secao-oracao">
-<!-- RITO 1: INVOCAÇÃO E SALMODIA -->
-<h2 id="inicio-oracao">Invocação e Salmodia</h2>
-<span class="rubrica">✚ Faça o Sinal da Cruz (recordando o Batismo, como recomenda Martim Lutero). De pé ou em postura de reverência, inicie proclamando:</span>
-<div class="texto-oracao">
+
+<h1>Ofício pela Paz</h1>
+<p><em>"Bem-aventurados os pacificadores, porque serão chamados filhos de Deus."</em> — Mateus 5:9</p>
+
+<h1 id="inicio-oracao">Invocação e Salmodia</h1>
+
+<p class="red"><em>✚ Faça o Sinal da Cruz (recordando o Batismo, como recomenda Martim Lutero). De pé ou em postura de reverência, inicie proclamando:</em></p>
+
 <p><strong>L:</strong> Em nome do Pai, do Filho e do Espírito Santo. <strong>Amém.</strong></p>
 <p><strong>L:</strong> A paz de Cristo esteja conosco e com todas as pessoas que dela precisam.</p>
 <p><strong>C: Que essa paz alcance nossas casas, nossas comunidades e o mundo inteiro.</strong></p>
-</div>
-<div class="versiculo-destaque">“Deixo-vos a paz, a minha paz vos dou; não vo-la dou como o mundo a dá. Não se turbe o vosso coração, nem se atemorize.” — João 14.27</div>
-<span class="rubrica">Trechos do Salmo 85 (adaptação para oração):</span>
-<div class="texto-oracao">
+
+<p><em>“Deixo-vos a paz, a minha paz vos dou; não vo-la dou como o mundo a dá. Não se turbe o vosso coração, nem se atemorize.” — João 14.27</em></p>
+
+<p class="red"><em>Trechos do Salmo 85 (adaptação para oração):</em></p>
+
 <p>Escutarei o que Deus, o Senhor, falar; porque falará de paz ao seu povo, aos seus santos e a toda a criação.</p>
 <p>Certamente a sua salvação está perto daqueles que o temem, para que a sua glória habite na Terra.</p>
 <p>A misericórdia e a verdade se encontraram; a justiça e a paz se beijaram.</p>
 <p>A verdade brotará da terra, e a justiça olhará desde os céus.</p>
 <p>O Senhor dará o que é bom, e a nossa terra produzirá o seu fruto.</p>
-</div>
-<hr style="border: none; border-top: 1px dashed var(--border-color); margin: 32px 0;"/>
-<!-- CANÇÃO DE CLAMOR PELA PAZ -->
-<h2 id="secao-2">Cântico de Clamor</h2>
-<span class="rubrica">Cante ou escute a canção a seguir:</span>
-<div class="caixa-musica">
-<h3>Pelas Dores Deste Mundo</h3>
-<p class="autor">Letra e Música: Rodolfo Gaede Neto</p>
-<!-- Player de Áudio -->
-<audio class="player-audio" controls="" preload="metadata">
-<source src="pelas-dores-deste-mundo.mp3" type="audio/mpeg"/>
-        Seu navegador não suporta o elemento de áudio.
-      </audio>
-<div class="letra-musica">
-<p>
-          Pelas dores deste mundo, ó Senhor,<br/>
-          imploramos piedade.<br/>
-          A um só tempo geme a criação.<br/>
-          Teus ouvidos se inclinem ao clamor<br/>
-          desta gente oprimida.<br/>
-          Apressa-te com a tua salvação!
-        </p>
-<p style="margin-bottom: 0;">
-          A tua paz, bendita<br/>
-          e irmanada com a justiça,<br/>
-          abrace o mundo inteiro.<br/>
-          Tem compaixão!<br/>
-          O teu poder sustente<br/>
-          o testemunho do teu povo.<br/>
-          Teu Reino venha a nós!<br/>
-<em>Kyrie eleison!</em>
-</p>
-</div>
-</div>
-<hr style="border: none; border-top: 1px dashed var(--border-color); margin: 32px 0;"/>
-<!-- RITO 2: EXAME DO CORAÇÃO E RECONCILIAÇÃO -->
-<h2 id="secao-3">Reconciliação</h2><p class="rubrica">Reserve um momento de silêncio. Pense em alguém que você feriu, em uma situação que precisa de reparação ou em uma dor que ainda carrega.</p><div class="texto-oracao"><p>Deus de misericórdia, nem sempre sabemos viver em paz. Às vezes falamos sem pensar, deixamos de escutar ou tratamos com dureza quem está perto de nós. Também conhecemos a dor de sermos feridos.</p><p>Ajuda-nos a reconhecer o que fizemos de errado, pedir perdão e reparar o que for possível. Dá-nos coragem para estabelecer limites quando necessário e para buscar reconciliação onde houver respeito e segurança. Livra-nos da indiferença diante da dor dos outros. Por Jesus Cristo. <strong>Amém.</strong></p></div><hr/><h2 id="secao-4">Litania do Desarmamento</h2><p class="rubrica">Quem conduz apresenta as intenções. A comunidade responde: <strong>Senhor, faz de nós instrumentos de paz.</strong></p><div class="texto-oracao"><p><strong>L:</strong> Pelas pessoas que ouvem bombas durante a noite, que perderam suas casas e que não sabem se estarão seguras amanhã.</p><p><strong>C: Senhor, faz de nós instrumentos de paz.</strong></p><p><strong>L:</strong> Por quem toma decisões sobre guerras e conflitos: que escute o sofrimento humano e procure caminhos de diálogo e proteção da vida.</p><p><strong>C: Senhor, faz de nós instrumentos de paz.</strong></p><p><strong>L:</strong> Pelas pessoas perseguidas por sua origem, sua religião, suas ideias ou por defenderem a liberdade.</p><p><strong>C: Senhor, faz de nós instrumentos de paz.</strong></p><p><strong>L:</strong> Por quem vive com medo dentro da própria casa, na rua ou na comunidade.</p><p><strong>C: Senhor, faz de nós instrumentos de paz.</strong></p><p><strong>L:</strong> Por nós, quando a raiva toma conta das palavras e deixamos de enxergar a humanidade de quem pensa diferente.</p><p><strong>C: Senhor, faz de nós instrumentos de paz.</strong></p></div><hr/><h2 id="secao-5">Oração Universal da Paz</h2>
-<span class="rubrica">Oração de entrega e compromisso (atribuída a São Francisco de Assis):</span>
-<div class="texto-oracao">
-<p>
-        Senhor, fazei-me instrumento de vossa paz.<br/>
-        Onde houver ódio, que eu leve o amor;<br/>
-        Onde houver ofensa, que eu leve o perdão;<br/>
-        Onde houver discórdia, que eu leve a união;<br/>
-        Onde houver dúvida, que eu leve a fé;<br/>
-        Onde houver erro, que eu leve a verdade;<br/>
-        Onde houver desespero, que eu leve a esperança;<br/>
-        Onde houver tristeza, que eu leve a alegria;<br/>
-        Onde houver trevas, que eu leve a luz.<br/><br/>
-        Ó Mestre, fazei que eu procure mais consolar que ser consolado;<br/>
-        Compreender que ser compreendido;<br/>
-        Amar que ser amado.<br/>
-        Pois é dando que se recebe,<br/>
-        É perdoando que se é perdoado,<br/>
-        E é morrendo que se vive para a vida eterna.<br/>
-<strong>Amém.</strong>
-</p>
-</div>
-<hr style="border: none; border-top: 1px dashed var(--border-color); margin: 32px 0;"/>
-<!-- RITO 4: INTERCESSÃO PELA HUMANIDADE E PELA TERRA -->
-<h2 id="secao-6">Preces e Intercessões pela Paz Integral e Mundial</h2><p class="rubrica">Podemos acrescentar nomes, lugares e situações que conhecemos.</p><div class="texto-oracao"><p><strong>L:</strong> Senhor Deus, lembramos das famílias separadas pela guerra. Das crianças que sentem medo, das pessoas que fogem sem saber para onde ir e de quem espera notícias de alguém querido. Dá-lhes proteção, abrigo e pessoas dispostas a ajudar.</p><p><strong>C: Ouve-nos, Senhor, e guia-nos no caminho da paz.</strong></p><p><strong>L:</strong> Lembramos de quem não tem comida suficiente, de quem procura trabalho e de quem precisa escolher entre pagar uma conta e comprar o necessário. Ajuda-nos a construir comunidades mais justas e solidárias.</p><p><strong>C: Ouve-nos, Senhor, e guia-nos no caminho da paz.</strong></p><p><strong>L:</strong> Lembramos de quem sofre violência, preconceito ou perseguição. Sustenta quem procura proteção e fortalece quem trabalha pela dignidade e pelos direitos das pessoas.</p><p><strong>C: Ouve-nos, Senhor, e guia-nos no caminho da paz.</strong></p><p><strong>L:</strong> Lembramos de quem está exausto, ansioso ou sozinho, de quem cuida de uma pessoa doente e de quem sente que não tem mais forças. Que encontre companhia, acolhimento e ajuda concreta.</p><p><strong>C: Ouve-nos, Senhor, e guia-nos no caminho da paz.</strong></p><p><strong>L:</strong> Lembramos dos rios, das florestas, dos animais e das comunidades atingidas pela destruição ambiental. Ensina-nos a cuidar da Terra com responsabilidade.</p><p><strong>C: Ouve-nos, Senhor, e guia-nos no caminho da paz.</strong></p><p><strong>L:</strong> Lembramos das pessoas com quem convivemos. Ajuda-nos a ouvir antes de responder, a reconhecer nossos erros e a não desistir do bem, mesmo quando a paz parece distante.</p><p><strong>C: Ouve-nos, Senhor, e guia-nos no caminho da paz.</strong></p></div><p class="rubrica">Em silêncio, apresente a Deus suas próprias intenções.</p><hr/><h2 id="secao-7">Compromisso Comunitário pela Não-Violência e Liberdade</h2><p class="rubrica">Todos podem orar:</p><div class="texto-oracao"><p>Senhor, queremos que a paz que pedimos apareça também em nossas escolhas. Ajuda-nos a não espalhar o ódio, a ouvir com respeito, a defender quem sofre injustiça e a oferecer ajuda quando estiver ao nosso alcance. Que nossas atitudes sejam coerentes com nossas palavras. <strong>Amém.</strong></p></div><hr/><h2 id="secao-8">Saudação Fraterna da Paz</h2><p class="rubrica">Se estiverem em grupo, as pessoas podem se saudar dizendo: “A paz de Cristo esteja contigo”. Se estiver orando a sós, recorde alguém a quem deseja paz.</p><hr/><h2 id="secao-9">Compromisso e Bênção de Envio</h2><p class="rubrica">Receba a bênção e siga em paz.</p><div class="texto-oracao"><p>Que encontremos coragem para dar o próximo passo, paciência para escutar e disposição para cuidar uns dos outros.</p><p>O Senhor nos abençoe e nos guarde;<br/>o Senhor faça resplandecer o seu rosto sobre nós e tenha misericórdia de nós;<br/>o Senhor sobre nós levante o seu rosto e nos dê a sua paz.<br/><strong>Amém.</strong></p></div></div>
-<div class="btn-voltar-container">
-<a class="btn-voltar" href="index.html">← Voltar para a Página Inicial</a>
-</div>
-<footer>
-<p>Organizado e mantido por Daniel Augusto Ribeiro</p>
-<p style="margin-top: 4px; font-style: italic;">
-<a href="sobre.html">Conheça o projeto e entenda o lecionário</a>
-</p>
-</footer>
-</div>
 
-<script>
-(function(){
- const root=document.documentElement, body=document.body;
- const plus=document.getElementById('font-plus'), minus=document.getElementById('font-minus'), dark=document.getElementById('night-mode');
- let scale=1;
- function setScale(v){scale=Math.min(1.4,Math.max(.9,v));root.style.setProperty('--reader-scale',scale.toFixed(2));}
- plus.addEventListener('click',()=>setScale(scale+.1));minus.addEventListener('click',()=>setScale(scale-.1));
- dark.addEventListener('click',()=>{const active=body.classList.toggle('dark');dark.textContent=active?'Modo claro':'Modo noturno';dark.setAttribute('aria-pressed',String(active));});
- const progress=document.getElementById('reading-progress');
- function updateProgress(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?Math.min(100,100*scrollY/max):100)+'%';}
- addEventListener('scroll',updateProgress,{passive:true});addEventListener('resize',updateProgress);updateProgress();
-})();
-</script>
+<h1 id="secao-2">Cântico de Clamor</h1>
+
+<p class="red"><em>Cante ou escute a canção a seguir:</em></p>
+
+<h2>Pelas Dores Deste Mundo</h2>
+<p><em>Letra e Música: Rodolfo Gaede Neto</em></p>
+
+<audio controls preload="metadata">
+  <source src="pelas-dores-deste-mundo.mp3" type="audio/mpeg">
+  Seu navegador não suporta o elemento de áudio.
+</audio>
+
+<p>
+  Pelas dores deste mundo, ó Senhor,<br>
+  imploramos piedade.<br>
+  A um só tempo geme a criação.<br>
+  Teus ouvidos se inclinem ao clamor<br>
+  desta gente oprimida.<br>
+  Apressa-te com a tua salvação!
+</p>
+
+<p>
+  A tua paz, bendita<br>
+  e irmanada com a justiça,<br>
+  abrace o mundo inteiro.<br>
+  Tem compaixão!<br>
+  O teu poder sustente<br>
+  o testemunho do teu povo.<br>
+  Teu Reino venha a nós!<br>
+  <em>Kyrie eleison!</em>
+</p>
+
+<h1 id="secao-3">Reconciliação</h1>
+
+<p class="red"><em>Reserve um momento de silêncio. Pense em alguém que você feriu, em uma situação que precisa de reparação ou em uma dor que ainda carrega.</em></p>
+
+<p>Deus de misericórdia, nem sempre sabemos viver em paz. Às vezes falamos sem pensar, deixamos de escutar ou tratamos com dureza quem está perto de nós. Também conhecemos a dor de sermos feridos.</p>
+<p>Ajuda-nos a reconhecer o que fizemos de errado, pedir perdão e reparar o que for possível. Dá-nos coragem para estabelecer limites quando necessário e para buscar reconciliação onde houver respeito e segurança. Livra-nos da indiferença diante da dor dos outros. Por Jesus Cristo. <strong>Amém.</strong></p>
+
+<h1 id="secao-4">Litania do Desarmamento</h1>
+
+<p class="red"><em>Quem conduz apresenta as intenções. A comunidade responde: <strong>Senhor, faz de nós instrumentos de paz.</strong></em></p>
+
+<p><strong>L:</strong> Pelas pessoas que ouvem bombas durante a noite, que perderam suas casas e que não sabem se estarão seguras amanhã.</p>
+<p><strong>C: Senhor, faz de nós instrumentos de paz.</strong></p>
+
+<p><strong>L:</strong> Por quem toma decisões sobre guerras e conflitos: que escute o sofrimento humano e procure caminhos de diálogo e proteção da vida.</p>
+<p><strong>C: Senhor, faz de nós instrumentos de paz.</strong></p>
+
+<p><strong>L:</strong> Pelas pessoas perseguidas por sua origem, sua religião, suas ideias ou por defenderem a liberdade.</p>
+<p><strong>C: Senhor, faz de nós instrumentos de paz.</strong></p>
+
+<p><strong>L:</strong> Por quem vive com medo dentro da própria casa, na rua ou na comunidade.</p>
+<p><strong>C: Senhor, faz de nós instrumentos de paz.</strong></p>
+
+<p><strong>L:</strong> Por nós, quando a raiva toma conta das palavras e deixamos de enxergar a humanidade de quem pensa diferente.</p>
+<p><strong>C: Senhor, faz de nós instrumentos de paz.</strong></p>
+
+<h1 id="secao-5">Oração Universal da Paz</h1>
+
+<p class="red"><em>Oração de entrega e compromisso (atribuída a São Francisco de Assis):</em></p>
+
+<p>
+  Senhor, fazei-me instrumento de vossa paz.<br>
+  Onde houver ódio, que eu leve o amor;<br>
+  Onde houver ofensa, que eu leve o perdão;<br>
+  Onde houver discórdia, que eu leve a união;<br>
+  Onde houver dúvida, que eu leve a fé;<br>
+  Onde houver erro, que eu leve a verdade;<br>
+  Onde houver desespero, que eu leve a esperança;<br>
+  Onde houver tristeza, que eu leve a alegria;<br>
+  Onde houver trevas, que eu leve a luz.<br><br>
+  Ó Mestre, fazei que eu procure mais consolar que ser consolado;<br>
+  Compreender que ser compreendido;<br>
+  Amar que ser amado.<br>
+  Pois é dando que se recebe,<br>
+  É perdoando que se é perdoado,<br>
+  E é morrendo que se vive para a vida eterna.<br>
+  <strong>Amém.</strong>
+</p>
+
+<h1 id="secao-6">Preces e Intercessões pela Paz Integral e Mundial</h1>
+
+<p class="red"><em>Podemos acrescentar nomes, lugares e situações que conhecemos.</em></p>
+
+<p><strong>L:</strong> Senhor Deus, lembramos das famílias separadas pela guerra. Das crianças que sentem medo, das pessoas que fogem sem saber para onde ir e de quem espera notícias de alguém querido. Dá-lhes proteção, abrigo e pessoas dispostas a ajudar.</p>
+<p><strong>C: Ouve-nos, Senhor, e guia-nos no caminho da paz.</strong></p>
+
+<p><strong>L:</strong> Lembramos de quem não tem comida suficiente, de quem procura trabalho e de quem precisa escolher entre pagar uma conta e comprar o necessário. Ajuda-nos a construir comunidades mais justas e solidárias.</p>
+<p><strong>C: Ouve-nos, Senhor, e guia-nos no caminho da paz.</strong></p>
+
+<p><strong>L:</strong> Lembramos de quem sofre violência, preconceito ou perseguição. Sustenta quem procura proteção e fortalece quem trabalha pela dignidade e pelos direitos das pessoas.</p>
+<p><strong>C: Ouve-nos, Senhor, e guia-nos no caminho da paz.</strong></p>
+
+<p><strong>L:</strong> Lembramos de quem está exausto, ansioso ou sozinho, de quem cuida de uma pessoa doente e de quem sente que não tem mais forças. Que encontre companhia, acolhimento e ajuda concreta.</p>
+<p><strong>C: Ouve-nos, Senhor, e guia-nos no caminho da paz.</strong></p>
+
+<p><strong>L:</strong> Lembramos dos rios, das florestas, dos animais e das comunidades atingidas pela destruição ambiental. Ensina-nos a cuidar da Terra com responsabilidade.</p>
+<p><strong>C: Ouve-nos, Senhor, e guia-nos no caminho da paz.</strong></p>
+
+<p><strong>L:</strong> Lembramos das pessoas com quem convivemos. Ajuda-nos a ouvir antes de responder, a reconhecer nossos erros e a não desistir do bem, mesmo quando a paz parece distante.</p>
+<p><strong>C: Ouve-nos, Senhor, e guia-nos no caminho da paz.</strong></p>
+
+<p class="red"><em>Em silêncio, apresente a Deus suas próprias intenções.</em></p>
+
+<h1 id="secao-7">Compromisso Comunitário pela Não-Violência e Liberdade</h1>
+
+<p class="red"><em>Todos podem orar:</em></p>
+
+<p>Senhor, queremos que a paz que pedimos apareça também em nossas escolhas. Ajuda-nos a não espalhar o ódio, a ouvir com respeito, a defender quem sofre injustiça e a oferecer ajuda quando estiver ao nosso alcance. Que nossas atitudes sejam coerentes com nossas palavras. <strong>Amém.</strong></p>
+
+<h1 id="secao-8">Saudação Fraterna da Paz</h1>
+
+<p class="red"><em>Se estiverem em grupo, as pessoas podem se saudar dizendo: “A paz de Cristo esteja contigo”. Se estiver orando a sós, recorde alguém a quem deseja paz.</em></p>
+
+<h1 id="secao-9">Compromisso e Bênção de Envio</h1>
+
+<p class="red"><em>Receba a bênção e siga em paz.</em></p>
+
+<p>Que encontremos coragem para dar o próximo passo, paciência para escutar e disposição para cuidar uns dos outros.</p>
+
+<p>
+  O Senhor nos abençoe e nos guarde;<br>
+  o Senhor faça resplandecer o seu rosto sobre nós e tenha misericórdia de nós;<br>
+  o Senhor sobre nós levante o seu rosto e nos dê a sua paz.<br>
+  <strong>Amém.</strong>
+</p>
+
+<p>
+  <a href="#topo">↑ voltar ao topo</a> | <a href="index.html">Voltar à página inicial</a>
+</p>
+
+<hr>
+
+<p>
+  Organizado e mantido por Daniel Augusto Ribeiro<br>
+  <em><a href="sobre.html">Conheça o projeto e entenda o lecionário</a></em>
+</p>
+
+</div>
 </body>
 </html>
