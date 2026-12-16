@@ -1,445 +1,474 @@
 <!DOCTYPE html>
-
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Breve Ofício da Noite</title>
-<!-- PWA Manifest & Theme -->
-<link href="manifest.json" rel="manifest"/>
-<meta content="#7a1c1c" name="theme-color"/>
-<link href="icon-512.png" rel="apple-touch-icon"/>
-<!-- Fontes de alta legibilidade para leitura devocional -->
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Lora:ital,wght@0,400;0,600;1,400;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<!-- Register Service Worker -->
+<link href="manifest.json" rel="manifest">
+<meta content="#ff0000" name="theme-color">
+<link href="icon-512.png" rel="apple-touch-icon">
 <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js')
-          .then(() => console.log('PWA Service Worker Registrado com Sucesso!'))
-          .catch((err) => console.log('Falha ao registrar Service Worker:', err));
-      });
-    }
-  </script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .then(() => console.log('PWA Service Worker Registrado com Sucesso!'))
+        .catch((err) => console.log('Falha ao registrar Service Worker:', err));
+    });
+  }
+</script>
 <style>
-    :root {
-      --bg-main: #fcfaf7;
-      --bg-card: #ffffff;
-      --text-main: #2c2926;
-      --text-muted: #615a55;
-      --primary: #7a1c1c; /* Vermelho sacro / rubrica */
-      --primary-hover: #5d1313;
-      --accent-gold: #b08d57;
-      --accent-bg: #faf6f0;
-      --border-color: #e8e2d9;
-      --radius: 12px;
-      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
-      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.06);
-    }
+@charset "utf-8";
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+body {
+  background: rgba(255, 247, 230, 1.0);
+  font-size: 1.4em;
+  color: #000000;
+}
 
-    html {
-      scroll-behavior: smooth;
-    }
+#stuffing {
+  padding: 2px;
+  background: rgba(255, 247, 230, 1.0);
+}
 
-    body {
-      background-color: var(--bg-main);
-      color: var(--text-main);
-      font-family: 'Lora', Georgia, serif;
-      font-size: 1.1rem;
-      line-height: 1.8;
-      padding: 32px 16px;
-      -webkit-font-smoothing: antialiased;
-    }
+h1 {
+  font-size: 108%;
+  color: rgba(255, 0, 0, 1);
+  margin-top: 2%;
+  margin-right: 10%;
+  margin-left: 10%;
+  margin-bottom: 2%;
+}
 
-    #stuffing {
-      max-width: 760px;
-      margin: 0 auto;
-      background-color: var(--bg-card);
-      padding: 48px 40px;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-md);
-      border: 1px solid var(--border-color);
-    }
+h2 {
+  font-size: 104%;
+  margin-top: 2%;
+  margin-right: 10%;
+  margin-left: 10%;
+  margin-bottom: 1%;
+}
 
-    /* TYPOGRAPHY */
-    h1 {
-      font-family: 'Cinzel', serif;
-      font-size: 1.8rem;
-      color: var(--primary);
-      margin-top: 36px;
-      margin-bottom: 16px;
-      border-bottom: 2px solid var(--primary);
-      font-weight: 700;
-      padding-bottom: 6px;
-      letter-spacing: 0.5px;
-    }
+h3 {
+  font-size: 102%;
+  margin-top: 1%;
+  margin-right: 2%;
+  margin-left: 10%;
+  margin-bottom: .5%;
+}
 
-    h2 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.25rem;
-      color: var(--text-main);
-      margin-top: 24px;
-      margin-bottom: 12px;
-      font-weight: 700;
-    }
+p {
+  font-size: 100%;
+  margin-top: 0;
+  margin-right: 30%;
+  margin-left: 10%;
+  margin-bottom: 1%;
+  line-height: 150%;
+}
 
-    h3 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.1rem;
-      margin-top: 18px;
-      margin-bottom: 8px;
-      color: var(--text-muted);
-    }
+audio {
+  margin-top: .5%;
+  margin-right: 2%;
+  margin-left: 10%;
+  margin-bottom: .25%;
+  border: 3px solid red;
+}
 
-    p {
-      margin-bottom: 16px;
-    }
+.red {
+  color: rgba(255, 0, 0, 1);
+}
 
-    .red {
-      color: var(--primary);
-      font-weight: 600;
-    }
+.indent {
+  padding-left: 2%;
+  display: inline-block;
+}
 
-    em .red, .red em {
-      font-style: italic;
-      font-weight: normal;
-    }
+.indent2 {
+  padding-left: 4%;
+  display: inline-block;
+}
 
-    .indent { padding-left: 24px; display: block; }
-    .indent2 { padding-left: 48px; display: block; }
-    .indent3 { padding-left: 72px; display: block; }
+.indent3 {
+  padding-left: 6%;
+  display: inline-block;
+}
 
-    /* LINKS */
-    a {
-      color: var(--primary);
-      text-decoration: underline;
-      transition: color 0.2s;
-    }
+a:link, a:visited, a:active {
+  color: rgba(51, 102, 255, 1);
+  text-decoration: none;
+}
 
-    a:hover {
-      color: var(--primary-hover);
-    }
+a:hover {
+  color: rgba(51, 102, 255, 1);
+  text-decoration: underline;
+}
 
-    hr {
-      border: none;
-      border-top: 1px solid var(--border-color);
-      margin: 32px 0;
-    }
+hr {
+  margin-left: 10%;
+  margin-right: 30%;
+}
 
-    /* SUBCABEÇALHO */
-    .subcabecalho-info {
-      background-color: var(--primary);
-      color: #ffffff;
-      padding: 16px 20px;
-      border-radius: var(--radius);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 600;
-      margin-bottom: 28px;
-      text-align: center;
-      line-height: 1.5;
-      box-shadow: var(--shadow-sm);
-    }
+details#msg-orar,
+details.hymn-details {
+  margin-left: 10%;
+  margin-right: 30%;
+  margin-bottom: 1.5%;
+}
 
-    /* BLOCO EXPANSÍVEL "ANTES DE COMECAR" */
-    details#msg-orar {
-      background-color: var(--accent-bg) !important;
-      border: 1px solid var(--border-color) !important;
-      border-radius: var(--radius) !important;
-      padding: 16px 20px !important;
-      margin-bottom: 28px !important;
-      font-size: 1rem !important;
-      box-shadow: var(--shadow-sm);
-    }
+details#msg-orar summary,
+details.hymn-details summary {
+  color: rgba(255, 0, 0, 1);
+  cursor: pointer;
+}
 
-    details#msg-orar summary {
-      color: var(--primary) !important;
-      font-family: 'Plus Jakarta Sans', sans-serif !important;
-      font-weight: 700 !important;
-      cursor: pointer;
-      font-size: 1.05rem !important;
-      outline: none;
-      user-select: none;
-    }
+details#msg-orar p,
+details.hymn-details p {
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 0.5em;
+}
 
-    /* AUDIO PLAYERS */
-    audio {
-      width: 100%;
-      margin: 16px 0;
-      border-radius: 8px;
-    }
+details.hymn-details audio {
+  margin-left: 0;
+  margin-right: 0;
+}
 
-    .topo {
-      margin: 24px 0 12px 0;
-      text-align: right;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.9rem;
-    }
+@media print {
+  body, #stuffing {
+    background: rgba(255, 255, 255, 1.0);
+  }
+  .red, h1 {
+    color: rgba(255, 0, 0, 1);
+  }
+}
 
-    /* ABOUT SECTION */
-    .sobre-projeto {
-      margin-top: 48px;
-      padding: 32px 28px;
-      border-top: 2px dashed var(--border-color);
-      background-color: var(--accent-bg);
-      border-radius: var(--radius);
-      border: 1px solid var(--border-color);
-    }
+@media only screen and (max-width: 480px) {
+  body, #stuffing {
+    background: rgba(255, 247, 230, 1.0);
+    font-size: 1.4em;
+  }
+  h1 {
+    font-size: 106%;
+    margin-right: 2px;
+    margin-left: 0%;
+  }
+  h2 {
+    font-size: 104%;
+    margin-right: 6%;
+    margin-left: 0%;
+  }
+  h3 {
+    font-size: 102%;
+    margin-right: 2px;
+    margin-left: 0%;
+  }
+  p, details#msg-orar, details.hymn-details, hr {
+    margin-right: 1%;
+    margin-left: 0%;
+  }
+  audio {
+    margin-right: 2%;
+    margin-left: 0%;
+    border: 1px solid red;
+  }
+}
 
-    .sobre-projeto h2 {
-      font-family: 'Cinzel', serif;
-      color: var(--primary);
-      font-size: 1.3rem;
-      margin-top: 24px;
-    }
+@media only screen and (min-width: 568px) {
+  h1, h2, h3, p, details#msg-orar, details.hymn-details, hr {
+    margin-right: 6%;
+    margin-left: 2%;
+  }
+  audio {
+    margin-left: 2%;
+    border: 1px solid red;
+  }
+}
 
-    .sobre-projeto h2:first-of-type {
-      margin-top: 0;
-    }
+@media only screen and (min-width: 640px) {
+  h1, h2, h3, p, details#msg-orar, details.hymn-details, hr {
+    margin-right: 6%;
+    margin-left: 4%;
+  }
+  audio {
+    margin-left: 4%;
+    border: 1px solid red;
+  }
+}
 
-    .img-lutero {
-      max-width: 160px;
-      height: auto;
-      display: block;
-      margin: 16px auto 24px auto;
-      border-radius: var(--radius);
-      border: 1px solid var(--border-color);
-      box-shadow: var(--shadow-sm);
-    }
+@media only screen and (min-width: 768px) {
+  h1, h2, h3, p, details#msg-orar, details.hymn-details, hr {
+    margin-right: 6%;
+    margin-left: 4%;
+  }
+  audio {
+    margin-left: 4%;
+    border: 1px solid red;
+  }
+}
 
-    /* FOOTER */
-    footer {
-      text-align: center;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-top: 40px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border-color);
-    }
+@media only screen and (min-width: 960px) {
+  h1, h2, h3, p, details#msg-orar, details.hymn-details, hr {
+    margin-right: 12%;
+    margin-left: 4%;
+  }
+  audio {
+    margin-left: 4%;
+    border: 1px solid red;
+  }
+}
 
-    footer p {
-      margin: 4px 0;
-    }
+@media only screen and (min-width: 1024px) {
+  h1, h2 {
+    margin-right: 10%;
+    margin-left: 10%;
+  }
+  h3 {
+    margin-right: 2%;
+    margin-left: 10%;
+  }
+  p, details#msg-orar, details.hymn-details, hr {
+    margin-right: 30%;
+    margin-left: 10%;
+  }
+  audio {
+    margin-left: 10%;
+    border: 3px solid red;
+  }
+}
 
-    /* RESPONSIVIDADE CELULARES */
-    @media only screen and (max-width: 600px) {
-      body {
-        padding: 12px 8px;
-        font-size: 1rem;
-      }
-
-      #stuffing {
-        padding: 24px 18px;
-        border-radius: 8px;
-      }
-
-      h1 {
-        font-size: 1.5rem;
-      }
-
-      h2 {
-        font-size: 1.15rem;
-      }
-
-      .sobre-projeto {
-        padding: 20px 16px;
-      }
-
-      .indent { padding-left: 14px; }
-      .indent2 { padding-left: 28px; }
-      .indent3 { padding-left: 42px; }
-    }
-  
-/* Leitura noturna */
-#stuffing { --reader-scale: 1; }
-#stuffing > p, #stuffing > div:not(.night-intro):not(.subcabecalho-info):not(.section-nav), #stuffing > details { font-size: calc(1rem * var(--reader-scale)); }
-.night-intro {text-align:center;padding:24px 16px 30px;margin:0 0 18px;background:var(--accent-bg);border:1px solid var(--border-color);border-radius:16px;}
-.night-intro h1 {margin:10px 0 8px;border:0;padding:0;font-size:clamp(1.55rem,5vw,2.15rem);}
-.night-intro p {color:var(--text-muted);margin-bottom:20px;}
-.eyebrow {font:700 .7rem 'Plus Jakarta Sans',sans-serif;letter-spacing:2px;color:var(--accent-gold);}
-.start-btn {display:inline-flex;justify-content:center;gap:22px;align-items:center;background:var(--primary);color:white;text-decoration:none;border-radius:12px;padding:15px 26px;font:700 1rem 'Plus Jakarta Sans',sans-serif;min-height:52px;}
-.start-btn:hover {color:white;background:var(--primary-hover);}
-.reading-tools {display:flex;justify-content:center;gap:8px;margin-top:18px;flex-wrap:wrap;}
-.reading-tools button {border:1px solid var(--border-color);background:var(--bg-card);color:var(--text-main);border-radius:8px;padding:9px 13px;cursor:pointer;font:600 .85rem 'Plus Jakarta Sans',sans-serif;min-height:42px;}
-.section-nav {display:flex;gap:8px;overflow-x:auto;padding:6px 2px 16px;margin-bottom:16px;scrollbar-width:thin;}
-.section-nav a {white-space:nowrap;text-decoration:none;border:1px solid var(--border-color);padding:8px 12px;border-radius:99px;font:600 .8rem 'Plus Jakarta Sans',sans-serif;background:var(--bg-card);}
-h1[id] {scroll-margin-top:20px;}
-.hymn-details {padding:15px 18px;background:var(--accent-bg);border:1px solid var(--border-color);border-radius:12px;margin:15px 0;}
-.hymn-details summary {cursor:pointer;color:var(--primary);font:700 .95rem 'Plus Jakarta Sans',sans-serif;}
-.hymn-details > div {margin-top:14px!important;}
-.dark-mode {--bg-main:#161514;--bg-card:#24211f;--text-main:#eee7df;--text-muted:#c8bdb0;--primary:#e1a4a0;--primary-hover:#f0c0b7;--accent-bg:#302822;--border-color:#51453e;--accent-gold:#e3c18d;}
-.dark-mode .subcabecalho-info,.dark-mode .start-btn {background:#793232;color:#fff;}
-.dark-mode audio {color-scheme:dark;}
-@media(max-width:600px){.night-intro{padding:22px 12px}.section-nav{margin-right:-8px}.reading-tools button{flex:1}}
+@media only screen and (min-width: 1200px) {
+  h1, h2 {
+    margin-right: 10%;
+    margin-left: 10%;
+  }
+  h3 {
+    margin-right: 2%;
+    margin-left: 10%;
+  }
+  p, details#msg-orar, details.hymn-details, hr {
+    margin-right: 30%;
+    margin-left: 10%;
+  }
+  audio {
+    margin-left: 10%;
+    border: 3px solid red;
+  }
+}
 </style>
 </head>
 <body id="topo">
 <div id="stuffing">
-<!-- Subcabeçalho em texto informativo -->
-<div class="subcabecalho-info" id="subcabecalho-info">
-    Carregando informações do dia...
-  </div><div class="night-intro"><div class="eyebrow">ORAÇÃO PARA O FIM DO DIA</div><h1>Breve Ofício da Noite</h1><p>Um tempo para reconhecer o dia vivido e repousar diante de Deus.</p><a class="start-btn" href="#abertura">Iniciar oração <span aria-hidden="true">→</span></a><div class="reading-tools"><button aria-label="Diminuir fonte" id="font-minus" type="button">A−</button><button aria-label="Aumentar fonte" id="font-plus" type="button">A+</button><button aria-pressed="false" id="night-mode" type="button">Modo noturno</button></div></div><nav aria-label="Etapas da oração" class="section-nav"><a href="#abertura">Abertura</a><a href="#confissao">Confissão</a><a href="#salmo">Salmo</a><a href="#palavra">Leitura</a><a href="#simeao">Cântico</a><a href="#oracoes">Orações</a><a href="#encerramento">Bênção</a></nav>
-<!-- Orientação de Leitura e Oração (Espiritualidade Luterana) com ID id="msg-orar" em formato expansível -->
+
+<p>
+<a href="index.html">Voltar ao início</a>
+</p>
+
+<p id="subcabecalho-info">
+Carregando informações do dia...
+</p>
+
 <details id="msg-orar">
-<summary>
-      Antes de começar: O que significa orar?
-    </summary>
-<div style="margin-top: 12px;"><p>Este é um momento para encerrar o dia diante de Deus. Você pode orar sozinho ou em comunidade, lendo também as respostas. Siga com calma, fazendo pausas quando desejar.</p></div>
+  <summary><em>Antes de começar: O que significa orar?</em></summary>
+  <p>Este é um momento para encerrar o dia diante de Deus. Você pode orar sozinho ou em comunidade, lendo também as respostas. Siga com calma, fazendo pausas quando desejar.</p>
 </details>
+
+<h1 id="inicio-oracao">Breve Ofício da Noite</h1>
+<p><em>Um tempo para reconhecer o dia vivido e repousar diante de Deus.</em></p>
+
 <h1 id="abertura">Abertura</h1>
+
 <p class="red"><em>Dirigente</em></p>
 <p>Que Deus nos acompanhe nesta noite e nos conceda descanso e paz.</p>
+
 <p class="red"><em>Todos</em></p>
 <p><strong>Amém!</strong></p>
+
 <p class="red"><em>Dirigente</em></p>
 <p>O nosso socorro vem do Senhor,</p>
+
 <p class="red"><em>Resposta</em></p>
 <p>que fez o céu e a terra.</p>
+
 <p class="red"><em>Dirigente</em></p>
 <p>Diante de Deus, recordemos com sinceridade o dia que passou.</p>
-<h1 id="confissao">Exame do Dia e Confissão</h1><p class="red"><em>Em silêncio, recordemos o dia: o que nos alegrou, o que nos feriu e aquilo que precisa de cuidado.</em></p><p class="red"><em>Todos juntos</em></p><p>Senhor Deus, aqui estamos, no fim de mais um dia. Houve momentos bons, pelos quais agradecemos. Houve também cansaço, palavras impensadas, oportunidades de cuidar que deixamos passar. Tu conheces o que fizemos e o que ficou por fazer. Perdoa-nos. Dá-nos coragem para pedir perdão a quem ferimos e reparar, quando pudermos, o mal que causamos. Recebe também aquilo que ainda pesa em nosso coração. Por Jesus Cristo. Amém.</p><h1 id="salmo">Salmo do Dia</h1>
+
+<h1 id="confissao">Exame do Dia e Confissão</h1>
+
+<p class="red"><em>Em silêncio, recordemos o dia: o que nos alegrou, o que nos feriu e aquilo que precisa de cuidado.</em></p>
+
+<p class="red"><em>Todos juntos</em></p>
+<p>Senhor Deus, aqui estamos, no fim de mais um dia. Houve momentos bons, pelos quais agradecemos. Houve também cansaço, palavras impensadas, oportunidades de cuidar que deixamos passar. Tu conheces o que fizemos e o que ficou por fazer. Perdoa-nos. Dá-nos coragem para pedir perdão a quem ferimos e reparar, quando pudermos, o mal que causamos. Recebe também aquilo que ainda pesa em nosso coração. Por Jesus Cristo. Amém.</p>
+
+<h1 id="salmo">Salmo do Dia</h1>
+
 <div id="salmo-noite">
-<p class="red"><em>Carregando Salmo da noite...</em></p>
-</div><p class="red" style="font-size:.84rem;margin-top:8px">O texto do salmo pode variar conforme a tradução disponível.</p>
+  <p class="red">Carregando Salmo da noite...</p>
+</div>
+
+<p><em>O texto do salmo pode variar conforme a tradução disponível.</em></p>
+
 <h1 id="palavra">A Palavra de Deus</h1>
+
 <p class="red"><em>Dirigente</em></p>
-<p>
-  Que o Deus da paz, que pelo sangue da aliança eterna trouxe de volta dentre os mortos o nosso Senhor Jesus, o grande Pastor das ovelhas, vos equipe com todo o bem para fazerem a sua vontade, e opere em nós o que lhe é agradável, por meio de Jesus Cristo, a quem seja a glória para todo o sempre. (Hebreus 13.20-21)
-  </p>
+<p>Que o Deus da paz, que pelo sangue da aliança eterna trouxe de volta dentre os mortos o nosso Senhor Jesus, o grande Pastor das ovelhas, vos equipe com todo o bem para fazerem a sua vontade, e opere em nós o que lhe é agradável, por meio de Jesus Cristo, a quem seja a glória para todo o sempre. (Hebreus 13.20-21)</p>
+
 <p class="red"><em>Resposta</em></p>
 <p>Graças a Deus.</p>
+
 <p class="red"><em>Pode-se cantar um hino apropriado para o início da noite.</em></p>
+
 <h1>Responsório</h1>
+
 <p class="red"><em>Dirigente</em></p>
 <p>Em tuas mãos, Senhor, entrego o meu espírito;</p>
+
 <p class="red"><em>Resposta</em></p>
 <p>tu me remiste, Senhor, Deus da verdade.</p>
+
 <p class="red"><em>Dirigente</em></p>
 <p>Guarda-nos, Senhor, como a menina dos teus olhos;</p>
+
 <p class="red"><em>Resposta</em></p>
 <p>à sombra das tuas asas, abriga-nos.</p>
+
 <p class="red"><em>Dirigente</em></p>
 <p>Senhor, tem piedade de nós.</p>
+
 <p class="red"><em>Resposta</em></p>
 <p>Cristo, tem piedade de nós.</p>
+
 <p class="red"><em>Dirigente</em></p>
 <p>Senhor, tem piedade de nós.</p>
+
 <h1 id="simeao">Cântico da Noite (Nunc Dimittis)</h1>
+
 <p class="red"><em>Todos juntos:</em></p>
-<p>
-  Guia-nos acordados(as), ó Senhor, e guarda-nos dormindo; para que acordados(as) vigiemos com Cristo e dormindo descansemos em paz.
-  </p>
+<p>Guia-nos acordados(as), ó Senhor, e guarda-nos dormindo; para que acordados(as) vigiemos com Cristo e dormindo descansemos em paz.</p>
+
 <h2>Cântico de Simeão (Lucas 2.29–32)</h2>
 <p>
-  Agora, Senhor, despedes em paz o teu servo, segundo a tua palavra;<br/>
-  Pois já os meus olhos viram a tua salvação,<br/>
-  A qual tu preparaste perante a face de todos os povos;<br/>
-  Luz para alumiar as nações, e para glória do teu povo Israel.<br/>
+  Agora, Senhor, despedes em paz o teu servo, segundo a tua palavra;<br>
+  Pois já os meus olhos viram a tua salvação,<br>
+  A qual tu preparaste perante a face de todos os povos;<br>
+  Luz para alumiar as nações, e para glória do teu povo Israel.<br>
   Glória ao Pai, ao Filho e ao Espírito Santo: como era no princípio, agora e sempre. Amém.
-  </p>
+</p>
+
 <p class="red"><em>Todos juntos:</em></p>
-<p>
-  Guia-nos acordados(as), ó Senhor, e guarda-nos dormindo; para que acordados(as) vigiemos com Cristo e dormindo descansemos em paz.
-  </p>
+<p>Guia-nos acordados(as), ó Senhor, e guarda-nos dormindo; para que acordados(as) vigiemos com Cristo e dormindo descansemos em paz.</p>
+
 <h1>Oração da Noite de Martim Lutero</h1>
+
 <p class="red"><em>Oração do Catecismo Menor:</em></p>
-<p>
-  Agradeço-te meu Pai celeste, por Jesus Cristo, teu filho amado, que bondosamente me guardaste neste dia. E peço-te, queiras perdoar-me todos os pecados e injustiças que cometi, e guardar-me misericordiosamente nesta noite. Pois confio a mim, meu corpo e minha alma, e tudo em tuas mãos. Teu santo anjo esteja comigo, para que o mau adversário não se apodere de mim. Amém.
-  </p>
+<p>Agradeço-te meu Pai celeste, por Jesus Cristo, teu filho amado, que bondosamente me guardaste neste dia. E peço-te, queiras perdoar-me todos os pecados e injustiças que cometi, e guardar-me misericordiosamente nesta noite. Pois confio a mim, meu corpo e minha alma, e tudo em tuas mãos. Teu santo anjo esteja comigo, para que o mau adversário não se apodere de mim. Amém.</p>
+
 <h1 id="oracoes">As Orações</h1>
+
 <h2>Pai Nosso</h2>
 <p>
-  Pai nosso que estás nos céus,<br/>
-<span class="indent">santificado seja o teu nome,</span>
-<span class="indent">venha o teu reino,</span>
-<span class="indent">seja feita a tua vontade,</span>
-<span class="indent2">assim na terra como no céu.</span>
-  O pão nosso de cada dia nos dá hoje.
-  <span class="indent">Perdoa-nos as nossas dívidas</span>
-<span class="indent">assim como nós também perdoamos</span>
-<span class="indent3">aos nossos devedores.</span>
-  E não nos deixes cair em tentação,
-  <span class="indent">mas livra-nos do mal.</span>
-  Pois teu é o reino, o poder<br/>
-<span class="indent">e a glória para sempre. Amém.</span>
+  Pai nosso que estás nos céus,<br>
+  <span class="indent">santificado seja o teu nome,</span><br>
+  <span class="indent">venha o teu reino,</span><br>
+  <span class="indent">seja feita a tua vontade,</span><br>
+  <span class="indent2">assim na terra como no céu.</span><br>
+  O pão nosso de cada dia nos dá hoje.<br>
+  <span class="indent">Perdoa-nos as nossas dívidas</span><br>
+  <span class="indent">assim como nós também perdoamos</span><br>
+  <span class="indent3">aos nossos devedores.</span><br>
+  E não nos deixes cair em tentação,<br>
+  <span class="indent">mas livra-nos do mal.</span><br>
+  Pois teu é o reino, o poder<br>
+  <span class="indent">e a glória para sempre. Amém.</span>
 </p>
+
 <p class="red"><em>Dirigente</em></p>
 <p>Senhor, ouve a nossa oração;</p>
+
 <p class="red"><em>Resposta</em></p>
 <p>E chegue a ti o nosso clamor.</p>
+
 <p class="red"><em>Dirigente</em></p>
-<p>Oremos.</p><h2>Intercessão e Ação de Graças</h2><p class="red"><em>Pela comunidade e pelo mundo</em></p><p>Senhor, enquanto nos preparamos para dormir, muita gente continua acordada: quem trabalha, quem cuida de uma criança ou de alguém doente, quem espera uma notícia, quem sente medo de voltar para casa. Lembramos também de quem está sozinho, de quem perdeu alguém e de quem não tem um lugar seguro para descansar. Dá-nos sensibilidade para perceber essas vidas e disposição para ajudar de verdade. Que tua Igreja seja presença de cuidado, justiça e paz. Por Jesus Cristo. Amém.</p><p class="red"><em>Pausa para pedidos e agradecimentos pessoais.</em></p><h2>Oração de Recolhimento</h2><p>Senhor, há coisas que não conseguimos resolver hoje. Há conversas pendentes, preocupações com o amanhã e pessoas por quem temos cuidado. Por esta noite, colocamos tudo isso diante de ti. Ajuda-nos a descansar sem exigir de nós mesmos mais do que podemos dar agora. Se o sono demorar, acompanha-nos também na vigília. E, quando vier um novo dia, dá-nos ânimo para vivê-lo. Amém.</p><h1>Hino de Recolhida</h1>
-<details class="hymn-details"><summary>Ouvir ou cantar: De bons poderes sinto-me cercado</summary><div style="background-color: var(--accent-bg); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 20px 24px; margin: 24px 0; box-shadow: var(--shadow-sm);">
-<p class="red" style="font-size: 1.15rem; margin-top: 0; margin-bottom: 4px;"><strong>De bons poderes sinto-me cercado</strong></p>
-<p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 12px; font-style: italic;">Dietrich Bonhoeffer</p>
-<audio controls="" preload="metadata">
-<source src="debonspoderes.mp3" type="audio/mpeg"/>
-      Seu navegador não suporta o elemento de áudio.
-    </audio>
-<p style="margin-bottom: 12px;">
-    1. De bons poderes sinto-me cercado,<br/>
-    bem protegido e bem consolado.<br/>
-    Assim desejo eu passar os dias<br/>
+<p>Oremos.</p>
+
+<h2>Intercessão e Ação de Graças</h2>
+
+<p class="red"><em>Pela comunidade e pelo mundo</em></p>
+<p>Senhor, enquanto nos preparamos para dormir, muita gente continua acordada: quem trabalha, quem cuida de uma criança ou de alguém doente, quem espera uma notícia, quem sente medo de voltar para casa. Lembramos também de quem está sozinho, de quem perdeu alguém e de quem não tem um lugar seguro para descansar. Dá-nos sensibilidade para perceber essas vidas e disposição para ajudar de verdade. Que tua Igreja seja presença de cuidado, justiça e paz. Por Jesus Cristo. Amém.</p>
+
+<p class="red"><em>Pausa para pedidos e agradecimentos pessoais.</em></p>
+
+<h2>Oração de Recolhimento</h2>
+<p>Senhor, há coisas que não conseguimos resolver hoje. Há conversas pendentes, preocupações com o amanhã e pessoas por quem temos cuidado. Por esta noite, colocamos tudo isso diante de ti. Ajuda-nos a descansar sem exigir de nós mesmos mais do que podemos dar agora. Se o sono demorar, acompanha-nos também na vigília. E, quando vier um novo dia, dá-nos ânimo para vivê-lo. Amém.</p>
+
+<h1>Hino de Recolhida</h1>
+  <p class="red"><strong>De bons poderes sinto-me cercado</strong></p>
+  <p><em>Dietrich Bonhoeffer</em></p>
+  <audio controls preload="metadata">
+    <source src="debonspoderes.mp3" type="audio/mpeg">
+    Seu navegador não suporta o elemento de áudio.
+  </audio>
+  <p>
+    1. De bons poderes sinto-me cercado,<br>
+    bem protegido e bem consolado.<br>
+    Assim desejo eu passar os dias<br>
     e ter convosco um ano de alegrias.
-    </p>
-<p style="margin-bottom: 12px;">
-<strong><em>Estr. Por bons poderes muito bem guardados,<br/>
-    confiantes esperamos o que há de vir.<br/>
-    Deus é conosco sempre noite e dia.<br/>
+  </p>
+  <p>
+    <strong><em>Estr. Por bons poderes muito bem guardados,<br>
+    confiantes esperamos o que há de vir.<br>
+    Deus é conosco sempre noite e dia.<br>
     Assim é certa hoje sua alegrias.</em></strong>
-</p>
-<p style="margin-bottom: 12px;">
-    2. Ainda o antigo nos tortura<br/>
-    o peso de maus dias dá amargura<br/>
-    Senhor, dá a nossas almas acuadas<br/>
+  </p>
+  <p>
+    2. Ainda o antigo nos tortura<br>
+    o peso de maus dias dá amargura<br>
+    Senhor, dá a nossas almas acuadas<br>
     a salvação à qual são preparadas.
-    </p>
-<p style="margin-bottom: 12px;">
-    3. Estende-nos o cálice amargo<br/>
-    da dor e o beberemos sem embargo,<br/>
-    Porque nos vem de tuas mãos divinas.<br/>
+  </p>
+  <p>
+    3. Estende-nos o cálice amargo<br>
+    da dor e o beberemos sem embargo,<br>
+    Porque nos vem de tuas mãos divinas.<br>
     Até com gratidão sofrer ensinas.
-    </p>
-<p style="margin-bottom: 12px;">
-    4. E se quiseres dar-nos alegrias<br/>
-    ainda sob o sol dos breves dias<br/>
-    Então nos lembraremos do passado<br/>
+  </p>
+  <p>
+    4. E se quiseres dar-nos alegrias<br>
+    ainda sob o sol dos breves dias<br>
+    Então nos lembraremos do passado<br>
     e entregamo-nos ao teu cuidado.
-    </p>
-<p style="margin-bottom: 0;">
-    5. Quando o silêncio se espalhar profundo<br/>
-    todo ao redor deste pequeno mundo<br/>
-    Repleto de adoração ecoa<br/>
+  </p>
+  <p>
+    5. Quando o silêncio se espalhar profundo<br>
+    todo ao redor deste pequeno mundo<br>
+    Repleto de adoração ecoa<br>
     o canto que a ti teus filhos entoam.
-    </p>
-</div></details>
+  </p>
+</details>
+
 <h1 id="encerramento">Encerramento</h1>
+
 <p class="red"><em>Dirigente</em></p>
 <p>Bendigamos ao Senhor.</p>
+
 <p class="red"><em>Resposta</em></p>
 <p>Graças a Deus.</p>
+
 <h2>Bênção Final</h2>
+
 <p class="red"><em>Dirigente</em></p>
+<p>O Senhor todo-poderoso e misericordioso, Pai, Filho e Espírito Santo, nos abençoe e nos guarde. <strong>Amém.</strong></p>
+
 <p>
-  O Senhor todo-poderoso e misericordioso, Pai, Filho e Espírito Santo, nos abençoe e nos guarde. <strong>Amém.</strong>
+  <a href="#topo">↑ voltar ao topo</a> | <a href="index.html">Voltar à página inicial</a>
 </p>
-<p class="topo">
-<a href="#topo">↑ voltar ao topo</a>
+
+<hr>
+
+<p>
+  Organizado e mantido com carinho por Daniel Augusto Ribeiro<br>
+  <em>Oferecido gratuitamente para o fortalecimento da vida de oração.</em>
 </p>
-<!-- Rodapé de atribuição discreto -->
-<p><a href="index.html">Voltar à página inicial</a></p><footer>
-<p>Organizado e mantido com carinho por Daniel Augusto Ribeiro</p>
-<p style="margin-top: 4px; font-style: italic;">Oferecido gratuitamente para o fortalecimento da vida de oração.</p>
-</footer>
+
 </div>
+
 <script>
 // Tabela de domingos e festas do Ano A para identificar o Próprio/Tempo Litúrgico
 const FESTAS_DOMINGO = {
@@ -499,16 +528,12 @@ const FESTAS_DOMINGO = {
   "2026-11-22": "Reinado de Cristo / Cristo Rei - Próprio 29 (34)"
 };
 
-const LISTA_DATAS_ORDENADAS = Object.keys(FESTAS_DOMINGO).sort();
-
 function obterProprioOuFesta(dataAlvo) {
   const ano = dataAlvo.getFullYear();
   const mes = String(dataAlvo.getMonth() + 1).padStart(2, '0');
   const dia = String(dataAlvo.getDate()).padStart(2, '0');
   const dataChave = `${ano}-${mes}-${dia}`;
-  // Festas fixas e celebrações dominicais são nomeadas somente no próprio dia.
   if (FESTAS_DOMINGO[dataChave]) return FESTAS_DOMINGO[dataChave];
-  // Nos dias da semana, mostrar o tempo litúrgico, não a festa do domingo anterior.
   const d = new Date(ano, dataAlvo.getMonth(), dataAlvo.getDate());
   const adv2025 = new Date(2025, 10, 30);
   const natal = new Date(2025, 11, 25);
@@ -537,7 +562,6 @@ function atualizarSubcabecalho(dataAlvo) {
   }
 }
 
-// Salmos corretos de reserva (Garantia local com ortografia precisa)
 const salmosBackup = {
   0: { 
     titulo: "Salmo 91 — O abrigo no Altíssimo (Domingo)", 
@@ -590,8 +614,6 @@ async function carregarSalmoViaAPI(diaSemana) {
     if (!response.ok) throw new Error("Falha na API");
 
     const data = await response.json();
-    
-    // Filtra os versículos do intervalo correto
     const versiculosFiltrados = data.verses.filter(v => v.number >= config.min && v.number <= config.max);
     const textoFormatado = versiculosFiltrados.map(v => `${v.number}. ${v.text}`).join('<br>');
 
@@ -602,7 +624,6 @@ async function carregarSalmoViaAPI(diaSemana) {
       `;
     }
   } catch (error) {
-    // Se a API falhar ou estiver offline, utiliza o texto padrão local sem erros
     if (containerSalmo) {
       containerSalmo.innerHTML = `
         <h2>${backup.titulo}</h2>
@@ -614,27 +635,10 @@ async function carregarSalmoViaAPI(diaSemana) {
 
 document.addEventListener("DOMContentLoaded", () => {
   const hoje = new Date();
-  
-  // Atualiza as informações do subcabeçalho
   atualizarSubcabecalho(hoje);
-
-  // Carrega o Salmo do dia
   const diaSemana = hoje.getDay();
   carregarSalmoViaAPI(diaSemana);
 });
-
-// Preferências de leitura locais; não alteram o conteúdo litúrgico.
-const main = document.getElementById('stuffing');
-const savedSize = Number(localStorage.getItem('oficio_noite_fonte') || 100);
-let fontSize = Math.min(135,Math.max(85,savedSize));
-function applyFont(){main.style.setProperty('--reader-scale',fontSize/100);localStorage.setItem('oficio_noite_fonte',String(fontSize));}
-applyFont();
-document.getElementById('font-minus').addEventListener('click',()=>{fontSize=Math.max(85,fontSize-10);applyFont();});
-document.getElementById('font-plus').addEventListener('click',()=>{fontSize=Math.min(135,fontSize+10);applyFont();});
-const modeButton=document.getElementById('night-mode');
-function setMode(on){document.body.classList.toggle('dark-mode',on);modeButton.setAttribute('aria-pressed',String(on));modeButton.textContent=on?'Modo claro':'Modo noturno';localStorage.setItem('oficio_noite_escuro',String(on));}
-setMode(localStorage.getItem('oficio_noite_escuro')==='true');
-modeButton.addEventListener('click',()=>setMode(!document.body.classList.contains('dark-mode')));
 </script>
 </body>
 </html>
