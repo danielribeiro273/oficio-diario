@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ofício Diário — Devoção e Oração</title>
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#385E0F" />
+  <meta name="theme-color" content="#DAA520" />
   <link rel="apple-touch-icon" href="icon-512.png" />
   <meta name="description" content="Roteiro principal com cânticos, Salmo do dia e leituras bíblicas do Lecionário Comum Revisado." />
   <script>
@@ -107,6 +107,63 @@
       margin: 0;
     }
 
+
+    /* ================ PWA INSTALLATION TICKER ================ */
+    .install-ticker {
+      width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+      background: #F2DEAE;
+      color: #523F05;
+      border-top: 2px solid GoldenRod;
+      border-bottom: 2px solid GoldenRod;
+      padding: 5px 0;
+      font-family: Georgia, serif;
+      font-size: 90%;
+    }
+
+    .install-ticker-track {
+      display: block;
+      width: max-content;
+      animation: installTickerScroll 9s linear infinite;
+      will-change: transform;
+    }
+
+    .install-ticker-item {
+      display: block;
+      padding: 0 1rem;
+    }
+
+    .install-ticker a,
+    .install-ticker a:visited {
+      color: #946D07;
+      font-weight: bold;
+      text-decoration: underline;
+    }
+
+    .install-ticker a:hover {
+      color: #000;
+    }
+
+    .install-ticker:hover .install-ticker-track,
+    .install-ticker:focus-within .install-ticker-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes installTickerScroll {
+      from { transform: translateX(100vw); }
+      to { transform: translateX(-100%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .install-ticker {
+        overflow-x: auto;
+      }
+      .install-ticker-track {
+        animation: none;
+      }
+    }
+
     /* ================ MISSION OF ST. CLARE EXACT POSITIONING ================ */
     .container {
       margin: 12px 2% 6px 2%;
@@ -154,7 +211,7 @@
     }
 
     a:hover {
-      color: #385E0F;
+      color: #946D07;
       text-decoration: underline;
     }
 
@@ -251,8 +308,9 @@
       width: 100%;
       margin: 24px 0 0 0;
       padding: 12px 2%;
-      background-color: #385E0F;
-      color: #FFF;
+      background-color: #F2DEAE;
+      color: #523F05;
+      border-top: 2px solid GoldenRod;
       font-size: 85%;
     }
 
@@ -262,12 +320,12 @@
 
     #lastly a:link,
     #lastly a:visited {
-      color: #FFF;
+      color: #946D07;
       text-decoration: underline;
     }
 
     #lastly a:hover {
-      color: #F2DEAE;
+      color: #000;
     }
   </style>
 </head>
@@ -291,13 +349,21 @@
     <h2 class="litheading">Devoção, Escrituras e Oração — Lecionário Comum Revisado</h2>
   </div>
 
-  <!-- Reading Sheet (#allofit) -->
+
+  <!-- Scrolling PWA installation announcement -->
+  <div class="install-ticker" role="region" aria-label="Como instalar o Ofício Diário no celular">
+    <div class="install-ticker-track">
+      <span class="install-ticker-item"><a href="instalar.html">Como instalar o Ofício Diário no celular? Veja o passo a passo.</a></span>
+    </div>
+  </div>
+
+    <!-- Reading Sheet (#allofit) -->
   <div id="allofit">
 
     <!-- Left-aligned Clickable Image (Mission of St. Clare positioning) -->
     <p class="container" id="crucifixContainer">
       <a id="crucifixPrayerLink" href="manha.html" onclick="goToPrayer(); return false;">
-        <img src="crucifixo.png" alt="Crucifixo — Toque para ir diretamente para a oração." class="directly" onerror="document.getElementById('crucifixContainer').style.display='none';" />
+        <img id="primaryPrayerImage" src="devocional.png" alt="Imagem devocional — Toque para ir diretamente para a oração." class="directly" onerror="document.getElementById('crucifixContainer').style.display='none';" />
       </a>
     </p>
 
@@ -393,7 +459,7 @@
       </div>
     </div>
 
-    <!-- Bottom Green Banner (#lastly) -->
+    <!-- Bottom Liturgical Banner (#lastly) -->
     <div id="lastly">
       <p>Organizado e mantido por <strong>Daniel Augusto Ribeiro</strong></p>
       <p>
@@ -522,11 +588,26 @@
     let urlAtual = 'manha.html';
 
     function atualizarOracaoPrincipal() {
-      const hora = new Date().getHours();
+      const agora = new Date();
+      const hora = agora.getHours();
+      const minutosDoDia = hora * 60 + agora.getMinutes();
       const noite = hora >= HORA_INICIO_NOITE || hora < HORA_INICIO_DIA;
+      const imagemNoturna = minutosDoDia >= (17 * 60 + 30) || hora < HORA_INICIO_DIA;
       const label = document.getElementById('prayerTimeLabel');
       const link = document.getElementById('primaryPrayerLink');
       const crucifixLink = document.getElementById('crucifixPrayerLink');
+      const imagem = document.getElementById('primaryPrayerImage');
+
+      if (imagem) {
+        const arquivoImagem = imagemNoturna ? 'crucifixo.png' : 'devocional.png';
+        const descricaoImagem = imagemNoturna
+          ? 'Crucifixo — Toque para ir diretamente para a oração.'
+          : 'Imagem devocional — Toque para ir diretamente para a oração.';
+        if (!imagem.src.endsWith('/' + arquivoImagem) && !imagem.src.endsWith(arquivoImagem)) {
+          imagem.src = arquivoImagem;
+        }
+        imagem.alt = descricaoImagem;
+      }
 
       urlAtual = noite ? 'noite.html' : 'manha.html';
       if (link) link.href = urlAtual;
