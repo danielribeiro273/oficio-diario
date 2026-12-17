@@ -39,6 +39,37 @@ h1 {
   margin-bottom: 2%;
 }
 
+#sec-leituras {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .55em;
+}
+
+#sec-leituras select {
+  font: inherit;
+  font-size: 68%;
+  color: #000;
+  max-width: 48%;
+  padding: .15em .3em;
+}
+
+#seletor-leituras-especiais {
+  display: flex;
+  align-items: center;
+  gap: .45em;
+  margin: 0 10% 1.2em;
+  font-size: 82%;
+}
+
+#seletor-leituras-especiais select {
+  font: inherit;
+  font-size: 88%;
+  color: #000;
+  max-width: 65%;
+  padding: .15em .3em;
+}
+
 h2 {
   font-size: 104%;
   margin-top: 2%;
@@ -330,18 +361,43 @@ Carregando informações do dia...
   <h1 id="inicio-oracao">Ofício Diário</h1>
 
   <p class="red"><em>Silêncio e oração pessoal</em></p>
-  <p>Aquieta-te diante de Deus. Respira, lembra-te de sua misericórdia e apresenta-lhe em silêncio o que trazes no coração. Permanece em silêncio. Quando estiveres pronto, começa a oração.</p>
+  <p class="red"><em>Aquieta-te diante de Deus. Respira, lembra-te de sua misericórdia e apresenta-lhe em silêncio o que trazes no coração. Permanece em silêncio. Quando estiveres pronto, começa a oração.</em></p>
 
   <p class="red"><em>Todos juntos</em></p>
   <p>
     Em nome do Pai, do Filho e do Espírito Santo.<br>
-    Amen.
+    Amém.
+  </p>
+
+  <audio src="logodemanha.mp3" preload="metadata" controls></audio>
+
+  <h2>Hino: LCI 336 — Logo de manhã</h2>
+  <p>
+    Logo de manhã, quero te buscar,<br>
+    tua voz ouvir, teu amor sentir.<br>
+    Estender as mãos para te louvar,<br>
+    derramar meu coração sobre teu altar.
+  </p>
+  <p>
+    Pois tu sabes bem tudo quanto há em mim.<br>
+    Vou te seguir e te amar até o fim.
+  </p>
+  <p>
+    E no fim do dia, quando o sol se for,<br>
+    te adorarei, te darei louvor.<br>
+    Mesmo escura a noite, brilha a tua luz.<br>
+    Em teus braços eu descanso, meu Senhor Jesus.
+  </p>
+  <p>Letra: Aristeu Pires Jr.</p>
+
+  <h2>Versículo para esta manhã</h2>
+  <p id="versiculo-semanal">
+    Eu sou a ressurreição e a vida. Quem crê em mim, ainda que morra, viverá. <em>João 11:25</em>
   </p>
 
   <audio src="deustrino.mp3" preload="metadata" controls></audio>
 
   <h2>Hino: LCI 003 — Deus Trino</h2>
-  <p><em>Letra e Música: Paullo Roberto (1994) | Uso Litúrgico: Acolhida e Invocação</em></p>
   <p>
     //: Em nome do Pai,<br>
     e do Filho,<br>
@@ -360,6 +416,7 @@ Carregando informações do dia...
     te aclamar,<br>
     Deus trino de amor.
   </p>
+  <p>Letra e música: Paullo Roberto</p>
 
   <h1 id="sec-abertura">Abertura</h1>
 
@@ -378,10 +435,14 @@ Carregando informações do dia...
   <p>Senhor, apressa-te em socorrer-me.</p>
 
   <p class="red"><em>Todos juntos</em></p>
+  <audio src="gloria.mp3" preload="metadata" controls></audio>
+  <h2>Hino: LCI 140 — Gloria Patri</h2>
   <p>
-    Glória ao Pai, ao Filho e ao Espírito Santo:<br>
-    como era no princípio, agora e sempre. Amém.
+    Glória seja ao Pai, e ao Filho, e ao Espírito Santo,<br>
+    como no princípio era agora e sempre,<br>
+    e por todos os séculos. Amém.
   </p>
+  <p>Letra: Liturgia | Música: Agenda Prussiana</p>
 
   <h2>Oração de entrega</h2>
   <p>Pai celestial, dou-te graças por Jesus Cristo e por me guardares até esta hora. Guarda-me do pecado e do mal; guia meus pensamentos, palavras e obras. Em tuas mãos entrego meu corpo, minha alma e tudo o que tenho. Fica comigo e concede-me tua paz. Amém.</p>
@@ -392,6 +453,32 @@ Carregando informações do dia...
   <p>Confessemos nossos pecados diante de Deus, que é santo e rico em misericórdia.</p>
 
   <p class="red"><em>Momento de silêncio para reflexão pessoal.</em></p>
+
+  <audio src="perdaosenhor.mp3" preload="metadata" controls></audio>
+
+  <h2>Hino: LCI 36 — Perdão, Senhor</h2>
+  <p>
+    Se sofrimentos Te causei, Senhor<br>
+    Se a meu exemplo o fraco tropeçou,<br>
+    Se em Teus caminhos eu não quis andar, perdão, Senhor.
+  </p>
+  <p>
+    Se vão e fútil foi o meu falar,<br>
+    Se ao meu irmão não demonstrei amor,<br>
+    Se ao sofredor não estendi a mão, perdão, Senhor.
+  </p>
+  <p>
+    Se indiferente foi o meu viver,<br>
+    Tranqüilo e calmo sem lutar por Ti,<br>
+    Devendo estar bem firme no labor, perdão, Senhor.
+  </p>
+  <p>
+    Escuta, ó Deus, a minha oração.<br>
+    E vem livrar-me de incertezas mil.<br>
+    Transforma minha vida entregue a Ti.<br>
+    Amém, Senhor.
+  </p>
+  <p>Interpretação: Vencedores por Cristo</p>
 
   <p class="red"><em>Todos juntos, ajoelhados ou curvados:</em></p>
   <p>Deus misericordioso, confesso que pequei em pensamentos, palavras e ações; deixei de fazer o bem e não amei como deveria. Tem piedade de mim por Jesus Cristo. Perdoa meus pecados, renova meu coração e guia-me pelo teu Espírito no caminho do amor. Amém.</p>
@@ -405,6 +492,7 @@ Carregando informações do dia...
   </div>
 
   <h1 id="sec-salmos">Salmos</h1>
+  <div id="seletor-leituras-especiais" hidden></div>
 
   <p class="red"><em>Oração antes do Salmo</em></p>
   <p>Senhor, abre meu coração à tua Palavra. Ensina-me a confiar, agradecer, arrepender-me e pedir. Guia-me em teus caminhos. Amém.</p>
@@ -414,20 +502,16 @@ Carregando informações do dia...
   </div>
 
   <p class="red"><em>Ao final do Salmo diz-se</em></p>
-  <h2>Gloria Patri</h2>
   <p>
-    Glória ao Pai, ao Filho e ao Espírito Santo:<br>
-    como era no princípio, agora e sempre. Amém.
+    Glória seja ao Pai, e ao Filho, e ao Espírito Santo,<br>
+    como no princípio era agora e sempre,<br>
+    e por todos os séculos. Amém.
   </p>
 
   <p class="red"><em>Oração após o Salmo</em></p>
   <p>Senhor Jesus, guarda tua Palavra em meu coração. Fortalece minha fé e ensina-me a servir ao próximo com amor. Amém.</p>
 
-  <h1 id="sec-leituras">Leituras das Escrituras</h1>
-
-  <p>
-    <em>Seleção de leituras baseada na <a href="https://lectionary.library.vanderbilt.edu/" rel="noopener" target="_blank">Vanderbilt Divinity Library (RCL Daily Readings)</a>. Versão Bíblica: Almeida Corrigida Fiel (ACF) / Revista e Corrigida (ARC).</em>
-  </p>
+  <h1 id="sec-leituras"><span>Leituras das Escrituras</span></h1>
 
   <p class="red"><em>Oração antes das Leituras</em></p>
   <p>Deus da verdade, abre-me às Escrituras. Dá-me teu Espírito, revela-me tua graça em Cristo e ensina-me a viver segundo tua Palavra. Amém.</p>
@@ -435,6 +519,15 @@ Carregando informações do dia...
   <div id="container-leituras">
     <p class="red">Carregando leituras...</p>
   </div>
+
+  <audio src="aleluia.mp4" preload="metadata" controls></audio>
+
+  <h2>Hino: LCI 187 — Aleluia</h2>
+  <p>
+    Aleluia, aleluia, aleluia, aleluia.<br>
+    Aleluia, aleluia, aleluia, aleluia.
+  </p>
+  <p>Letra e música: Silvio Milanez</p>
 
   <p class="red"><em>Oração de Ação de Graças após as Leituras</em></p>
   <p>Graças te dou, Senhor, por tua Palavra. Ilumina meus passos, firma-me em Cristo e faze-me fiel no serviço de hoje. Amém.</p>
@@ -526,7 +619,21 @@ Carregando informações do dia...
     Em nome do Pai, do Filho e do Espírito Santo. Amém.
   </p>
 
-  <p>Vai em paz. O Senhor te guarda e te acompanha. <a href="index.html">Voltar à página inicial</a></p>
+  <p>Vai em paz. O Senhor te guarda e te acompanha.</p>
+
+  <audio src="caminhamos.mp3" preload="metadata" controls></audio>
+  <h2>Hino: LCI 305 — Caminhamos pela luz de Deus</h2>
+  <p>
+    Caminhamos pela luz de Deus,<br>
+    caminhamos pela luz de Deus!
+  </p>
+  <p>
+    Caminhamos, sempre caminhamos, ô!<br>
+    Caminhamos pela luz de Deus!
+  </p>
+  <p>Letra e música: Tradicional zulu | Arranjo: Anders Mikael Nyberg</p>
+
+  <p><a href="index.html">Voltar à página inicial</a></p>
 
 </div>
 
@@ -724,189 +831,665 @@ const LEITURAS_ANO_B = {
   "2027-05-24": { "options": { "default": ["Psalm 20", "Numbers 9:15-23", "Revelation 4:1-8"] }, "celebrations": [] },
   "2027-05-25": { "options": { "default": ["Psalm 20", "Exodus 25:1-22", "1 Corinthians 2:1-10"] }, "celebrations": [] },
   "2027-05-26": { "options": { "default": ["Psalm 20", "Numbers 6:22-27", "Mark 4:21-25"] }, "celebrations": [] },
-  "2027-05-27": { "options": { "semi": ["Psalm 139:1-6, 13-18", "1 Samuel 1:1-18", "Acts 25:1-12"], "complementary": ["Psalm 81:1-10", "Exodus 31:12-18", "Acts 25:1-12"] }, "celebrations": [] },
-  "2027-05-28": { "options": { "semi": ["Psalm 139:1-6, 13-18", "1 Samuel 1:19-27", "Romans 8:31-39"], "complementary": ["Psalm 81:1-10", "Leviticus 23:1-8", "Romans 8:31-39"] }, "celebrations": [] },
-  "2027-05-29": { "options": { "semi": ["Psalm 139:1-6, 13-18", "1 Samuel 2:1-10", "John 7:19-24"], "complementary": ["Psalm 81:1-10", "Leviticus 24:5-9", "John 7:19-24"] }, "celebrations": [] },
+  "2027-05-27": { "options": { "complementary": ["Psalm 81:1-10", "Exodus 31:12-18", "Acts 25:1-12"] }, "celebrations": [] },
+  "2027-05-28": { "options": { "complementary": ["Psalm 81:1-10", "Leviticus 23:1-8", "Romans 8:31-39"] }, "celebrations": [] },
+  "2027-05-29": { "options": { "complementary": ["Psalm 81:1-10", "Leviticus 24:5-9", "John 7:19-24"] }, "celebrations": [] },
   "2027-05-30": { "options": {}, "celebrations": [{ "name": "Proper 4 (9)", "url": "https://lectionary.library.vanderbilt.edu/texts/?y=18921&z=p&d=58" }] },
-  "2027-05-31": { "options": { "semi": ["Psalm 99", "1 Samuel 2:11-17", "Romans 9:19-29"], "complementary": ["Psalm 78:1-4, 52-72", "Exodus 16:13-26", "Romans 9:19-29"] }, "celebrations": [{ "name": "Visitation of Mary to Elizabeth", "url": "https://lectionary.library.vanderbilt.edu/texts/?y=18921&z=p&d=56" }] },
-  "2027-06-01": { "options": { "semi": ["Psalm 99", "1 Samuel 2:18-21", "Acts 15:1-5, 22-35"], "complementary": ["Psalm 78:1-4, 52-72", "Exodus 16:27-36", "Acts 15:1-5, 22-35"] }, "celebrations": [] },
-  "2027-06-02": { "options": { "semi": ["Psalm 99", "1 Samuel 2:22-36", "John 5:1-18"], "complementary": ["Psalm 78:1-4, 52-72", "1 Samuel 21:1-6", "John 5:1-18"] }, "celebrations": [] },
-  "2027-06-03": { "options": { "semi": ["Psalm 138", "1 Samuel 4:1-22", "1 Peter 4:7-19"], "complementary": ["Psalm 130", "Isaiah 28:9-13", "1 Peter 4:7-19"] }, "celebrations": [] },
-  "2027-06-04": { "options": { "semi": ["Psalm 138", "1 Samuel 5:1-12", "2 Corinthians 5:1-5"], "complementary": ["Psalm 130", "Deuteronomy 1:34-40", "2 Corinthians 5:1-5"] }, "celebrations": [] },
-  "2027-06-05": { "options": { "semi": ["Psalm 138", "1 Samuel 6:1-18", "Luke 8:4-15"], "complementary": ["Psalm 130", "Genesis 2:4b-14", "Luke 8:4-15"] }, "celebrations": [] },
+  "2027-05-31": { "options": { "complementary": ["Psalm 78:1-4, 52-72", "Exodus 16:13-26", "Romans 9:19-29"] }, "celebrations": [{ "name": "Visitation of Mary to Elizabeth", "url": "https://lectionary.library.vanderbilt.edu/texts/?y=18921&z=p&d=56" }] },
+  "2027-06-01": { "options": { "complementary": ["Psalm 78:1-4, 52-72", "Exodus 16:27-36", "Acts 15:1-5, 22-35"] }, "celebrations": [] },
+  "2027-06-02": { "options": { "complementary": ["Psalm 78:1-4, 52-72", "1 Samuel 21:1-6", "John 5:1-18"] }, "celebrations": [] },
+  "2027-06-03": { "options": { "complementary": ["Psalm 130", "Isaiah 28:9-13", "1 Peter 4:7-19"] }, "celebrations": [] },
+  "2027-06-04": { "options": { "complementary": ["Psalm 130", "Deuteronomy 1:34-40", "2 Corinthians 5:1-5"] }, "celebrations": [] },
+  "2027-06-05": { "options": { "complementary": ["Psalm 130", "Genesis 2:4b-14", "Luke 8:4-15"] }, "celebrations": [] },
   "2027-06-06": { "options": {}, "celebrations": [{ "name": "Proper 5 (10)", "url": "https://lectionary.library.vanderbilt.edu/texts/?y=18921&z=p&d=59" }] },
-  "2027-06-07": { "options": { "semi": ["Psalm 108", "1 Samuel 7:3-15", "Revelation 20:1-6"], "complementary": ["Psalm 74", "1 Samuel 16:14-23", "Revelation 20:1-6"] }, "celebrations": [] },
-  "2027-06-08": { "options": { "semi": ["Psalm 108", "1 Samuel 8:1-22", "Revelation 20:7-15"], "complementary": ["Psalm 74", "1 Kings 18:17-40", "Revelation 20:7-15"] }, "celebrations": [] },
-  "2027-06-09": { "options": { "semi": ["Psalm 108", "1 Samuel 9:1-14", "Luke 11:14-28"], "complementary": ["Psalm 74", "Isaiah 26:16-27:1", "Luke 11:14-28"] }, "celebrations": [] },
-  "2027-06-10": { "options": { "semi": ["Psalm 20", "1 Samuel 9:15-27", "Hebrews 2:5-9"], "complementary": ["Psalm 92:1-4, 12-15", "Genesis 3:14-24", "Hebrews 2:5-9"] }, "celebrations": [] },
-  "2027-06-11": { "options": { "semi": ["Psalm 20", "1 Samuel 10:1-8", "Hebrews 11:4-7"], "complementary": ["Psalm 92:1-4, 12-15", "1 Kings 10:26-11:8", "Hebrews 11:4-7"] }, "celebrations": [] },
-  "2027-06-12": { "options": { "semi": ["Psalm 20", "1 Samuel 13:1-15a", "Mark 4:1-20"], "complementary": ["Psalm 92:1-4, 12-15", "2 Kings 14:1-14", "Mark 4:1-20"] }, "celebrations": [] },
+  "2027-06-07": { "options": { "complementary": ["Psalm 74", "1 Samuel 16:14-23", "Revelation 20:1-6"] }, "celebrations": [] },
+  "2027-06-08": { "options": { "complementary": ["Psalm 74", "1 Kings 18:17-40", "Revelation 20:7-15"] }, "celebrations": [] },
+  "2027-06-09": { "options": { "complementary": ["Psalm 74", "Isaiah 26:16-27:1", "Luke 11:14-28"] }, "celebrations": [] },
+  "2027-06-10": { "options": { "complementary": ["Psalm 92:1-4, 12-15", "Genesis 3:14-24", "Hebrews 2:5-9"] }, "celebrations": [] },
+  "2027-06-11": { "options": { "complementary": ["Psalm 92:1-4, 12-15", "1 Kings 10:26-11:8", "Hebrews 11:4-7"] }, "celebrations": [] },
+  "2027-06-12": { "options": { "complementary": ["Psalm 92:1-4, 12-15", "2 Kings 14:1-14", "Mark 4:1-20"] }, "celebrations": [] },
   "2027-06-13": { "options": {}, "celebrations": [{ "name": "Proper 6 (11)", "url": "https://lectionary.library.vanderbilt.edu/texts/?y=18921&z=p&d=60" }] },
-  "2027-06-14": { "options": { "semi": ["Psalm 53", "1 Samuel 13:23-14:23", "Galatians 6:11-18"], "complementary": ["Psalm 52", "Ezekiel 31:1-12", "Galatians 6:11-18"] }, "celebrations": [] },
-  "2027-06-15": { "options": { "semi": ["Psalm 53", "1 Samuel 15:10-23", "Revelation 21:22-22:5"], "complementary": ["Psalm 52", "Jeremiah 21:11-14", "Revelation 21:22-22:5"] }, "celebrations": [] },
-  "2027-06-16": { "options": { "semi": ["Psalm 53", "1 Samuel 15:24-31", "Luke 6:43-45"], "complementary": ["Psalm 52", "Jeremiah 22:1-9", "Luke 6:43-45"] }, "celebrations": [] },
-  "2027-06-17": { "options": { "semi": ["Psalm 9:9-20", "1 Samuel 16:14-23", "Acts 20:1-16"], "complementary": ["Psalm 107:1-3, 23-32", "Job 29:1-20", "Acts 20:1-16"] }, "celebrations": [] },
-  "2027-06-18": { "options": { "semi": ["Psalm 9:9-20", "1 Samuel 17:55-18:5", "Acts 21:1-16"], "complementary": ["Psalm 107:1-3, 23-32", "Job 29:21-30:15", "Acts 21:1-16"] }, "celebrations": [] },
-  "2027-06-19": { "options": { "semi": ["Psalm 9:9-20", "1 Samuel 18:1-4", "Luke 21:25-28"], "complementary": ["Psalm 107:1-3, 23-32", "Job 37:1-13", "Luke 21:25-28"] }, "celebrations": [] },
+  "2027-06-14": { "options": { "complementary": ["Psalm 52", "Ezekiel 31:1-12", "Galatians 6:11-18"] }, "celebrations": [] },
+  "2027-06-15": { "options": { "complementary": ["Psalm 52", "Jeremiah 21:11-14", "Revelation 21:22-22:5"] }, "celebrations": [] },
+  "2027-06-16": { "options": { "complementary": ["Psalm 52", "Jeremiah 22:1-9", "Luke 6:43-45"] }, "celebrations": [] },
+  "2027-06-17": { "options": { "complementary": ["Psalm 107:1-3, 23-32", "Job 29:1-20", "Acts 20:1-16"] }, "celebrations": [] },
+  "2027-06-18": { "options": { "complementary": ["Psalm 107:1-3, 23-32", "Job 29:21-30:15", "Acts 21:1-16"] }, "celebrations": [] },
+  "2027-06-19": { "options": { "complementary": ["Psalm 107:1-3, 23-32", "Job 37:1-13", "Luke 21:25-28"] }, "celebrations": [] },
   "2027-06-20": { "options": {}, "celebrations": [{ "name": "Proper 7 (12)", "url": "https://lectionary.library.vanderbilt.edu/texts/?y=18921&z=p&d=61" }] },
-  "2027-06-21": { "options": { "semi": ["Psalm 119:113-128", "1 Samuel 18:6-30", "Acts 27:13-38"], "complementary": ["Psalm 65", "Exodus 7:14-24", "Acts 27:13-38"] }, "celebrations": [] },
-  "2027-06-22": { "options": { "semi": ["Psalm 119:113-128", "1 Samuel 19:1-7", "Acts 27:39-44"], "complementary": ["Psalm 65", "Exodus 9:13-35", "Acts 27:39-44"] }, "celebrations": [] },
-  "2027-06-23": { "options": { "semi": ["Psalm 119:113-128", "1 Samuel 19:8-17", "Mark 6:45-52"], "complementary": ["Psalm 65", "Joshua 10:1-14", "Mark 6:45-52"] }, "celebrations": [] },
-  "2027-06-24": { "options": { "semi": ["Psalm 130", "1 Samuel 19:18-24", "2 Corinthians 7:2-16"], "complementary": ["Psalm 30", "Lamentations 1:16-22", "2 Corinthians 7:2-16"] }, "celebrations": [] },
-  "2027-06-25": { "options": { "semi": ["Psalm 130", "1 Samuel 20:1-25", "2 Corinthians 8:1-7"], "complementary": ["Psalm 30", "Lamentations 2:1-12", "2 Corinthians 8:1-7"] }, "celebrations": [] },
-  "2027-06-26": { "options": { "semi": ["Psalm 130", "1 Samuel 20:27-42", "Luke 4:31-37"], "complementary": ["Psalm 30", "Lamentations 2:18-22", "Luke 4:31-37"] }, "celebrations": [] },
+  "2027-06-21": { "options": { "complementary": ["Psalm 65", "Exodus 7:14-24", "Acts 27:13-38"] }, "celebrations": [] },
+  "2027-06-22": { "options": { "complementary": ["Psalm 65", "Exodus 9:13-35", "Acts 27:39-44"] }, "celebrations": [] },
+  "2027-06-23": { "options": { "complementary": ["Psalm 65", "Joshua 10:1-14", "Mark 6:45-52"] }, "celebrations": [] },
+  "2027-06-24": { "options": { "complementary": ["Psalm 30", "Lamentations 1:16-22", "2 Corinthians 7:2-16"] }, "celebrations": [] },
+  "2027-06-25": { "options": { "complementary": ["Psalm 30", "Lamentations 2:1-12", "2 Corinthians 8:1-7"] }, "celebrations": [] },
+  "2027-06-26": { "options": { "complementary": ["Psalm 30", "Lamentations 2:18-22", "Luke 4:31-37"] }, "celebrations": [] },
   "2027-06-27": { "options": {}, "celebrations": [{ "name": "Proper 8 (13)", "url": "https://lectionary.library.vanderbilt.edu/texts/?y=18921&z=p&d=62" }] },
-  "2027-06-28": { "options": { "semi": ["Psalm 18:1-6, 43-50", "1 Samuel 23:14-18", "2 Corinthians 8:16-24"], "complementary": ["Psalm 88", "Leviticus 21:1-15", "2 Corinthians 8:16-24"] }, "celebrations": [] },
-  "2027-06-29": { "options": { "semi": ["Psalm 18:1-6, 43-50", "1 Samuel 31:1-13", "2 Corinthians 9:1-5"], "complementary": ["Psalm 88", "Leviticus 15:19-31", "2 Corinthians 9:1-5"] }, "celebrations": [] },
-  "2027-06-30": { "options": { "semi": ["Psalm 18:1-6, 43-50", "1 Chronicles 10:1-14", "Mark 9:14-29"], "complementary": ["Psalm 88", "2 Kings 20:1-11", "Mark 9:14-29"] }, "celebrations": [] },
-  "2027-07-01": { "options": { "semi": ["Psalm 48", "2 Samuel 2:1-11", "1 Corinthians 4:8-13"], "complementary": ["Psalm 123", "Jeremiah 7:1-15", "1 Corinthians 4:8-13"] }, "celebrations": [] },
-  "2027-07-02": { "options": { "semi": ["Psalm 48", "2 Samuel 3:1-12", "2 Corinthians 10:7-11"], "complementary": ["Psalm 123", "Jeremiah 7:16-26", "2 Corinthians 10:7-11"] }, "celebrations": [] },
-  "2027-07-03": { "options": { "semi": ["Psalm 48", "2 Samuel 3:31-38", "Matthew 8:18-22"], "complementary": ["Psalm 123", "Jeremiah 7:27-34", "Matthew 8:18-22"] }, "celebrations": [] },
+  "2027-06-28": { "options": { "complementary": ["Psalm 88", "Leviticus 21:1-15", "2 Corinthians 8:16-24"] }, "celebrations": [] },
+  "2027-06-29": { "options": { "complementary": ["Psalm 88", "Leviticus 15:19-31", "2 Corinthians 9:1-5"] }, "celebrations": [] },
+  "2027-06-30": { "options": { "complementary": ["Psalm 88", "2 Kings 20:1-11", "Mark 9:14-29"] }, "celebrations": [] },
+  "2027-07-01": { "options": { "complementary": ["Psalm 123", "Jeremiah 7:1-15", "1 Corinthians 4:8-13"] }, "celebrations": [] },
+  "2027-07-02": { "options": { "complementary": ["Psalm 123", "Jeremiah 7:16-26", "2 Corinthians 10:7-11"] }, "celebrations": [] },
+  "2027-07-03": { "options": { "complementary": ["Psalm 123", "Jeremiah 7:27-34", "Matthew 8:18-22"] }, "celebrations": [] },
   "2027-07-04": { "options": {}, "celebrations": [{ "name": "Proper 9 (14)", "url": "https://lectionary.library.vanderbilt.edu/texts/?y=18921&z=p&d=63" }] },
-  "2027-07-05": { "options": { "semi": ["Psalm 21", "2 Samuel 5:1-10", "2 Corinthians 11:16-33"], "complementary": ["Psalm 119:81-88", "Ezekiel 2:8-3:11", "2 Corinthians 11:16-33"] }, "celebrations": [] },
-  "2027-07-06": { "options": { "semi": ["Psalm 21", "2 Samuel 5:11-16", "James 5:7-12"], "complementary": ["Psalm 119:81-88", "Jeremiah 16:1-13", "James 5:7-12"] }, "celebrations": [] },
-  "2027-07-07": { "options": { "semi": ["Psalm 21", "2 Samuel 5:17-25", "John 7:1-9"], "complementary": ["Psalm 119:81-88", "Jeremiah 16:14-21", "John 7:1-9"] }, "celebrations": [] },
-  "2027-07-08": { "options": { "semi": ["Psalm 24", "Exodus 25:10-22", "Colossians 2:1-5"], "complementary": ["Psalm 85:8-13", "Amos 2:6-16", "Colossians 2:1-5"] }, "celebrations": [] },
-  "2027-07-09": { "options": { "semi": ["Psalm 24", "Exodus 37:1-16", "Colossians 4:2-18"], "complementary": ["Psalm 85:8-13", "Amos 3:1-12", "Colossians 4:2-18"] }, "celebrations": [] },
-  "2027-07-10": { "options": { "semi": ["Psalm 24", "Numbers 10:11-36", "Luke 1:57-80"], "complementary": ["Psalm 85:8-13", "Amos 4:6-13", "Luke 1:57-80"] }, "celebrations": [] },
+  "2027-07-05": { "options": { "complementary": ["Psalm 119:81-88", "Ezekiel 2:8-3:11", "2 Corinthians 11:16-33"] }, "celebrations": [] },
+  "2027-07-06": { "options": { "complementary": ["Psalm 119:81-88", "Jeremiah 16:1-13", "James 5:7-12"] }, "celebrations": [] },
+  "2027-07-07": { "options": { "complementary": ["Psalm 119:81-88", "Jeremiah 16:14-21", "John 7:1-9"] }, "celebrations": [] },
+  "2027-07-08": { "options": { "complementary": ["Psalm 85:8-13", "Amos 2:6-16", "Colossians 2:1-5"] }, "celebrations": [] },
+  "2027-07-09": { "options": { "complementary": ["Psalm 85:8-13", "Amos 3:1-12", "Colossians 4:2-18"] }, "celebrations": [] },
+  "2027-07-10": { "options": { "complementary": ["Psalm 85:8-13", "Amos 4:6-13", "Luke 1:57-80"] }, "celebrations": [] },
   "2027-07-11": { "options": {}, "celebrations": [{ "name": "Proper 10 (15)", "url": "https://lectionary.library.vanderbilt.edu/texts/?y=18921&z=p&d=64" }] },
-  "2027-07-12": { "options": { "semi": ["Psalm 68:24-35", "2 Samuel 6:6-12a", "Acts 21:27-39"], "complementary": ["Psalm 142", "Amos 5:1-9", "Acts 21:27-39"] }, "celebrations": [] },
-  "2027-07-13": { "options": { "semi": ["Psalm 68:24-35", "2 Samuel 3:12-16", "Acts 23:12-35"], "complementary": ["Psalm 142", "Amos 9:1-4", "Acts 23:12-35"] }, "celebrations": [] },
-  "2027-07-14": { "options": { "semi": ["Psalm 68:24-35", "2 Samuel 6:16-23", "Luke 7:31-35"], "complementary": ["Psalm 142", "Amos 9:11-15", "Luke 7:31-35"] }, "celebrations": [] },
-  "2027-07-15": { "options": { "semi": ["Psalm 89:20-37", "1 Chronicles 11:15-19", "Colossians 1:15-23"], "complementary": ["Psalm 23", "Jeremiah 10:1-16", "Colossians 1:15-23"] }, "celebrations": [] },
-  "2027-07-16": { "options": { "semi": ["Psalm 89:20-37", "1 Chronicles 14:1-2", "Acts 17:16-31"], "complementary": ["Psalm 23", "Jeremiah 10:17-25", "Acts 17:16-31"] }, "celebrations": [] },
-  "2027-07-17": { "options": { "semi": ["Psalm 89:20-37", "1 Chronicles 15:1-2, 16:4-13", "Luke 18:35-43"], "complementary": ["Psalm 23", "Jeremiah 12:1-13", "Luke 18:35-43"] }, "celebrations": [] },
+  "2027-07-12": { "options": { "complementary": ["Psalm 142", "Amos 5:1-9", "Acts 21:27-39"] }, "celebrations": [] },
+  "2027-07-13": { "options": { "complementary": ["Psalm 142", "Amos 9:1-4", "Acts 23:12-35"] }, "celebrations": [] },
+  "2027-07-14": { "options": { "complementary": ["Psalm 142", "Amos 9:11-15", "Luke 7:31-35"] }, "celebrations": [] },
+  "2027-07-15": { "options": { "complementary": ["Psalm 23", "Jeremiah 10:1-16", "Colossians 1:15-23"] }, "celebrations": [] },
+  "2027-07-16": { "options": { "complementary": ["Psalm 23", "Jeremiah 10:17-25", "Acts 17:16-31"] }, "celebrations": [] },
+  "2027-07-17": { "options": { "complementary": ["Psalm 23", "Jeremiah 12:1-13", "Luke 18:35-43"] }, "celebrations": [] },
   "2027-07-18": { "options": {}, "celebrations": [{ "name": "Proper 11 (16)", "url": "https://lectionary.library.vanderbilt.edu/texts/?y=18921&z=p&d=65" }] },
-  "2027-07-19": { "options": { "semi": ["Psalm 61", "2 Samuel 7:18-29", "Hebrews 13:17-25"], "complementary": ["Psalm 100", "Jeremiah 50:1-7", "Hebrews 13:17-25"] }, "celebrations": [] },
-  "2027-07-20": { "options": { "semi": ["Psalm 61", "2 Samuel 8:1-18", "Acts 20:17-38"], "complementary": ["Psalm 100", "Zechariah 9:14-10:2", "Acts 20:17-38"] }, "celebrations": [] },
-  "2027-07-21": { "options": { "semi": ["Psalm 61", "2 Samuel 9:1-13", "Luke 15:1-7"], "complementary": ["Psalm 100", "2 Samuel 5:1-12", "Luke 15:1-7"] }, "celebrations": [] },
-  "2027-07-22": { "options": { "semi": ["Psalm 14", "2 Samuel 10:1-5", "Colossians 1:9-14"], "complementary": ["Psalm 145:10-18", "1 Kings 19:19-21", "Colossians 1:9-14"] }, "celebrations": [] },
-  "2027-07-23": { "options": { "semi": ["Psalm 14", "2 Samuel 10:6-12", "Colossians 3:12-17"], "complementary": ["Psalm 145:10-18", "2 Kings 3:4-20", "Colossians 3:12-17"] }, "celebrations": [] },
-  "2027-07-24": { "options": { "semi": ["Psalm 14", "2 Samuel 10:13-19", "John 4:31-38"], "complementary": ["Psalm 145:10-18", "2 Kings 4:38-41", "John 4:31-38"] }, "celebrations": [] },
+  "2027-07-19": { "options": { "complementary": ["Psalm 100", "Jeremiah 50:1-7", "Hebrews 13:17-25"] }, "celebrations": [] },
+  "2027-07-20": { "options": { "complementary": ["Psalm 100", "Zechariah 9:14-10:2", "Acts 20:17-38"] }, "celebrations": [] },
+  "2027-07-21": { "options": { "complementary": ["Psalm 100", "2 Samuel 5:1-12", "Luke 15:1-7"] }, "celebrations": [] },
+  "2027-07-22": { "options": { "complementary": ["Psalm 145:10-18", "1 Kings 19:19-21", "Colossians 1:9-14"] }, "celebrations": [] },
+  "2027-07-23": { "options": { "complementary": ["Psalm 145:10-18", "2 Kings 3:4-20", "Colossians 3:12-17"] }, "celebrations": [] },
+  "2027-07-24": { "options": { "complementary": ["Psalm 145:10-18", "2 Kings 4:38-41", "John 4:31-38"] }, "celebrations": [] },
   "2027-07-25": { "options": {}, "celebrations": [{ "name": "Proper 12 (17)", "url": "https://lectionary.library.vanderbilt.edu/texts/?y=18921&z=p&d=66" }] },
-  "2027-07-26": { "options": { "semi": ["Psalm 37:12-22", "2 Samuel 11:14-21", "Philippians 4:10-20"], "complementary": ["Psalm 111", "Genesis 18:1-15", "Philippians 4:10-20"] }, "celebrations": [] },
-  "2027-07-27": { "options": { "semi": ["Psalm 37:12-22", "2 Samuel 11:22-27", "Romans 15:22-33"], "complementary": ["Psalm 111", "Exodus 24:1-11", "Romans 15:22-33"] }, "celebrations": [] },
-  "2027-07-28": { "options": { "semi": ["Psalm 37:12-22", "2 Chronicles 9:29-31", "Mark 6:35-44"], "complementary": ["Psalm 111", "Isaiah 25:6-10a", "Mark 6:35-44"] }, "celebrations": [] },
-  "2027-07-29": { "options": { "semi": ["Psalm 51:1-12", "Exodus 32:19-26a", "1 Corinthians 11:17-22"], "complementary": ["Psalm 78:23-29", "Exodus 12:33-42", "1 Corinthians 11:17-22"] }, "celebrations": [] },
-  "2027-07-30": { "options": { "semi": ["Psalm 51:1-12", "Joshua 23:1-16", "1 Corinthians 11:27-34"], "complementary": ["Psalm 78:23-29", "Exodus 12:43-13:2", "1 Corinthians 11:27-34"] }, "celebrations": [] },
-  "2027-07-31": { "options": { "semi": ["Psalm 51:1-12", "Judges 6:1-10", "Matthew 16:5-12"], "complementary": ["Psalm 78:23-29", "Exodus 13:3-10", "Matthew 16:5-12"] }, "celebrations": [] },
+  "2027-07-26": { "options": { "complementary": ["Psalm 111", "Genesis 18:1-15", "Philippians 4:10-20"] }, "celebrations": [] },
+  "2027-07-27": { "options": { "complementary": ["Psalm 111", "Exodus 24:1-11", "Romans 15:22-33"] }, "celebrations": [] },
+  "2027-07-28": { "options": { "complementary": ["Psalm 111", "Isaiah 25:6-10a", "Mark 6:35-44"] }, "celebrations": [] },
+  "2027-07-29": { "options": { "complementary": ["Psalm 78:23-29", "Exodus 12:33-42", "1 Corinthians 11:17-22"] }, "celebrations": [] },
+  "2027-07-30": { "options": { "complementary": ["Psalm 78:23-29", "Exodus 12:43-13:2", "1 Corinthians 11:27-34"] }, "celebrations": [] },
+  "2027-07-31": { "options": { "complementary": ["Psalm 78:23-29", "Exodus 13:3-10", "Matthew 16:5-12"] }, "celebrations": [] },
   "2027-08-01": { "options": {}, "celebrations": [{ "name": "Proper 13 (18)", "url": "https://lectionary.library.vanderbilt.edu/texts/?y=18921&z=p&d=67" }] },
-  "2027-08-02": { "options": { "semi": ["Psalm 50:16-23", "2 Samuel 12:15-25", "Ephesians 4:17-24"], "complementary": ["Psalm 107:1-3, 33-43", "Numbers 11:16-23, 31-32", "Ephesians 4:17-24"] }, "celebrations": [] },
-  "2027-08-03": { "options": { "semi": ["Psalm 50:16-23", "2 Samuel 13:1-19", "1 Corinthians 12:27-31"], "complementary": ["Psalm 107:1-3, 33-43", "Deuteronomy 8:1-20", "1 Corinthians 12:27-31"] }, "celebrations": [] },
-  "2027-08-04": { "options": { "semi": ["Psalm 50:16-23", "2 Samuel 13:20-36", "Mark 8:1-10"], "complementary": ["Psalm 107:1-3, 33-43", "Isaiah 55:1-9", "Mark 8:1-10"] }, "celebrations": [] },
-  "2027-08-05": { "options": { "semi": ["Psalm 130", "2 Samuel 13:37-14:24", "Romans 15:1-6"], "complementary": ["Psalm 34:1-8", "1 Samuel 28:20-25", "Romans 15:1-6"] }, "celebrations": [] },
-  "2027-08-06": { "options": { "semi": ["Psalm 130", "2 Samuel 14:25-33", "Galatians 6:1-10"], "complementary": ["Psalm 34:1-8", "2 Samuel 17:15-29", "Galatians 6:1-10"] }, "celebrations": [] },
-  "2027-08-07": { "options": { "semi": ["Psalm 130", "2 Samuel 15:1-13", "Matthew 7:7-11"], "complementary": ["Psalm 34:1-8", "1 Kings 2:1-9", "Matthew 7:7-11"] }, "celebrations": [] },
+  "2027-08-02": { "options": { "complementary": ["Psalm 107:1-3, 33-43", "Numbers 11:16-23, 31-32", "Ephesians 4:17-24"] }, "celebrations": [] },
+  "2027-08-03": { "options": { "complementary": ["Psalm 107:1-3, 33-43", "Deuteronomy 8:1-20", "1 Corinthians 12:27-31"] }, "celebrations": [] },
+  "2027-08-04": { "options": { "complementary": ["Psalm 107:1-3, 33-43", "Isaiah 55:1-9", "Mark 8:1-10"] }, "celebrations": [] },
+  "2027-08-05": { "options": { "complementary": ["Psalm 34:1-8", "1 Samuel 28:20-25", "Romans 15:1-6"] }, "celebrations": [] },
+  "2027-08-06": { "options": { "complementary": ["Psalm 34:1-8", "2 Samuel 17:15-29", "Galatians 6:1-10"] }, "celebrations": [] },
+  "2027-08-07": { "options": { "complementary": ["Psalm 34:1-8", "1 Kings 2:1-9", "Matthew 7:7-11"] }, "celebrations": [] },
   "2027-08-08": { "options": {}, "celebrations": [{ "name": "Proper 14 (19)", "url": "https://lectionary.library.vanderbilt.edu/texts/?y=18921&z=p&d=68" }] },
-  "2027-08-09": { "options": { "semi": ["Psalm 57", "2 Samuel 15:13-31", "Ephesians 5:1-14"], "complementary": ["Psalm 81", "1 Kings 17:1-16", "Ephesians 5:1-14"] }, "celebrations": [] },
-  "2027-08-10": { "options": { "semi": ["Psalm 57", "2 Samuel 18:19-33", "2 Peter 3:14-18"], "complementary": ["Psalm 81", "Ruth 2:1-23", "2 Peter 3:14-18"] }, "celebrations": [] },
-  "2027-08-11": { "options": { "semi": ["Psalm 57", "2 Samuel 19:1-18", "John 6:35-40"], "complementary": ["Psalm 81", "Jeremiah 31:1-6", "John 6:35-40"] }, "celebrations": [] },
-  "2027-08-12": { "options": { "semi": ["Psalm 111", "1 Kings 1:1-30", "Acts 6:8-15"], "complementary": ["Psalm 34:9-14", "Job 11:1-20", "Acts 6:8-15"] }, "celebrations": [] },
-  "2027-08-13": { "options": { "semi": ["Psalm 111", "1 Kings 1:28-48", "Romans 16:17-20"], "complementary": ["Psalm 34:9-14", "Job 12:1-25", "Romans 16:17-20"] }, "celebrations": [] },
-  "2027-08-14": { "options": { "semi": ["Psalm 111", "1 Kings 2:1-11", "John 4:7-26"], "complementary": ["Psalm 34:9-14", "Job 13:1-19", "John 4:7-26"] }, "celebrations": [] },
+  "2027-08-09": { "options": { "complementary": ["Psalm 81", "1 Kings 17:1-16", "Ephesians 5:1-14"] }, "celebrations": [] },
+  "2027-08-10": { "options": { "complementary": ["Psalm 81", "Ruth 2:1-23", "2 Peter 3:14-18"] }, "celebrations": [] },
+  "2027-08-11": { "options": { "complementary": ["Psalm 81", "Jeremiah 31:1-6", "John 6:35-40"] }, "celebrations": [] },
+  "2027-08-12": { "options": { "complementary": ["Psalm 34:9-14", "Job 11:1-20", "Acts 6:8-15"] }, "celebrations": [] },
+  "2027-08-13": { "options": { "complementary": ["Psalm 34:9-14", "Job 12:1-25", "Romans 16:17-20"] }, "celebrations": [] },
+  "2027-08-14": { "options": { "complementary": ["Psalm 34:9-14", "Job 13:1-19", "John 4:7-26"] }, "celebrations": [] },
   "2027-08-15": { "options": {}, "celebrations": [{ "name": "Proper 15 (20)", "url": "https://lectionary.library.vanderbilt.edu/texts/?y=18921&z=p&d=69" }] },
-  "2027-08-16": { "options": { "semi": ["Psalm 101", "1 Kings 3:16-28", "Acts 6:1-7"], "complementary": ["Psalm 36", "Genesis 43:1-15", "Acts 6:1-7"] }, "celebrations": [] },
-  "2027-08-17": { "options": { "semi": ["Psalm 101", "1 Kings 7:1-12", "Acts 7:9-16"], "complementary": ["Psalm 36", "Genesis 45:1-15", "Acts 7:9-16"] }, "celebrations": [] },
-  "2027-08-18": { "options": { "semi": ["Psalm 101", "1 Kings 8:1-21", "Mark 8:14-21"], "complementary": ["Psalm 36", "Genesis 47:13-26", "Mark 8:14-21"] }, "celebrations": [] },
-  "2027-08-19": { "options": { "semi": ["Psalm 84", "1 Kings 4:20-28", "1 Thessalonians 5:1-11"], "complementary": ["Psalm 34:15-22", "Joshua 22:1-9", "1 Thessalonians 5:1-11"] }, "celebrations": [] },
-  "2027-08-20": { "options": { "semi": ["Psalm 84", "1 Kings 4:29-34", "Romans 13:11-14"], "complementary": ["Psalm 34:15-22", "Joshua 22:10-20", "Romans 13:11-14"] }, "celebrations": [] },
-  "2027-08-21": { "options": { "semi": ["Psalm 84", "1 Kings 5:1-12", "Luke 11:5-13"], "complementary": ["Psalm 34:15-22", "Joshua 22:21-34", "Luke 11:5-13"] }, "celebrations": [] },
+  "2027-08-16": { "options": { "complementary": ["Psalm 36", "Genesis 43:1-15", "Acts 6:1-7"] }, "celebrations": [] },
+  "2027-08-17": { "options": { "complementary": ["Psalm 36", "Genesis 45:1-15", "Acts 7:9-16"] }, "celebrations": [] },
+  "2027-08-18": { "options": { "complementary": ["Psalm 36", "Genesis 47:13-26", "Mark 8:14-21"] }, "celebrations": [] },
+  "2027-08-19": { "options": { "complementary": ["Psalm 34:15-22", "Joshua 22:1-9", "1 Thessalonians 5:1-11"] }, "celebrations": [] },
+  "2027-08-20": { "options": { "complementary": ["Psalm 34:15-22", "Joshua 22:10-20", "Romans 13:11-14"] }, "celebrations": [] },
+  "2027-08-21": { "options": { "complementary": ["Psalm 34:15-22", "Joshua 22:21-34", "Luke 11:5-13"] }, "celebrations": [] },
   "2027-08-22": { "options": {}, "celebrations": [{ "name": "Proper 16 (21)", "url": "https://lectionary.library.vanderbilt.edu/texts/?y=18921&z=p&d=70" }] },
-  "2027-08-23": { "options": { "semi": ["Psalm 11", "1 Kings 5:13-18", "Ephesians 5:21-6:9"], "complementary": ["Psalm 119:97-104", "Nehemiah 9:1-15", "Ephesians 5:21-6:9"] }, "celebrations": [] },
-  "2027-08-24": { "options": { "semi": ["Psalm 11", "1 Kings 6:1-14", "Ephesians 6:21-24"], "complementary": ["Psalm 119:97-104", "Nehemiah 9:16-31", "Ephesians 6:21-24"] }, "celebrations": [] },
-  "2027-08-25": { "options": { "semi": ["Psalm 11", "1 Kings 6:15-38", "John 15:16-25"], "complementary": ["Psalm 119:97-104", "Isaiah 33:10-16", "John 15:16-25"] }, "celebrations": [] },
-  "2027-08-26": { "options": { "semi": ["Psalm 45:1-2, 6-9", "Song of Solomon 1:1-17", "James 1:1-8"], "complementary": ["Psalm 15", "Exodus 32:1-14", "James 1:1-8"] }, "celebrations": [] },
-  "2027-08-27": { "options": { "semi": ["Psalm 45:1-2, 6-9", "Song of Solomon 2:1-7", "James 1:9-16"], "complementary": ["Psalm 15", "Exodus 32:15-35", "James 1:9-16"] }, "celebrations": [] },
-  "2027-08-28": { "options": { "semi": ["Psalm 45:1-2, 6-9", "Hosea 3:1-5", "John 18:28-32"], "complementary": ["Psalm 15", "Exodus 34:8-28", "John 18:28-32"] }, "celebrations": [] },
+  "2027-08-23": { "options": { "complementary": ["Psalm 119:97-104", "Nehemiah 9:1-15", "Ephesians 5:21-6:9"] }, "celebrations": [] },
+  "2027-08-24": { "options": { "complementary": ["Psalm 119:97-104", "Nehemiah 9:16-31", "Ephesians 6:21-24"] }, "celebrations": [] },
+  "2027-08-25": { "options": { "complementary": ["Psalm 119:97-104", "Isaiah 33:10-16", "John 15:16-25"] }, "celebrations": [] },
+  "2027-08-26": { "options": { "complementary": ["Psalm 15", "Exodus 32:1-14", "James 1:1-8"] }, "celebrations": [] },
+  "2027-08-27": { "options": { "complementary": ["Psalm 15", "Exodus 32:15-35", "James 1:9-16"] }, "celebrations": [] },
+  "2027-08-28": { "options": { "complementary": ["Psalm 15", "Exodus 34:8-28", "John 18:28-32"] }, "celebrations": [] },
   "2027-08-29": { "options": {}, "celebrations": [{ "name": "Proper 17 (22)", "url": "https://lectionary.library.vanderbilt.edu/texts/?y=18921&z=p&d=71" }] },
-  "2027-08-30": { "options": { "semi": ["Psalm 144:9-15", "Song of Solomon 3:6-11", "1 Timothy 4:6-16"], "complementary": ["Psalm 106:1-6, 13-23, 47-48", "Deuteronomy 4:9-14", "1 Timothy 4:6-16"] }, "celebrations": [] },
-  "2027-08-31": { "options": { "semi": ["Psalm 144:9-15", "Song of Solomon 5:2-6:3", "1 Peter 2:19-25"], "complementary": ["Psalm 106:1-6, 13-23, 47-48", "Deuteronomy 4:15-20", "1 Peter 2:19-25"] }, "celebrations": [] },
-  "2027-09-01": { "options": { "semi": ["Psalm 144:9-15", "Song of Solomon 8:5-7", "Mark 7:9-23"], "complementary": ["Psalm 106:1-6, 13-23, 47-48", "Deuteronomy 4:21-40", "Mark 7:9-23"] }, "celebrations": [] },
-  "2027-09-02": { "options": { "semi": ["Psalm 125", "Proverbs 1:1-19", "Romans 2:1-11"], "complementary": ["Psalm 146", "Isaiah 30:27-33", "Romans 2:1-11"] }, "celebrations": [] },
-  "2027-09-03": { "options": { "semi": ["Psalm 125", "Proverbs 4:10-27", "Romans 2:12-16"], "complementary": ["Psalm 146", "Isaiah 32:1-8", "Romans 2:12-16"] }, "celebrations": [] },
-  "2027-09-04": { "options": { "semi": ["Psalm 125", "Proverbs 8:1-31", "Matthew 15:21-31"], "complementary": ["Psalm 146", "Isaiah 33:1-9", "Matthew 15:21-31"] }, "celebrations": [] },
+  "2027-08-30": { "options": { "complementary": ["Psalm 106:1-6, 13-23, 47-48", "Deuteronomy 4:9-14", "1 Timothy 4:6-16"] }, "celebrations": [] },
+  "2027-08-31": { "options": { "complementary": ["Psalm 106:1-6, 13-23, 47-48", "Deuteronomy 4:15-20", "1 Peter 2:19-25"] }, "celebrations": [] },
+  "2027-09-01": { "options": { "complementary": ["Psalm 106:1-6, 13-23, 47-48", "Deuteronomy 4:21-40", "Mark 7:9-23"] }, "celebrations": [] },
+  "2027-09-02": { "options": { "complementary": ["Psalm 146", "Isaiah 30:27-33", "Romans 2:1-11"] }, "celebrations": [] },
+  "2027-09-03": { "options": { "complementary": ["Psalm 146", "Isaiah 32:1-8", "Romans 2:12-16"] }, "celebrations": [] },
+  "2027-09-04": { "options": { "complementary": ["Psalm 146", "Isaiah 33:1-9", "Matthew 15:21-31"] }, "celebrations": [] },
   "2027-09-05": { "options": {}, "celebrations": [{ "name": "Proper 18 (23)", "url": "https://lectionary.library.vanderbilt.edu/texts/?y=18921&z=p&d=72" }] },
-  "2027-09-06": { "options": { "semi": ["Psalm 73:1-20", "Proverbs 8:32-9:6", "Hebrews 11:29-12:2"], "complementary": ["Isaiah 38:10-20", "Joshua 6:1-21", "Hebrews 11:29-12:2"] }, "celebrations": [] },
-  "2027-09-07": { "options": { "semi": ["Psalm 73:1-20", "Proverbs 11:1-31", "Hebrews 12:3-13"], "complementary": ["Isaiah 38:10-20", "Joshua 8:1-23", "Hebrews 12:3-13"] }, "celebrations": [] },
-  "2027-09-08": { "options": { "semi": ["Psalm 73:1-20", "Proverbs 14:1-9", "Matthew 17:14-21"], "complementary": ["Isaiah 38:10-20", "Judges 15:9-20", "Matthew 17:14-21"] }, "celebrations": [] },
-  "2027-09-09": { "options": { "semi": ["Psalm 19", "Proverbs 15:1-17", "Hebrews 11:17-22"], "complementary": ["Psalm 116:1-9", "Joshua 2:1-14", "Hebrews 11:17-22"] }, "celebrations": [] },
-  "2027-09-10": { "options": { "semi": ["Psalm 19", "Proverbs: 19:24-29", "James 2:17-26"], "complementary": ["Psalm 116:1-9", "Joshua 2:15-24", "James 2:17-26"] }, "celebrations": [] },
-  "2027-09-11": { "options": { "semi": ["Psalm 19", "Proverbs 21:1-17", "Matthew 21:23-32"], "complementary": ["Psalm 116:1-9", "Joshua 6:22-27", "Matthew 21:23-32"] }, "celebrations": [] },
+  "2027-09-06": { "options": { "complementary": ["Isaiah 38:10-20", "Joshua 6:1-21", "Hebrews 11:29-12:2"] }, "celebrations": [] },
+  "2027-09-07": { "options": { "complementary": ["Isaiah 38:10-20", "Joshua 8:1-23", "Hebrews 12:3-13"] }, "celebrations": [] },
+  "2027-09-08": { "options": { "complementary": ["Isaiah 38:10-20", "Judges 15:9-20", "Matthew 17:14-21"] }, "celebrations": [] },
+  "2027-09-09": { "options": { "complementary": ["Psalm 116:1-9", "Joshua 2:1-14", "Hebrews 11:17-22"] }, "celebrations": [] },
+  "2027-09-10": { "options": { "complementary": ["Psalm 116:1-9", "Joshua 2:15-24", "James 2:17-26"] }, "celebrations": [] },
+  "2027-09-11": { "options": { "complementary": ["Psalm 116:1-9", "Joshua 6:22-27", "Matthew 21:23-32"] }, "celebrations": [] },
   "2027-09-12": { "options": {}, "celebrations": [{ "name": "Proper 19 (24)", "url": "https://lectionary.library.vanderbilt.edu/texts/?y=18921&z=p&d=75" }] },
-  "2027-09-13": { "options": { "semi": ["Psalm 73:21-28", "Proverbs 22:1-21", "Romans 3:9-20"], "complementary": ["Psalm 119:169-176", "1 Kings 13:1-10", "Romans 3:9-20"] }, "celebrations": [] },
-  "2027-09-14": { "options": { "semi": ["Psalm 73:21-28", "Proverbs 25:1-28", "Colossians 3:1-11"], "complementary": ["Psalm 119:169-176", "1 Kings 13:11-25", "Colossians 3:1-11"] }, "celebrations": [{ "name": "Holy Cross", "url": "https://lectionary.library.vanderbilt.edu/texts/?y=18921&z=p&d=74" }] },
-  "2027-09-15": { "options": { "semi": ["Psalm 73:21-28", "Proverbs 29:1-27", "John 7:25-36"], "complementary": ["Psalm 119:169-176", "Isaiah 10:12-20", "John 7:25-36"] }, "celebrations": [] },
-  "2027-09-16": { "options": { "semi": ["Psalm 1", "Proverbs 30:1-10", "1 Corinthians 2:1-5"], "complementary": ["Psalm 54", "Judges 6:1-10", "1 Corinthians 2:1-5"] }, "celebrations": [] },
-  "2027-09-17": { "options": { "semi": ["Psalm 1", "Proverbs 30:18-33", "Romans 11:25-32"], "complementary": ["Psalm 54", "1 Kings 22:24-40", "Romans 11:25-32"] }, "celebrations": [] },
-  "2027-09-18": { "options": { "semi": ["Psalm 1", "Ecclesiastes 1:1-18", "Matthew 23:29-39"], "complementary": ["Psalm 54", "2 Kings 17:5-18", "Matthew 23:29-39"] }, "celebrations": [] },
+  "2027-09-13": { "options": { "complementary": ["Psalm 119:169-176", "1 Kings 13:1-10", "Romans 3:9-20"] }, "celebrations": [] },
+  "2027-09-14": { "options": { "complementary": ["Psalm 119:169-176", "1 Kings 13:11-25", "Colossians 3:1-11"] }, "celebrations": [{ "name": "Holy Cross", "url": "https://lectionary.library.vanderbilt.edu/texts/?y=18921&z=p&d=74" }] },
+  "2027-09-15": { "options": { "complementary": ["Psalm 119:169-176", "Isaiah 10:12-20", "John 7:25-36"] }, "celebrations": [] },
+  "2027-09-16": { "options": { "complementary": ["Psalm 54", "Judges 6:1-10", "1 Corinthians 2:1-5"] }, "celebrations": [] },
+  "2027-09-17": { "options": { "complementary": ["Psalm 54", "1 Kings 22:24-40", "Romans 11:25-32"] }, "celebrations": [] },
+  "2027-09-18": { "options": { "complementary": ["Psalm 54", "2 Kings 17:5-18", "Matthew 23:29-39"] }, "celebrations": [] },
   "2027-09-19": { "options": {}, "celebrations": [{ "name": "Proper 20 (25)", "url": "https://lectionary.library.vanderbilt.edu/texts/?y=18921&z=p&d=76" }] },
-  "2027-09-20": { "options": { "semi": ["Psalm 128", "Proverbs 27:1-27", "James 4:8-17"], "complementary": ["Psalm 139:1-18", "2 Kings 5:1-14", "James 4:8-17"] }, "celebrations": [] },
-  "2027-09-21": { "options": { "semi": ["Psalm 128", "Ecclesiastes 4:9-16", "James 5:1-6"], "complementary": ["Psalm 139:1-18", "2 Kings 11:21-12:16", "James 5:1-6"] }, "celebrations": [] },
-  "2027-09-22": { "options": { "semi": ["Psalm 128", "Ecclesiastes 5:1-20", "John 8:21-38"], "complementary": ["Psalm 139:1-18", "Jeremiah 1:4-10", "John 8:21-38"] }, "celebrations": [] },
-  "2027-09-23": { "options": { "semi": ["Psalm 124", "Esther 1:1-21", "Acts 4:13-31"], "complementary": ["Psalm 19:7-14", "Exodus 18:13-27", "Acts 4:13-31"] }, "celebrations": [] },
-  "2027-09-24": { "options": { "semi": ["Psalm 124", "Esther 2:1-23", "Acts 12:20-25"], "complementary": ["Psalm 19:7-14", "Deuteronomy 1:1-18", "Acts 12:20-25"] }, "celebrations": [] },
-  "2027-09-25": { "options": { "semi": ["Psalm 124", "Esther 3:1-15", "Matthew 5:13-20"], "complementary": ["Psalm 19:7-14", "Deuteronomy 27:1-10", "Matthew 5:13-20"] }, "celebrations": [] },
+  "2027-09-20": { "options": { "complementary": ["Psalm 139:1-18", "2 Kings 5:1-14", "James 4:8-17"] }, "celebrations": [] },
+  "2027-09-21": { "options": { "complementary": ["Psalm 139:1-18", "2 Kings 11:21-12:16", "James 5:1-6"] }, "celebrations": [] },
+  "2027-09-22": { "options": { "complementary": ["Psalm 139:1-18", "Jeremiah 1:4-10", "John 8:21-38"] }, "celebrations": [] },
+  "2027-09-23": { "options": { "complementary": ["Psalm 19:7-14", "Exodus 18:13-27", "Acts 4:13-31"] }, "celebrations": [] },
+  "2027-09-24": { "options": { "complementary": ["Psalm 19:7-14", "Deuteronomy 1:1-18", "Acts 12:20-25"] }, "celebrations": [] },
+  "2027-09-25": { "options": { "complementary": ["Psalm 19:7-14", "Deuteronomy 27:1-10", "Matthew 5:13-20"] }, "celebrations": [] },
   "2027-09-26": { "options": {}, "celebrations": [{ "name": "Proper 21 (26)", "url": "https://lectionary.library.vanderbilt.edu/texts/?y=18921&z=p&d=77" }] },
-  "2027-09-27": { "options": { "semi": ["Psalm 140", "Esther 4:1-17", "1 Peter 1:3-9"], "complementary": ["Psalm 5", "Zechariah 6:9-15", "1 Peter 1:3-9"] }, "celebrations": [] },
-  "2027-09-28": { "options": { "semi": ["Psalm 140", "Esther 5:1-14", "1 John 2:18-25"], "complementary": ["Psalm 5", "Zechariah 8:18-23", "1 John 2:18-25"] }, "celebrations": [] },
-  "2027-09-29": { "options": { "semi": ["Psalm 140", "Esther 8:1-17", "Matthew 18:6-9"], "complementary": ["Psalm 5", "Zechariah 10:1-12", "Matthew 18:6-9"] }, "celebrations": [] },
-  "2027-09-30": { "options": { "semi": ["Psalm 26", "Job 2:11-3:26", "Galatians 3:23-29"], "complementary": ["Psalm 8", "Genesis 20:1-18", "Galatians 3:23-29"] }, "celebrations": [] },
-  "2027-10-01": { "options": { "semi": ["Psalm 26", "Job 4:1-21", "Romans 8:1-11"], "complementary": ["Psalm 8", "Genesis 21:22-34", "Romans 8:1-11"] }, "celebrations": [] },
-  "2027-10-02": { "options": { "semi": ["Psalm 26", "Job 7:1-21", "Luke 16:14-18"], "complementary": ["Psalm 8", "Genesis 23:1-20", "Luke 16:14-18"] }, "celebrations": [] },
+  "2027-09-27": { "options": { "complementary": ["Psalm 5", "Zechariah 6:9-15", "1 Peter 1:3-9"] }, "celebrations": [] },
+  "2027-09-28": { "options": { "complementary": ["Psalm 5", "Zechariah 8:18-23", "1 John 2:18-25"] }, "celebrations": [] },
+  "2027-09-29": { "options": { "complementary": ["Psalm 5", "Zechariah 10:1-12", "Matthew 18:6-9"] }, "celebrations": [] },
+  "2027-09-30": { "options": { "complementary": ["Psalm 8", "Genesis 20:1-18", "Galatians 3:23-29"] }, "celebrations": [] },
+  "2027-10-01": { "options": { "complementary": ["Psalm 8", "Genesis 21:22-34", "Romans 8:1-11"] }, "celebrations": [] },
+  "2027-10-02": { "options": { "complementary": ["Psalm 8", "Genesis 23:1-20", "Luke 16:14-18"] }, "celebrations": [] },
   "2027-10-03": { "options": {}, "celebrations": [{ "name": "Proper 22 (27)", "url": "https://lectionary.library.vanderbilt.edu/texts/?y=18921&z=p&d=78" }] },
-  "2027-10-04": { "options": { "semi": ["Psalm 55:1-15", "Job 8:1-22", "1 Corinthians 7:1-9"], "complementary": ["Psalm 112", "Deuteronomy 22:13-30", "1 Corinthians 7:1-9"] }, "celebrations": [] },
-  "2027-10-05": { "options": { "semi": ["Psalm 55:1-15", "Job 11:1-20", "1 Corinthians 7:10-16"], "complementary": ["Psalm 112", "Deuteronomy 24:1-5", "1 Corinthians 7:10-16"] }, "celebrations": [] },
-  "2027-10-06": { "options": { "semi": ["Psalm 55:1-15", "Job 15:1-35", "Matthew 5:27-36"], "complementary": ["Psalm 112", "Jeremiah 3:6-14", "Matthew 5:27-36"] }, "celebrations": [] },
-  "2027-10-07": { "options": { "semi": ["Psalm 22:1-15", "Job 17:1-16", "Hebrews 3:7-19"], "complementary": ["Psalm 90:12-17", "Deuteronomy 5:1-21", "Hebrews 3:7-19"] }, "celebrations": [] },
-  "2027-10-08": { "options": { "semi": ["Psalm 22:1-15", "Job 18:1-21", "Hebrews 4:1-11"], "complementary": ["Psalm 90:12-17", "Deuteronomy 5:22-33", "Hebrews 4:1-11"] }, "celebrations": [] },
-  "2027-10-09": { "options": { "semi": ["Psalm 22:1-15", "Job 20:1-29", "Matthew 15:1-9"], "complementary": ["Psalm 90:12-17", "Amos 3:13-4:5", "Matthew 15:1-9"] }, "celebrations": [] },
+  "2027-10-04": { "options": { "complementary": ["Psalm 112", "Deuteronomy 22:13-30", "1 Corinthians 7:1-9"] }, "celebrations": [] },
+  "2027-10-05": { "options": { "complementary": ["Psalm 112", "Deuteronomy 24:1-5", "1 Corinthians 7:10-16"] }, "celebrations": [] },
+  "2027-10-06": { "options": { "complementary": ["Psalm 112", "Jeremiah 3:6-14", "Matthew 5:27-36"] }, "celebrations": [] },
+  "2027-10-07": { "options": { "complementary": ["Psalm 90:12-17", "Deuteronomy 5:1-21", "Hebrews 3:7-19"] }, "celebrations": [] },
+  "2027-10-08": { "options": { "complementary": ["Psalm 90:12-17", "Deuteronomy 5:22-33", "Hebrews 4:1-11"] }, "celebrations": [] },
+  "2027-10-09": { "options": { "complementary": ["Psalm 90:12-17", "Amos 3:13-4:5", "Matthew 15:1-9"] }, "celebrations": [] },
   "2027-10-10": { "options": {}, "celebrations": [{ "name": "Proper 23 (28)", "url": "https://lectionary.library.vanderbilt.edu/texts/?y=18921&z=p&d=79" }] },
-  "2027-10-11": { "options": { "semi": ["Psalm 39", "Job 26:1-14", "Revelation 7:9-17"], "complementary": ["Psalm 26", "Obadiah 1:1-9", "Revelation 7:9-17"] }, "celebrations": [{ "name": "Canadian Thanksgiving Day", "url": "https://lectionary.library.vanderbilt.edu/texts/?y=18921&z=p&d=89" }] },
-  "2027-10-12": { "options": { "semi": ["Psalm 39", "Job 28:12-29:10", "Revelation 8:1-5"], "complementary": ["Psalm 26", "Obadiah 1:10-16", "Revelation 8:1-5"] }, "celebrations": [] },
-  "2027-10-13": { "options": { "semi": ["Psalm 39", "Job 32:1-22", "Luke 16:19-31"], "complementary": ["Psalm 26", "Obadiah 1:17-21", "Luke 16:19-31"] }, "celebrations": [] },
-  "2027-10-14": { "options": { "semi": ["Psalm 104:1-9, 24, 35b", "Job 36:1-16", "Romans 15:7-13"], "complementary": ["Psalm 91:9-16", "Genesis 14:17-24", "Romans 15:7-13"] }, "celebrations": [] },
-  "2027-10-15": { "options": { "semi": ["Psalm 104:1-9, 24, 35b", "Job 37:1-24", "Revelation 17:1-18"], "complementary": ["Psalm 91:9-16", "Isaiah 47:1-9", "Revelation 17:1-18"] }, "celebrations": [] },
-  "2027-10-16": { "options": { "semi": ["Psalm 104:1-9, 24, 35b", "Job 39:1-30", "Luke 22:24-30"], "complementary": ["Psalm 91:9-16", "Isaiah 47:10-15", "Luke 22:24-30"] }, "celebrations": [] },
+  "2027-10-11": { "options": { "complementary": ["Psalm 26", "Obadiah 1:1-9", "Revelation 7:9-17"] }, "celebrations": [{ "name": "Canadian Thanksgiving Day", "url": "https://lectionary.library.vanderbilt.edu/texts/?y=18921&z=p&d=89" }] },
+  "2027-10-12": { "options": { "complementary": ["Psalm 26", "Obadiah 1:10-16", "Revelation 8:1-5"] }, "celebrations": [] },
+  "2027-10-13": { "options": { "complementary": ["Psalm 26", "Obadiah 1:17-21", "Luke 16:19-31"] }, "celebrations": [] },
+  "2027-10-14": { "options": { "complementary": ["Psalm 91:9-16", "Genesis 14:17-24", "Romans 15:7-13"] }, "celebrations": [] },
+  "2027-10-15": { "options": { "complementary": ["Psalm 91:9-16", "Isaiah 47:1-9", "Revelation 17:1-18"] }, "celebrations": [] },
+  "2027-10-16": { "options": { "complementary": ["Psalm 91:9-16", "Isaiah 47:10-15", "Luke 22:24-30"] }, "celebrations": [] },
   "2027-10-17": { "options": {}, "celebrations": [{ "name": "Proper 24 (29)", "url": "https://lectionary.library.vanderbilt.edu/texts/?y=18921&z=p&d=80" }] },
-  "2027-10-18": { "options": { "semi": ["Psalm 75", "Job 40:1-24", "Hebrews 6:1-12"], "complementary": ["Psalm 37:23-40", "1 Samuel 8:1-18", "Hebrews 6:1-12"] }, "celebrations": [] },
-  "2027-10-19": { "options": { "semi": ["Psalm 75", "Job 41:1-11", "Hebrews 6:13-20"], "complementary": ["Psalm 37:23-40", "1 Samuel 10:17-25", "Hebrews 6:13-20"] }, "celebrations": [] },
-  "2027-10-20": { "options": { "semi": ["Psalm 75", "Job 41:12-34", "John 13:1-17"], "complementary": ["Psalm 37:23-40", "1 Samuel 12:1-25", "John 13:1-17"] }, "celebrations": [] },
-  "2027-10-21": { "options": { "semi": ["Psalm 34:1-8", "2 Kings 20:12-19", "Hebrews 7:1-10"], "complementary": ["Psalm 126", "Jeremiah 23:9-15", "Hebrews 7:1-10"] }, "celebrations": [] },
-  "2027-10-22": { "options": { "semi": ["Psalm 34:1-8", "Nehemiah 1:1-11", "Hebrews 7:11-22"], "complementary": ["Psalm 126", "Jeremiah 26:12-24", "Hebrews 7:11-22"] }, "celebrations": [] },
-  "2027-10-23": { "options": { "semi": ["Psalm 34:1-8", "Job 42:7-9", "Mark 8:22-26"], "complementary": ["Psalm 126", "Jeremiah 29:24-32", "Mark 8:22-26"] }, "celebrations": [] },
+  "2027-10-18": { "options": { "complementary": ["Psalm 37:23-40", "1 Samuel 8:1-18", "Hebrews 6:1-12"] }, "celebrations": [] },
+  "2027-10-19": { "options": { "complementary": ["Psalm 37:23-40", "1 Samuel 10:17-25", "Hebrews 6:13-20"] }, "celebrations": [] },
+  "2027-10-20": { "options": { "complementary": ["Psalm 37:23-40", "1 Samuel 12:1-25", "John 13:1-17"] }, "celebrations": [] },
+  "2027-10-21": { "options": { "complementary": ["Psalm 126", "Jeremiah 23:9-15", "Hebrews 7:1-10"] }, "celebrations": [] },
+  "2027-10-22": { "options": { "complementary": ["Psalm 126", "Jeremiah 26:12-24", "Hebrews 7:11-22"] }, "celebrations": [] },
+  "2027-10-23": { "options": { "complementary": ["Psalm 126", "Jeremiah 29:24-32", "Mark 8:22-26"] }, "celebrations": [] },
   "2027-10-24": { "options": {}, "celebrations": [{ "name": "Proper 25 (30)", "url": "https://lectionary.library.vanderbilt.edu/texts/?y=18921&z=p&d=81" }] },
-  "2027-10-25": { "options": { "semi": ["Psalm 28", "Isaiah 59:9-19", "1 Peter 2:1-10"], "complementary": ["Psalm 119:17-24", "Exodus 4:1-17", "1 Peter 2:1-10"] }, "celebrations": [] },
-  "2027-10-26": { "options": { "semi": ["Psalm 28", "Ezekiel 18:1-32", "Acts 9:32-35"], "complementary": ["Psalm 119:17-24", "2 Kings 6:8-23", "Acts 9:32-35"] }, "celebrations": [] },
-  "2027-10-27": { "options": { "semi": ["Psalm 28", "Ezekiel 14:12-23", "Matthew 20:29-34"], "complementary": ["Psalm 119:17-24", "Jeremiah 33:1-11", "Matthew 20:29-34"] }, "celebrations": [] },
-  "2027-10-28": { "options": { "semi": ["Psalm 146", "Ruth 1:18-22", "Hebrews 9:1-12"], "complementary": ["Psalm 119:1-8", "Exodus 22:1-15", "Hebrews 9:1-12"] }, "celebrations": [] },
-  "2027-10-29": { "options": { "semi": ["Psalm 146", "Ruth 2:1-9", "Romans 3:21-31"], "complementary": ["Psalm 119:1-8", "Leviticus 19:32-37", "Romans 3:21-31"] }, "celebrations": [] },
-  "2027-10-30": { "options": { "semi": ["Psalm 146", "Ruth 2:10-14", "Luke 10:25-37"], "complementary": ["Psalm 119:1-8", "Numbers 9:9-14", "Luke 10:25-37"] }, "celebrations": [] },
+  "2027-10-25": { "options": { "complementary": ["Psalm 119:17-24", "Exodus 4:1-17", "1 Peter 2:1-10"] }, "celebrations": [] },
+  "2027-10-26": { "options": { "complementary": ["Psalm 119:17-24", "2 Kings 6:8-23", "Acts 9:32-35"] }, "celebrations": [] },
+  "2027-10-27": { "options": { "complementary": ["Psalm 119:17-24", "Jeremiah 33:1-11", "Matthew 20:29-34"] }, "celebrations": [] },
+  "2027-10-28": { "options": { "complementary": ["Psalm 119:1-8", "Exodus 22:1-15", "Hebrews 9:1-12"] }, "celebrations": [] },
+  "2027-10-29": { "options": { "complementary": ["Psalm 119:1-8", "Leviticus 19:32-37", "Romans 3:21-31"] }, "celebrations": [] },
+  "2027-10-30": { "options": { "complementary": ["Psalm 119:1-8", "Numbers 9:9-14", "Luke 10:25-37"] }, "celebrations": [] },
   "2027-10-31": { "options": {}, "celebrations": [{ "name": "Proper 26 (31)", "url": "https://lectionary.library.vanderbilt.edu/texts/?y=18921&z=p&d=82" }] },
   "2027-11-01": { "options": {}, "celebrations": [{ "name": "All Saints Day", "url": "https://lectionary.library.vanderbilt.edu/texts/?y=18921&z=p&d=83" }] },
-  "2027-11-02": { "options": { "semi": ["Psalm 18:20-30", "Ruth 3:1-7", "Acts 7:17-29"], "complementary": ["Psalm 51", "Deuteronomy 28:58-29:1", "Acts 7:17-29"] }, "celebrations": [] },
-  "2027-11-03": { "options": { "semi": ["Psalm 18:20-30", "Ruth 3:8-18", "John 13:31-35"], "complementary": ["Psalm 51", "Micah 6:1-8", "John 13:31-35"] }, "celebrations": [] },
-  "2027-11-04": { "options": { "semi": ["Psalm 127", "Ruth 4:1-10", "Romans 5:6-11"], "complementary": ["Psalm 146", "Numbers 36:1-13", "Romans 5:6-11"] }, "celebrations": [] },
-  "2027-11-05": { "options": { "semi": ["Psalm 127", "Ruth 4:11-17", "Hebrews 9:15-24"], "complementary": ["Psalm 146", "Deuteronomy 15:1-11", "Hebrews 9:15-24"] }, "celebrations": [] },
-  "2027-11-06": { "options": { "semi": ["Psalm 127", "Ruth 4:18-22", "Mark 11:12-14, 20-24"], "complementary": ["Psalm 146", "Deuteronomy 24:17-22", "Mark 11:12-14, 20-24"] }, "celebrations": [] },
+  "2027-11-02": { "options": { "complementary": ["Psalm 51", "Deuteronomy 28:58-29:1", "Acts 7:17-29"] }, "celebrations": [] },
+  "2027-11-03": { "options": { "complementary": ["Psalm 51", "Micah 6:1-8", "John 13:31-35"] }, "celebrations": [] },
+  "2027-11-04": { "options": { "complementary": ["Psalm 146", "Numbers 36:1-13", "Romans 5:6-11"] }, "celebrations": [] },
+  "2027-11-05": { "options": { "complementary": ["Psalm 146", "Deuteronomy 15:1-11", "Hebrews 9:15-24"] }, "celebrations": [] },
+  "2027-11-06": { "options": { "complementary": ["Psalm 146", "Deuteronomy 24:17-22", "Mark 11:12-14, 20-24"] }, "celebrations": [] },
   "2027-11-07": { "options": {}, "celebrations": [{ "name": "Proper 27 (32)", "url": "https://lectionary.library.vanderbilt.edu/texts/?y=18921&z=p&d=84" }] },
-  "2027-11-08": { "options": { "semi": ["Psalm 113", "Genesis 24:1-10", "1 Timothy 5:1-8"], "complementary": ["Psalm 94", "Ruth 1:1-22", "1 Timothy 5:1-8"] }, "celebrations": [] },
-  "2027-11-09": { "options": { "semi": ["Psalm 113", "Genesis 24:11-27", "1 Timothy 5:9-16"], "complementary": ["Psalm 94", "Ruth 3:14-4:6", "1 Timothy 5:9-16"] }, "celebrations": [] },
-  "2027-11-10": { "options": { "semi": ["Psalm 113", "Genesis 24:28-42", "Luke 4:16-30"], "complementary": ["Psalm 94", "Ruth 4:7-22", "Luke 4:16-30"] }, "celebrations": [] },
-  "2027-11-11": { "options": { "semi": ["1 Samuel 2:1-10", "1 Samuel 1:21-28", "1 Timothy 6:11-21"], "complementary": ["Psalm 16", "Daniel 4:4-18", "1 Timothy 6:11-21"] }, "celebrations": [] },
-  "2027-11-12": { "options": { "semi": ["1 Samuel 2:1-10", "1 Samuel 2:18-21", "Colossians 2:6-15"], "complementary": ["Psalm 16", "Daniel 4:19-27", "Colossians 2:6-15"] }, "celebrations": [] },
-  "2027-11-13": { "options": { "semi": ["1 Samuel 2:1-10", "1 Samuel 3:1-18", "Mark 12:1-12"], "complementary": ["Psalm 16", "Daniel 4:28-37", "Mark 12:1-12"] }, "celebrations": [] },
+  "2027-11-08": { "options": { "complementary": ["Psalm 94", "Ruth 1:1-22", "1 Timothy 5:1-8"] }, "celebrations": [] },
+  "2027-11-09": { "options": { "complementary": ["Psalm 94", "Ruth 3:14-4:6", "1 Timothy 5:9-16"] }, "celebrations": [] },
+  "2027-11-10": { "options": { "complementary": ["Psalm 94", "Ruth 4:7-22", "Luke 4:16-30"] }, "celebrations": [] },
+  "2027-11-11": { "options": { "complementary": ["Psalm 16", "Daniel 4:4-18", "1 Timothy 6:11-21"] }, "celebrations": [] },
+  "2027-11-12": { "options": { "complementary": ["Psalm 16", "Daniel 4:19-27", "Colossians 2:6-15"] }, "celebrations": [] },
+  "2027-11-13": { "options": { "complementary": ["Psalm 16", "Daniel 4:28-37", "Mark 12:1-12"] }, "celebrations": [] },
   "2027-11-14": { "options": {}, "celebrations": [{ "name": "Proper 28 (33)", "url": "https://lectionary.library.vanderbilt.edu/texts/?y=18921&z=p&d=85" }] },
-  "2027-11-15": { "options": { "semi": ["Psalm 3", "1 Samuel 3:19-4:2", "Hebrews 10:26-31"], "complementary": ["Psalm 13", "Daniel 8:1-14", "Hebrews 10:26-31"] }, "celebrations": [] },
-  "2027-11-16": { "options": { "semi": ["Psalm 3", "Deuteronomy 26:5-10", "Hebrews 10:32-39"], "complementary": ["Psalm 13", "Daniel 8:15-27", "Hebrews 10:32-39"] }, "celebrations": [] },
-  "2027-11-17": { "options": { "semi": ["Psalm 3", "1 Kings 8:22-30", "Mark 13:9-23"], "complementary": ["Psalm 13", "Zechariah 12:1-13:1", "Mark 13:9-23"] }, "celebrations": [] },
-  "2027-11-18": { "options": { "semi": ["Psalm 132:1-12", "2 Kings 22:1-10", "Acts 7:54-8:1a"], "complementary": ["Psalm 93", "Ezekiel 28:1-10", "Acts 7:54-8:1a"] }, "celebrations": [] },
-  "2027-11-19": { "options": { "semi": ["Psalm 132:1-12", "2 Kings 22:11-20", "1 Corinthians 15:20-28"], "complementary": ["Psalm 93", "Ezekiel 28:20-26", "1 Corinthians 15:20-28"] }, "celebrations": [] },
-  "2027-11-20": { "options": { "semi": ["Psalm 132:1-12", "2 Kings 23:1-14", "John 3:31-36"], "complementary": ["Psalm 93", "Daniel 7:1-8, 15-18", "John 3:31-36"] }, "celebrations": [] },
+  "2027-11-15": { "options": { "complementary": ["Psalm 13", "Daniel 8:1-14", "Hebrews 10:26-31"] }, "celebrations": [] },
+  "2027-11-16": { "options": { "complementary": ["Psalm 13", "Daniel 8:15-27", "Hebrews 10:32-39"] }, "celebrations": [] },
+  "2027-11-17": { "options": { "complementary": ["Psalm 13", "Zechariah 12:1-13:1", "Mark 13:9-23"] }, "celebrations": [] },
+  "2027-11-18": { "options": { "complementary": ["Psalm 93", "Ezekiel 28:1-10", "Acts 7:54-8:1a"] }, "celebrations": [] },
+  "2027-11-19": { "options": { "complementary": ["Psalm 93", "Ezekiel 28:20-26", "1 Corinthians 15:20-28"] }, "celebrations": [] },
+  "2027-11-20": { "options": { "complementary": ["Psalm 93", "Daniel 7:1-8, 15-18", "John 3:31-36"] }, "celebrations": [] },
   "2027-11-21": { "options": {}, "celebrations": [{ "name": "Reign of Christ - Proper 29 (34)", "url": "https://lectionary.library.vanderbilt.edu/texts/?y=18921&z=p&d=86" }] },
-  "2027-11-22": { "options": { "semi": ["Psalm 63", "2 Kings 23:15-25", "Revelation 11:1-14"], "complementary": ["Psalm 76", "Daniel 7:19-27", "Revelation 11:1-14"] }, "celebrations": [] },
-  "2027-11-23": { "options": { "semi": ["Psalm 63", "1 Samuel 17:55-18:5", "Revelation 11:15-19"], "complementary": ["Psalm 76", "Ezekiel 29:1-12", "Revelation 11:15-19"] }, "celebrations": [] },
-  "2027-11-24": { "options": { "semi": ["Psalm 63", "2 Samuel 2:1-7", "John 16:25-33"], "complementary": ["Psalm 76", "Ezekiel 30:20-26", "John 16:25-33"] }, "celebrations": [] },
+  "2027-11-22": { "options": { "complementary": ["Psalm 76", "Daniel 7:19-27", "Revelation 11:1-14"] }, "celebrations": [] },
+  "2027-11-23": { "options": { "complementary": ["Psalm 76", "Ezekiel 29:1-12", "Revelation 11:15-19"] }, "celebrations": [] },
+  "2027-11-24": { "options": { "complementary": ["Psalm 76", "Ezekiel 30:20-26", "John 16:25-33"] }, "celebrations": [] },
   "2027-11-25": { "options": {}, "celebrations": [{ "name": "Thanksgiving Day", "url": "https://lectionary.library.vanderbilt.edu/texts/?y=18921&z=p&d=87" }] }
+};
+
+const LEITURAS_ESPECIAIS = {
+  "2026-12-24": [
+    {
+      "title": "Natal do Senhor — Próprio I",
+      "readings": [
+        [
+          "Primeira leitura",
+          "Isaiah 9:2-7"
+        ],
+        [
+          "Salmo",
+          "Psalm 96"
+        ],
+        [
+          "Epístola",
+          "Titus 2:11-14"
+        ],
+        [
+          "Evangelho",
+          "Luke 2:1-20"
+        ]
+      ]
+    }
+  ],
+  "2026-12-25": [
+    {
+      "title": "Natal do Senhor — Próprio II",
+      "readings": [
+        [
+          "Primeira leitura",
+          "Isaiah 62:6-12"
+        ],
+        [
+          "Salmo",
+          "Psalm 97"
+        ],
+        [
+          "Epístola",
+          "Titus 3:4-7"
+        ],
+        [
+          "Evangelho",
+          "Luke 2:1-20"
+        ]
+      ]
+    },
+    {
+      "title": "Natal do Senhor — Próprio III",
+      "readings": [
+        [
+          "Primeira leitura",
+          "Isaiah 52:7-10"
+        ],
+        [
+          "Salmo",
+          "Psalm 98"
+        ],
+        [
+          "Epístola",
+          "Hebrews 1:1-12"
+        ],
+        [
+          "Evangelho",
+          "John 1:1-14"
+        ]
+      ]
+    }
+  ],
+  "2027-01-01": [
+    {
+      "title": "Santo Nome de Jesus",
+      "readings": [
+        [
+          "Primeira leitura",
+          "Numbers 6:22-27"
+        ],
+        [
+          "Salmo",
+          "Psalm 8"
+        ],
+        [
+          "Epístola — opção 1",
+          "Galatians 4:4-7"
+        ],
+        [
+          "Epístola — opção 2",
+          "Philippians 2:5-11"
+        ],
+        [
+          "Evangelho",
+          "Luke 2:15-21"
+        ]
+      ]
+    },
+    {
+      "title": "Ano-Novo",
+      "readings": [
+        [
+          "Primeira leitura",
+          "Ecclesiastes 3:1-13"
+        ],
+        [
+          "Salmo",
+          "Psalm 8"
+        ],
+        [
+          "Epístola",
+          "Revelation 21:1-6"
+        ],
+        [
+          "Evangelho",
+          "Matthew 25:31-46"
+        ]
+      ]
+    }
+  ],
+  "2027-01-06": [
+    {
+      "title": "Epifania do Senhor",
+      "readings": [
+        [
+          "Primeira leitura",
+          "Isaiah 60:1-6"
+        ],
+        [
+          "Salmo",
+          "Psalm 72:1-7; 10-14"
+        ],
+        [
+          "Epístola",
+          "Ephesians 3:1-12"
+        ],
+        [
+          "Evangelho",
+          "Matthew 2:1-12"
+        ]
+      ]
+    }
+  ],
+  "2027-02-02": [
+    {
+      "title": "Apresentação do Senhor",
+      "readings": [
+        [
+          "Primeira leitura",
+          "Malachi 3:1-4"
+        ],
+        [
+          "Salmo — opção 1",
+          "Psalm 84"
+        ],
+        [
+          "Salmo — opção 2",
+          "Psalm 24:7-10"
+        ],
+        [
+          "Epístola",
+          "Hebrews 2:14-18"
+        ],
+        [
+          "Evangelho",
+          "Luke 2:22-40"
+        ]
+      ]
+    }
+  ],
+  "2027-02-10": [
+    {
+      "title": "Quarta-feira de Cinzas",
+      "readings": [
+        [
+          "Primeira leitura — opção 1",
+          "Joel 2:1-2; 12-17"
+        ],
+        [
+          "Primeira leitura — opção 2",
+          "Isaiah 58:1-12"
+        ],
+        [
+          "Salmo",
+          "Psalm 51:1-17"
+        ],
+        [
+          "Epístola",
+          "2 Corinthians 5:20-21; 6:1-10"
+        ],
+        [
+          "Evangelho",
+          "Matthew 6:1-6; 16-21"
+        ]
+      ]
+    }
+  ],
+  "2027-03-22": [
+    {
+      "title": "Segunda-feira da Semana Santa",
+      "readings": [
+        [
+          "Primeira leitura",
+          "Isaiah 42:1-9"
+        ],
+        [
+          "Salmo",
+          "Psalm 36:5-11"
+        ],
+        [
+          "Epístola",
+          "Hebrews 9:11-15"
+        ],
+        [
+          "Evangelho",
+          "John 12:1-11"
+        ]
+      ]
+    }
+  ],
+  "2027-03-23": [
+    {
+      "title": "Terça-feira da Semana Santa",
+      "readings": [
+        [
+          "Primeira leitura",
+          "Isaiah 49:1-7"
+        ],
+        [
+          "Salmo",
+          "Psalm 71:1-14"
+        ],
+        [
+          "Epístola",
+          "1 Corinthians 1:18-31"
+        ],
+        [
+          "Evangelho",
+          "John 12:20-36"
+        ]
+      ]
+    }
+  ],
+  "2027-03-24": [
+    {
+      "title": "Quarta-feira da Semana Santa",
+      "readings": [
+        [
+          "Primeira leitura",
+          "Isaiah 50:4-9"
+        ],
+        [
+          "Salmo",
+          "Psalm 70"
+        ],
+        [
+          "Epístola",
+          "Hebrews 12:1-3"
+        ],
+        [
+          "Evangelho",
+          "John 13:21-32"
+        ]
+      ]
+    }
+  ],
+  "2027-03-25": [
+    {
+      "title": "Quinta-feira Santa",
+      "readings": [
+        [
+          "Primeira leitura",
+          "Exodus 12:1-14"
+        ],
+        [
+          "Salmo",
+          "Psalm 116:1-2; 12-19"
+        ],
+        [
+          "Epístola",
+          "1 Corinthians 11:23-26"
+        ],
+        [
+          "Evangelho",
+          "John 13:1-17; 31-35"
+        ]
+      ]
+    }
+  ],
+  "2027-03-26": [
+    {
+      "title": "Sexta-feira da Paixão",
+      "readings": [
+        [
+          "Primeira leitura",
+          "Isaiah 52:13-15; 53:1-12"
+        ],
+        [
+          "Salmo",
+          "Psalm 22"
+        ],
+        [
+          "Epístola — opção 1",
+          "Hebrews 10:16-25"
+        ],
+        [
+          "Epístola — opção 2",
+          "Hebrews 4:14-16; 5:7-9"
+        ],
+        [
+          "Evangelho",
+          "John 18:1-40; John 19:1-42"
+        ]
+      ]
+    }
+  ],
+  "2027-03-27": [
+    {
+      "title": "Sábado Santo",
+      "readings": [
+        [
+          "Primeira leitura — opção 1",
+          "Job 14:1-14"
+        ],
+        [
+          "Primeira leitura — opção 2",
+          "Lamentations 3:1-9, 19-24"
+        ],
+        [
+          "Salmo",
+          "Psalm 31:1-4; 15-16"
+        ],
+        [
+          "Epístola",
+          "1 Peter 4:1-8"
+        ],
+        [
+          "Evangelho — opção 1",
+          "Matthew 27:57-66"
+        ],
+        [
+          "Evangelho — opção 2",
+          "John 19:38-42"
+        ]
+      ]
+    }
+  ],
+  "2027-05-06": [
+    {
+      "title": "Ascensão do Senhor",
+      "readings": [
+        [
+          "Primeira leitura",
+          "Acts 1:1-11"
+        ],
+        [
+          "Salmo — opção 1",
+          "Psalm 47"
+        ],
+        [
+          "Salmo — opção 2",
+          "Psalm 93"
+        ],
+        [
+          "Epístola",
+          "Ephesians 1:15-23"
+        ],
+        [
+          "Evangelho",
+          "Luke 24:44-53"
+        ]
+      ]
+    }
+  ],
+  "2027-05-31": [
+    {
+      "title": "Visitação de Maria a Isabel",
+      "readings": [
+        [
+          "Primeira leitura",
+          "1 Samuel 2:1-10"
+        ],
+        [
+          "Salmo",
+          "Psalm 113"
+        ],
+        [
+          "Epístola",
+          "Romans 12:9-16"
+        ],
+        [
+          "Evangelho",
+          "Luke 1:39-57"
+        ]
+      ]
+    }
+  ],
+  "2027-09-14": [
+    {
+      "title": "Exaltação da Santa Cruz",
+      "readings": [
+        [
+          "Primeira leitura",
+          "Numbers 21:4-9"
+        ],
+        [
+          "Salmo — opção 1",
+          "Psalm 98:1-5"
+        ],
+        [
+          "Salmo — opção 2",
+          "Psalm 78:1-2; 34-38"
+        ],
+        [
+          "Epístola",
+          "1 Corinthians 1:18-24"
+        ],
+        [
+          "Evangelho",
+          "John 3:13-17"
+        ]
+      ]
+    }
+  ],
+  "2027-11-01": [
+    {
+      "title": "Dia de Todos os Santos",
+      "readings": [
+        [
+          "Primeira leitura — opção 1",
+          "Wisdom of Solomon 3:1-9"
+        ],
+        [
+          "Primeira leitura — opção 2",
+          "Isaiah 25:6-9"
+        ],
+        [
+          "Salmo",
+          "Psalm 24"
+        ],
+        [
+          "Epístola",
+          "Revelation 21:1-6"
+        ],
+        [
+          "Evangelho",
+          "John 11:32-44"
+        ]
+      ]
+    }
+  ],
+  "2027-11-25": [
+    {
+      "title": "Dia de Ação de Graças",
+      "readings": [
+        [
+          "Primeira leitura",
+          "Joel 2:21-27"
+        ],
+        [
+          "Salmo",
+          "Psalm 126"
+        ],
+        [
+          "Epístola",
+          "1 Timothy 2:1-7"
+        ],
+        [
+          "Evangelho",
+          "Matthew 6:25-33"
+        ]
+      ]
+    }
+  ]
+};
+
+const LEITURAS_PENDENTES = {
+  "2027-03-25": ["Anunciação do Senhor"]
 };
 
 const CONFIG_ANO = { dataInicio: "2026-11-26", dataFim: "2027-11-25" };
@@ -916,20 +1499,59 @@ const NOMES_CELEBRACOES = {
   "Third Sunday of Advent":"3º Domingo do Advento", "Fourth Sunday of Advent":"4º Domingo do Advento",
   "Baptism of the Lord":"Batismo do Senhor", "Transfiguration Sunday":"Domingo da Transfiguração",
   "Ash Wednesday":"Quarta-feira de Cinzas", "Maundy Thursday":"Quinta-feira Santa",
-  "Good Friday":"Sexta-feira Santa", "Holy Saturday":"Sábado Santo", "Easter Vigil":"Vigília Pascal",
-  "Resurrection of the Lord":"Domingo da Ressurreição", "Easter Evening":"Noite da Páscoa",
+  "Good Friday":"Sexta-feira da Paixão", "Holy Saturday":"Sábado Santo", "Easter Vigil":"Vigília Pascal",
+  "Resurrection of the Lord":"Domingo da Ressurreição", "Easter Evening":"Celebração da noite de Páscoa",
   "Day of Pentecost":"Dia de Pentecostes", "Trinity Sunday":"Domingo da Santíssima Trindade",
   "Ascension of the Lord":"Ascensão do Senhor", "Epiphany of the Lord":"Epifania do Senhor",
   "Holy Name of Jesus":"Santo Nome de Jesus", "Presentation of the Lord":"Apresentação do Senhor",
   "Annunciation of the Lord":"Anunciação do Senhor", "New Year's Day":"Ano-Novo",
-  "Thanksgiving Day":"Dia de Ação de Graças", "Reign of Christ - Proper 29 (34)":"Cristo Rei — Próprio 29 (34)"
+  "Thanksgiving Day":"Dia de Ação de Graças",
+  "Nativity of the Lord - Proper I":"Natal do Senhor — Próprio I",
+  "Nativity of the Lord - Proper II":"Natal do Senhor — Próprio II",
+  "Nativity of the Lord - Proper III":"Natal do Senhor — Próprio III",
+  "Holy Name of Jesus":"Santo Nome de Jesus",
+  "New Year's Day":"Ano-Novo",
+  "Epiphany of the Lord":"Epifania do Senhor",
+  "Presentation of the Lord":"Apresentação do Senhor",
+  "Ash Wednesday":"Quarta-feira de Cinzas",
+  "Monday of Holy Week":"Segunda-feira da Semana Santa",
+  "Tuesday of Holy Week":"Terça-feira da Semana Santa",
+  "Wednesday of Holy Week":"Quarta-feira da Semana Santa",
+  "Maundy Thursday":"Quinta-feira Santa",
+  "Good Friday":"Sexta-feira da Paixão",
+  "Holy Saturday":"Sábado Santo",
+  "Easter Vigil":"Vigília Pascal",
+  "Ascension of the Lord":"Ascensão do Senhor",
+  "Visitation of Mary to Elizabeth":"Visitação de Maria a Isabel",
+  "Holy Cross":"Exaltação da Santa Cruz",
+  "All Saints Day":"Dia de Todos os Santos", "Canadian Thanksgiving Day":"Dia de Ação de Graças do Canadá",
+  "Reign of Christ - Proper 29 (34)":"Cristo Rei — Próprio 29 (34)",
+  "Nativity of the Lord - Proper I":"Natal do Senhor — Próprio I",
+  "Nativity of the Lord - Proper II":"Natal do Senhor — Próprio II",
+  "Nativity of the Lord - Proper III":"Natal do Senhor — Próprio III",
+  "First Sunday after Christmas Day":"1º Domingo após o Natal",
+  "Second Sunday after Christmas Day":"2º Domingo após o Natal",
+  "Second Sunday after the Epiphany":"2º Domingo após a Epifania",
+  "Third Sunday after the Epiphany":"3º Domingo após a Epifania",
+  "Fourth Sunday after the Epiphany":"4º Domingo após a Epifania",
+  "First Sunday in Lent":"1º Domingo da Quaresma",
+  "Second Sunday in Lent":"2º Domingo da Quaresma",
+  "Third Sunday in Lent":"3º Domingo da Quaresma",
+  "Fourth Sunday in Lent":"4º Domingo da Quaresma",
+  "Fifth Sunday in Lent":"5º Domingo da Quaresma",
+  "Monday of Holy Week":"Segunda-feira da Semana Santa",
+  "Tuesday of Holy Week":"Terça-feira da Semana Santa",
+  "Wednesday of Holy Week":"Quarta-feira da Semana Santa"
 };
 
 function nomeCelebracao(nome) {
   if (NOMES_CELEBRACOES[nome]) return NOMES_CELEBRACOES[nome];
   const ordinais = {First:'1º',Second:'2º',Third:'3º',Fourth:'4º',Fifth:'5º',Sixth:'6º',Seventh:'7º'};
   const match = nome.match(/^(First|Second|Third|Fourth|Fifth|Sixth|Seventh) Sunday (after|of|in) (.+)$/);
-  if (match) return `${ordinais[match[1]]} Domingo ${match[2]==='in'?'na':'após a'} ${({'Christmas Day':'Natal','Easter':'Páscoa','the Epiphany':'Epifania','Lent':'Quaresma'})[match[3]]||match[3]}`;
+  if (match) {
+    const destino = {'Christmas Day':'o Natal','Easter':'a Páscoa','the Epiphany':'a Epifania','Lent':'a Quaresma','Advent':'o Advento'}[match[3]] || match[3];
+    return `${ordinais[match[1]]} Domingo ${match[2]==='in'?'da':'após'} ${destino}`;
+  }
   if (/^Proper \d+/.test(nome)) return nome.replace('Proper','Próprio');
   return nome;
 }
@@ -990,7 +1612,7 @@ const LIVROS_THIAGOBODRUK = {
   "Philemon": { abbrev: "fm", nome: "Filemom" }, "Hebrews": { abbrev: "hb", nome: "Hebreus" }, "James": { abbrev: "tg", nome: "Tiago" },
   "1 Peter": { abbrev: "1pe", nome: "1 Pedro" }, "2 Peter": { abbrev: "2pe", nome: "2 Pedro" }, "1 John": { abbrev: "1jo", nome: "1 João" },
   "2 John": { abbrev: "2jo", nome: "2 João" }, "3 John": { abbrev: "3jo", nome: "3 João" }, "Jude": { abbrev: "jd", nome: "Judas" },
-  "Revelation": { abbrev: "ap", nome: "Apocalipse" }
+  "Wisdom of Solomon": { abbrev: "wis", nome: "Sabedoria" },   "Revelation": { abbrev: "ap", nome: "Apocalipse" }
 };
 
 let BIBLIA_JSON_PROMISE = null;
@@ -1118,12 +1740,31 @@ function renderizarPassagem(ref, resultado) {
   return titulo + `<p class="red">${escaparHTML(resultado.erro)}<br><a href="${url}" target="_blank" rel="noopener noreferrer">Clique aqui para ler a passagem no Bible Gateway</a>.</p>`;
 }
 
+const versiculosPorDia = [
+  ["Eu sou a ressurreição e a vida. Quem crê em mim, ainda que morra, viverá.", "João 11:25"],
+  ["Pela manhã ouvirás a minha voz, ó Senhor; pela manhã apresentarei a ti a minha oração, e vigiarei.", "Salmo 5:3"],
+  ["Faze-me ouvir a tua benignidade pela manhã, pois em ti confio; faze-me saber o caminho que devo seguir, porque a ti levanto a minha alma.", "Salmo 143:8"],
+  ["As misericórdias do Senhor são a causa de não sermos consumidos, porque as suas misericórdias não têm fim; novas são cada manhã; grande é a tua fidelidade.", "Lamentações 3:22–23"],
+  ["Sacia-nos de manhã com a tua benignidade, para que nos regozijemos, e nos alegremos todos os nossos dias.", "Salmo 90:14"],
+  ["Este é o dia que fez o Senhor; regozijemo-nos, e alegremo-nos nele.", "Salmo 118:24"],
+  ["Bom é louvar ao Senhor, e cantar louvores ao teu nome, ó Altíssimo; para de manhã anunciar a tua benignidade, e todas as noites a tua fidelidade.", "Salmo 92:1–2"]
+];
+
+function atualizarVersiculoDoDia(diaSemana) {
+  const elemento = document.getElementById('versiculo-semanal');
+  const versiculo = versiculosPorDia[diaSemana];
+  if (elemento && versiculo) {
+    elemento.innerHTML = `${versiculo[0]} <em>${versiculo[1]}</em>`;
+  }
+}
+
 let ultimaConsulta = 0;
 
 async function carregarLiturgiaParaData(dataAlvo) {
   const consulta = ++ultimaConsulta;
   const dataChave = chaveData(dataAlvo);
   const diaSemana = dataAlvo.getDay();
+  atualizarVersiculoDoDia(diaSemana);
   atualizarSubcabecalho(dataAlvo);
   document.getElementById('test-date').value = dataChave;
   
@@ -1149,49 +1790,92 @@ async function carregarLiturgiaParaData(dataAlvo) {
   const salmo = document.getElementById('container-salmo-rcl');
   const leituras = document.getElementById('container-leituras');
   const registro = LEITURAS_ANO_B[dataChave];
-  
-  if (!registro || !Object.keys(registro.options).length) {
-    salmo.innerHTML = '<p class="red">Não há leitura diária nesta data.</p>';
+
+  const especiais = LEITURAS_ESPECIAIS[dataChave];
+  const tituloLeituras = document.getElementById('sec-leituras');
+  tituloLeituras.querySelector('select')?.remove();
+  const seletorHost = document.getElementById('seletor-leituras-especiais');
+  seletorHost.replaceChildren();
+  seletorHost.hidden = true;
+
+  if (especiais) {
+    salmo.replaceChildren();
     leituras.replaceChildren();
-    if (registro?.celebrations?.length) {
-      for (const festa of registro.celebrations) {
-        const p = document.createElement('p');
-        const a = document.createElement('a');
-        a.href = festa.url;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        a.textContent = 'Consultar leituras: ' + nomeCelebracao(festa.name);
-        p.append(a);
-        leituras.append(p);
+
+    const avisoPendencias = () => {
+      for (const pendencia of (LEITURAS_PENDENTES[dataChave] || [])) {
+        const aviso = document.createElement('p');
+        aviso.className = 'red';
+        aviso.innerHTML = `<em>Leituras de ${escaparHTML(pendencia)} ainda não foram incluídas.</em>`;
+        leituras.append(aviso);
       }
+    };
+
+    const mostrarConjuntoEspecial = async (celebracao, indiceAtual) => {
+      salmo.replaceChildren();
+      leituras.replaceChildren();
+      salmo.innerHTML = '<p class="red">Carregando salmo...</p>';
+      leituras.innerHTML = '<p class="red">Carregando leituras...</p>';
+
+      const resultados = await Promise.all(celebracao.readings.map(async ([rotulo, referencia]) => ({
+        rotulo,
+        referencia,
+        resultado: await buscarTextoBiblico(referencia)
+      })));
+
+      if (consulta !== ultimaConsulta) return;
+      const seletorAtual = seletorHost.querySelector('select');
+      if (seletorAtual && seletorAtual.value !== String(indiceAtual)) return;
+
+      salmo.replaceChildren();
+      leituras.replaceChildren();
+      for (const item of resultados) {
+        const bloco = document.createElement('div');
+        bloco.innerHTML = `<p class="red"><em>${escaparHTML(item.rotulo)}</em></p>` + renderizarPassagem(item.referencia, item.resultado);
+        if (/^salmo$/i.test(item.rotulo.trim())) {
+          salmo.append(bloco);
+        } else {
+          leituras.append(bloco);
+        }
+      }
+      avisoPendencias();
+    };
+
+    if (especiais.length > 1) {
+      const rotuloSeletor = document.createElement('strong');
+      rotuloSeletor.textContent = 'Leituras:';
+      const seletorEspecial = document.createElement('select');
+      seletorEspecial.setAttribute('aria-label', 'Selecionar conjunto de leituras');
+      especiais.forEach((celebracao, indice) => {
+        const opcao = document.createElement('option');
+        opcao.value = String(indice);
+        opcao.textContent = dataChave === '2026-12-25'
+          ? (indice === 0 ? 'Próprio II' : 'Próprio III')
+          : celebracao.title;
+        seletorEspecial.append(opcao);
+      });
+      seletorHost.append(rotuloSeletor, seletorEspecial);
+      seletorHost.hidden = false;
+      seletorEspecial.addEventListener('change', () => {
+        const indice = Number(seletorEspecial.value);
+        mostrarConjuntoEspecial(especiais[indice], indice);
+      });
+      seletorEspecial.value = '0';
+      await mostrarConjuntoEspecial(especiais[0], 0);
+    } else {
+      await mostrarConjuntoEspecial(especiais[0], 0);
     }
     return;
   }
 
-  const nomes = Object.keys(registro.options);
-  const preferida = registro.options.complementary ? 'complementary' : nomes[0];
-  const wrapper = document.createElement('div');
-  
-  if (nomes.length > 1) {
-    const pSelect = document.createElement('p');
-    const label = document.createElement('label');
-    label.htmlFor = 'opcao-lecionario';
-    label.className = 'red';
-    label.textContent = 'Sequência de leituras: ';
-    const select = document.createElement('select');
-    select.id = 'opcao-lecionario';
-    for (const nome of nomes) {
-      const option = document.createElement('option');
-      option.value = nome;
-      option.textContent = nome === 'complementary' ? 'Complementar' : nome === 'semi' ? 'Semicontínua' : 'Principal';
-      select.append(option);
-    }
-    select.value = preferida;
-    select.addEventListener('change', () => mostrarLeituras(select.value));
-    pSelect.append(label, select);
-    wrapper.append(pSelect);
+  if (!registro || !Object.keys(registro.options).length) {
+    salmo.innerHTML = '<p class="red">Não há leitura diária nesta data.</p>';
+    leituras.replaceChildren();
+    return;
   }
-  
+
+  const preferida = registro.options.complementary ? 'complementary' : Object.keys(registro.options)[0];
+  const wrapper = document.createElement('div');
   leituras.replaceChildren(wrapper);
 
   async function mostrarLeituras(opcao) {
@@ -1283,5 +1967,6 @@ document.addEventListener("DOMContentLoaded", () => {
   atualizarNavegacao();
 });
 </script>
+
 </body>
 </html>
