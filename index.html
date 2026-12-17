@@ -71,7 +71,7 @@
 
     /* ================ TOP UTILITY NAV ================ */
     .topnav {
-      padding: 8px 2%;
+      padding: 6px 2%;
       font-size: 90%;
     }
 
@@ -98,7 +98,7 @@
       width: 100%;
       color: #000;
       padding: 0.3em 1em;
-      margin: 0 0 16px 0;
+      margin: 0;
     }
 
     #litheading h2 {
@@ -107,32 +107,29 @@
       margin: 0;
     }
 
-    /* ================ CRUCIFIX DEVOTIONAL FRAME ================ */
-    .crucifix-box {
-      text-align: center;
-      margin: 10px 2% 18px 2%;
+    /* ================ MISSION OF ST. CLARE EXACT POSITIONING ================ */
+    .container {
+      margin: 12px 2% 6px 2%;
+      text-align: left;
     }
 
-    .crucifix-link {
-      display: inline-block;
-      text-decoration: none !important;
-      cursor: pointer;
-    }
-
-    .crucifix-box img {
-      max-width: 280px;
-      width: 100%;
+    .directly {
+      max-width: 30%;
+      min-width: 140px;
       height: auto;
-      background-color: #FBF1DC;
-      border: 2px ridge #c9b999;
-      padding: 6px;
-      display: block;
-      margin: 0 auto;
+      cursor: pointer;
+      display: inline-block;
     }
 
-    .crucifix-link:hover img {
-      background-color: #F2DEAE;
-      border-color: #946D07;
+    .littleref {
+      margin: 4px 2% 14px 2%;
+      text-align: left;
+      cursor: pointer;
+      line-height: 150%;
+    }
+
+    .littleref:hover strong {
+      text-decoration: underline;
     }
 
     /* ================ TYPOGRAPHY & LINKS ================ */
@@ -144,7 +141,7 @@
     hr {
       border: 0;
       border-top: 1px solid #ccc;
-      margin: 18px 2%;
+      margin: 16px 2%;
     }
 
     a:link {
@@ -164,30 +161,6 @@
     a:active {
       color: #3AAACF;
       text-decoration: underline;
-    }
-
-    /* ================ DIRECT PRAYER CALLOUT ================ */
-    .direct-box {
-      margin: 12px 2%;
-      padding: 12px 14px;
-      background-color: #FBF1DC;
-      border: 2px inset #000;
-      cursor: pointer;
-    }
-
-    .direct-box:hover {
-      background-color: #F2DEAE;
-    }
-
-    .littleref {
-      margin: 0 !important;
-      cursor: pointer;
-    }
-
-    .verse {
-      font-style: italic;
-      color: #523F05;
-      text-align: center;
     }
 
     .ref {
@@ -303,11 +276,9 @@
 
   <!-- Top Utility Links -->
   <p class="topnav">
-    <a href="#oracoes">Orações</a> |
-    <a href="#recursos">Recursos</a> |
-    <a href="#livro">Livro de Visitas</a> |
     <a href="sobre.html">Sobre o Projeto</a> |
-    <a href="faq.html">Perguntas Frequentes</a>
+    <a href="faq.html">Perguntas Frequentes</a> |
+    <a href="#livro">Livro de Visitas</a>
   </p>
 
   <!-- Main Liturgical Banner -->
@@ -320,60 +291,60 @@
     <h2 class="litheading">Devoção, Escrituras e Oração — Lecionário Comum Revisado</h2>
   </div>
 
-  <!-- Centered White Reading Sheet (#allofit) -->
+  <!-- Reading Sheet (#allofit) -->
   <div id="allofit">
 
-    <!-- Clickable Devotional Crucifix Image -->
-    <div class="crucifix-box" id="crucifixContainer">
-      <a id="crucifixPrayerLink" class="crucifix-link" href="manha.html" title="Toque para ir para a oração deste horário" onclick="goToPrayer(); return false;">
-        <img src="crucifixo.png" alt="Crucifixo — Toque para iniciar a oração" onerror="document.getElementById('crucifixContainer').style.display='none';" />
+    <!-- Left-aligned Clickable Image (Mission of St. Clare positioning) -->
+    <p class="container" id="crucifixContainer">
+      <a id="crucifixPrayerLink" href="manha.html" onclick="goToPrayer(); return false;">
+        <img src="crucifixo.png" alt="Crucifixo — Toque para ir diretamente para a oração." class="directly" onerror="document.getElementById('crucifixContainer').style.display='none';" />
       </a>
-    </div>
+    </p>
 
-    <p class="verse">“O Senhor seja a tua luz e a tua salvação.”</p>
-    <p>Encontre aqui um espaço para a leitura das Escrituras, a oração e a paz ao longo do dia.</p>
-
-    <!-- Direct Tap-to-Pray Box -->
-    <div class="direct-box" id="directPrayerBox" onclick="goToPrayer()">
-      <p class="littleref">
-        <strong><a id="primaryPrayerLink" href="manha.html">Toque nesta frase</a></strong> para ir diretamente para a oração deste horário (<span id="prayerTimeLabel">Ofício Diário</span>).<br />
-        <span class="ref" id="prayerDesc">Roteiro principal com cânticos, Salmo do dia e leituras bíblicas do Lecionário Comum Revisado.</span>
-      </p>
-    </div>
-
-    <hr />
-
-    <p>Ou selecione uma das opções abaixo:</p>
-
-    <!-- Quick Index -->
-    <p id="recursos"><strong>Índice</strong></p>
-    <p>
-      <a href="#oracoes">Orações Diárias</a><br />
-      <a href="#sobre">Sobre o Projeto e Lecionário</a><br />
-      <a href="#livro">Livro de Visitas &amp; Orações</a>
+    <!-- Left-aligned Tap-to-Pray Sentence -->
+    <p class="littleref" onclick="goToPrayer()">
+      <strong><a id="primaryPrayerLink" href="manha.html" onclick="goToPrayer(); return false;">Toque nesta frase</a></strong> ou<br />
+      na imagem para ir diretamente para a oração deste horário (<span id="prayerTimeLabel">Ofício Diário</span>).
     </p>
 
     <hr />
 
-    <!-- Prayers Section -->
+    <p>Ou selecione uma das opções abaixo.</p>
+
+    <p>
+      <a href="manha.html">Ofício Diário (Manhã / Dia)</a><br />
+      <a href="noite.html">Breve Ofício para Encerrar o Dia (Noite)</a><br />
+      <a href="paz.html">Ofício pela Paz no Mundo</a>
+    </p>
+
+    <p><a href="#recursos">Todos os outros links e recursos</a></p>
+
+    <hr />
+
+    <p id="recursos"><strong>Recursos</strong></p>
+    <p>
+      <a href="#oracoes">Orações Diárias</a><br />
+      <a href="#sobre">Guia e Informações</a><br />
+      <a href="#livro">Livro de Visitas &amp; Orações</a>
+    </p>
+
     <p id="oracoes"><strong>Orações Diárias</strong></p>
 
     <p class="indent">
-      <a href="manha.html"><strong>Ofício Diário (Manhã / Dia)</strong></a><br />
+      <a href="manha.html">Ofício Diário (Manhã / Dia)</a><br />
       <span class="ref">Roteiro principal com cânticos, Salmo do dia e leituras bíblicas do Lecionário Comum Revisado.</span>
     </p>
 
     <p class="indent">
-      <a href="noite.html"><strong>Breve Ofício para Encerrar o Dia (Noite)</strong></a><br />
+      <a href="noite.html">Breve Ofício para Encerrar o Dia (Noite)</a><br />
       <span class="ref">Para o fim do dia: recolhimento, exame de consciência, entrega e descanso.</span>
     </p>
 
     <p class="indent">
-      <a href="paz.html"><strong>Ofício pela Paz no Mundo</strong></a><br />
+      <a href="paz.html">Ofício pela Paz no Mundo</a><br />
       <span class="ref">Oração especial: reconciliação, desarmamento, fim das guerras e clamor pelas nações.</span>
     </p>
 
-    <!-- Project & FAQ Section -->
     <p id="sobre"><strong>Guia e Informações</strong></p>
 
     <p class="indent">
@@ -554,7 +525,6 @@
       const hora = new Date().getHours();
       const noite = hora >= HORA_INICIO_NOITE || hora < HORA_INICIO_DIA;
       const label = document.getElementById('prayerTimeLabel');
-      const desc = document.getElementById('prayerDesc');
       const link = document.getElementById('primaryPrayerLink');
       const crucifixLink = document.getElementById('crucifixPrayerLink');
 
@@ -565,11 +535,6 @@
         label.textContent = noite
           ? 'Breve Ofício para Encerrar o Dia'
           : 'Ofício Diário';
-      }
-      if (desc) {
-        desc.textContent = noite
-          ? 'Oração para a noite: recolhimento, exame de consciência, entrega e descanso.'
-          : 'Roteiro principal com cânticos, Salmo do dia e leituras bíblicas do Lecionário Comum Revisado.';
       }
     }
 
