@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Como instalar — Ofício Diário</title>
+  <meta name="theme-color" content="#DAA520" />
+  <meta name="description" content="Aprenda a adicionar o Ofício Diário à tela inicial do seu celular." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { font-family: Georgia, serif; scroll-behavior: smooth; }
+    body { font-size: 100%; background: #e4dbbf; color: #000; line-height: 170%; }
+
+    #allofit {
+      background: #fff;
+      color: #000;
+      padding: 2%;
+    }
+    @media (max-width: 360px) {
+      #allofit { margin: 0; }
+    }
+    @media (min-width: 361px) and (max-width: 789px) {
+      #allofit { margin: 0 10%; }
+    }
+    @media (min-width: 790px) {
+      #allofit { margin: 0 16%; }
+    }
+
+    .topnav { padding: 6px 2%; font-size: 90%; }
+    #heading {
+      width: 100%;
+      background: GoldenRod;
+      padding: 0.4em 1em;
+    }
+    #heading h1 {
+      margin: 0;
+      color: #fff;
+      font-size: 125%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    #litheading {
+      background: #F2DEAE;
+      padding: 0.3em 1em;
+    }
+    #litheading h2 {
+      margin: 0;
+      color: #946D07;
+      font-size: 95%;
+    }
+    p { margin: 0 2% 2%; }
+    h2, h3 { margin: 2% 2% 1%; font-size: 105%; }
+    a:link, a:visited { color: #105F63; text-decoration: none; }
+    a:hover { color: #946D07; text-decoration: underline; }
+    hr { border: 0; border-top: 1px solid #ccc; margin: 16px 2%; }
+
+    .intro { margin-top: 14px; }
+    .install-section {
+      margin: 16px 2%;
+      padding: 14px 16px;
+      background: #FBF1DC;
+      border: 1px solid #c9b999;
+    }
+    .install-section h2 {
+      margin: 0 0 8px;
+      color: #78570a;
+      font-size: 112%;
+    }
+    .install-section ol { margin: 8px 0 0 24px; padding: 0; }
+    .install-section li { margin: 0 0 8px; padding-left: 3px; }
+    .tip {
+      margin: 12px 0 0;
+      padding: 9px 11px;
+      background: #fff;
+      border-left: 3px solid GoldenRod;
+      font-size: 92%;
+    }
+    .small-note { color: #555; font-size: 88%; }
+    .back-link {
+      display: inline-block;
+      margin: 8px 2% 18px;
+      padding: 5px 12px;
+      background: #EADBBA;
+      border: 2px outset #8c7a53;
+      color: #000 !important;
+    }
+    #lastly {
+      width: 100%;
+      margin: 24px 0 0;
+      padding: 12px 2%;
+      background: #F2DEAE;
+      color: #523F05;
+      border-top: 2px solid GoldenRod;
+      font-size: 85%;
+    }
+    #lastly p { margin: 4px 0; }
+    #lastly a:link, #lastly a:visited { color: #946D07; text-decoration: underline; }
+
+    @media (max-width: 420px) {
+      .install-section { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <p class="topnav"><a href="index.html">Página inicial</a> | <a href="sobre.html">Sobre o Projeto</a></p>
+
+  <div id="heading" role="banner">
+    <h1>✝ Ofício Diário</h1>
+  </div>
+  <div id="litheading">
+    <h2>Como instalar no celular</h2>
+  </div>
+
+  <main id="allofit">
+    <p class="intro">Você pode adicionar o Ofício Diário à tela inicial do celular. Ele ficará com um ícone próprio e poderá ser aberto diretamente, como os outros aplicativos.</p>
+
+    <section class="install-section" id="iphone">
+      <h2>iPhone ou iPad</h2>
+      <p>Use o navegador <strong>Safari</strong> para fazer a instalação.</p>
+      <ol>
+        <li>Abra esta página do Ofício Diário no Safari.</li>
+        <li>Toque no botão <strong>Compartilhar</strong> (o quadrado com uma seta para cima).</li>
+        <li>Desça a lista de opções e toque em <strong>Adicionar à Tela de Início</strong>.</li>
+        <li>Se aparecer a opção de abrir como app da web, deixe-a ativada.</li>
+        <li>Toque em <strong>Adicionar</strong>, no alto da tela.</li>
+      </ol>
+      <p class="tip">O ícone do Ofício Diário aparecerá na tela inicial. Depois, basta tocar nele para abrir o site como aplicativo.</p>
+    </section>
+
+    <section class="install-section" id="android">
+      <h2>Celular ou tablet Android</h2>
+      <p>Abra o site pelo <strong>Google Chrome</strong>.</p>
+      <ol>
+        <li>Abra esta página do Ofício Diário no Chrome.</li>
+        <li>Toque no menu de três pontos (⋮), no canto superior.</li>
+        <li>Escolha <strong>Instalar aplicativo</strong> ou <strong>Adicionar à tela inicial</strong>.</li>
+        <li>Confirme em <strong>Instalar</strong> ou <strong>Adicionar</strong>.</li>
+      </ol>
+      <p class="tip">O nome da opção pode variar conforme o aparelho e a versão do navegador. Se aparecer “Instalar aplicativo”, escolha essa opção.</p>
+    </section>
+
+    <section class="install-section" id="computador">
+      <h2>Computador</h2>
+      <p>No Google Chrome ou Microsoft Edge:</p>
+      <ol>
+        <li>Abra o Ofício Diário no navegador.</li>
+        <li>Procure o ícone de instalação na barra de endereço ou abra o menu do navegador.</li>
+        <li>Escolha <strong>Instalar Ofício Diário</strong> e confirme.</li>
+      </ol>
+    </section>
+
+    <p class="small-note">Se a opção de instalação não aparecer, confira se está usando um navegador compatível e se abriu o endereço oficial do Ofício Diário.</p>
+    <hr />
+    <p>Que este pequeno espaço acompanhe seus momentos diários de oração.</p>
+    <a class="back-link" href="index.html">← Voltar à página inicial</a>
+
+    <div id="lastly">
+      <p><strong>Ofício Diário</strong> — Devoção, Escrituras e Oração</p>
+      <p><a href="index.html">Página inicial</a></p>
+    </div>
+  </main>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(console.warn));
+    }
+  </script>
+</body>
+</html>
