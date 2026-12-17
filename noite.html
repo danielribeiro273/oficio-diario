@@ -273,6 +273,30 @@ Carregando informações do dia...
 <h1 id="inicio-oracao">Breve Ofício da Noite</h1>
 <p><em>Um tempo para reconhecer o dia vivido e repousar diante de Deus.</em></p>
 
+<audio controls preload="metadata">
+  <source src="veioanoite.mp3" type="audio/mpeg">
+  Seu navegador não suporta o elemento de áudio.
+</audio>
+<h2>Hino: LCI 344 — Veio a noite</h2>
+<p>
+  Veio a noite, e escuridão desce sobre nós.<br>
+  Pai, teus olhos velarão. Não estamos sós.
+</p>
+<p>
+  Tu vigias sem cessar: em teu santo amor<br>
+  sempre posso me abrigar, mesmo em ânsia e dor.
+</p>
+<p>
+  Ó Jesus, meu galardão, venho te rogar:<br>
+  sob a tua proteção possa eu repousar!
+</p>
+<p>
+  Se meu Deus velar por mim, nada hei de temer.<br>
+  Sei, da longa noite ao fim, vem o amanhecer.
+</p>
+<p>Letra: Rudolf Alexander Schröder | Música: Friedrich Samuel Rothenberg | Tradução: Lindolfo Weingärtner | Correspondência no HPD: 281</p>
+
+
 <h1 id="abertura">Abertura</h1>
 
 <p class="red"><em>Dirigente</em></p>
@@ -303,7 +327,6 @@ Carregando informações do dia...
   <p class="red">Carregando Salmo da noite...</p>
 </div>
 
-<p><em>O texto do salmo pode variar conforme a tradução disponível.</em></p>
 
 <h1 id="palavra">A Palavra de Deus</h1>
 
@@ -548,7 +571,7 @@ function obterProprioOuFesta(dataAlvo) {
   if (d >= quaresma && d < pascoa) return 'Tempo da Quaresma';
   if (d >= pascoa && d < pentecostes) return 'Tempo Pascal';
   if (d >= pentecostes && d < adv2026) return 'Tempo após Pentecostes';
-  return 'Tempo litúrgico';
+  return '';
 }
 
 function atualizarSubcabecalho(dataAlvo) {
