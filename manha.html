@@ -364,26 +364,30 @@ Carregando informações do dia...
     Amém.
   </p>
 
-  <audio src="logodemanha.mp3" preload="metadata" controls></audio>
+  <audio id="hino-inicial-audio" src="logodemanha.mp3" preload="metadata" controls></audio>
 
-  <h2>Hino: LCI 336 — Logo de manhã</h2>
-  <p>
-    Logo de manhã, quero te buscar,<br>
-    tua voz ouvir, teu amor sentir.<br>
-    Estender as mãos para te louvar,<br>
-    derramar meu coração sobre teu altar.
-  </p>
-  <p>
-    Pois tu sabes bem tudo quanto há em mim.<br>
-    Vou te seguir e te amar até o fim.
-  </p>
-  <p>
-    E no fim do dia, quando o sol se for,<br>
-    te adorarei, te darei louvor.<br>
-    Mesmo escura a noite, brilha a tua luz.<br>
-    Em teus braços eu descanso, meu Senhor Jesus.
-  </p>
-  <p>Letra: Aristeu Pires Jr.</p>
+  <div id="hino-inicial-conteudo">
+    <h2 id="hino-inicial-titulo">Hino: LCI 336 — Logo de manhã</h2>
+    <div id="hino-inicial-letra">
+      <p>
+        Logo de manhã, quero te buscar,<br>
+        tua voz ouvir, teu amor sentir.<br>
+        Estender as mãos para te louvar,<br>
+        derramar meu coração sobre teu altar.
+      </p>
+      <p>
+        Pois tu sabes bem tudo quanto há em mim.<br>
+        Vou te seguir e te amar até o fim.
+      </p>
+      <p>
+        E no fim do dia, quando o sol se for,<br>
+        te adorarei, te darei louvor.<br>
+        Mesmo escura a noite, brilha a tua luz.<br>
+        Em teus braços eu descanso, meu Senhor Jesus.
+      </p>
+    </div>
+    <p id="hino-inicial-creditos">Letra: Aristeu Pires Jr.</p>
+  </div>
 
   <h2>Versículo para esta manhã</h2>
   <p id="versiculo-semanal">
@@ -1761,6 +1765,63 @@ async function carregarLiturgiaParaData(dataAlvo) {
   const diaSemana = dataAlvo.getDay();
   atualizarVersiculoDoDia(diaSemana);
   atualizarSubcabecalho(dataAlvo);
+
+  // Alterna o hino inicial entre as manhãs, conforme o dia selecionado.
+  const audioHinoInicial = document.getElementById('hino-inicial-audio');
+  const tituloHinoInicial = document.getElementById('hino-inicial-titulo');
+  const letraHinoInicial = document.getElementById('hino-inicial-letra');
+  const creditosHinoInicial = document.getElementById('hino-inicial-creditos');
+  if (diaSemana !== 0 && audioHinoInicial && tituloHinoInicial && letraHinoInicial && creditosHinoInicial) {
+    const usarHoraAbencoada = dataAlvo.getDate() % 2 === 0;
+
+    if (usarHoraAbencoada) {
+      audioHinoInicial.src = 'horaabencoada.mp3';
+      tituloHinoInicial.textContent = 'Hino: LCI 010 — Esta é hora abençoada';
+      letraHinoInicial.innerHTML = `
+        <p>
+          Esta é hora abençoada, dedicada a ti, Jesus,<br>
+          quando a alma é consolada ao pensar em tua cruz.<br>
+          Só a Cristo procuramos, nele só consolo achamos.<br>
+          Infinito é o prazer de só por Jesus viver.
+        </p>
+        <p>
+          Tua compaixão divina se derrama em nós, Senhor,<br>
+          e teu sol nos ilumina só por teu sublime amor,<br>
+          tua graça nos tem dado o teu manancial sagrado<br>
+          que, fluindo sem cessar, há de nos revigorar.
+        </p>
+        <p>
+          Que nesta hora em ti pensemos, a render-te adoração,<br>
+          abençoa o que dizemos, enche o nosso coração.<br>
+          Que te ouçamos qual Maria, em silêncio, em alegria,<br>
+          tu nos queiras conceder nova fé, por teu poder.
+        </p>`;
+      creditosHinoInicial.textContent = 'Letra: Ernst Gottlieb Wolfersdorf (1725–1761) | Música: Christoph Anton';
+    } else {
+      audioHinoInicial.src = 'logodemanha.mp3';
+      tituloHinoInicial.textContent = 'Hino: LCI 336 — Logo de manhã';
+      letraHinoInicial.innerHTML = `
+        <p>
+          Logo de manhã, quero te buscar,<br>
+          tua voz ouvir, teu amor sentir.<br>
+          Estender as mãos para te louvar,<br>
+          derramar meu coração sobre teu altar.
+        </p>
+        <p>
+          Pois tu sabes bem tudo quanto há em mim.<br>
+          Vou te seguir e te amar até o fim.
+        </p>
+        <p>
+          E no fim do dia, quando o sol se for,<br>
+          te adorarei, te darei louvor.<br>
+          Mesmo escura a noite, brilha a tua luz.<br>
+          Em teus braços eu descanso, meu Senhor Jesus.
+        </p>`;
+      creditosHinoInicial.textContent = 'Letra: Aristeu Pires Jr.';
+    }
+    audioHinoInicial.load();
+  }
+
   document.getElementById('test-date').value = dataChave;
   
   const divDomingo = document.getElementById('conteudo-domingo');
