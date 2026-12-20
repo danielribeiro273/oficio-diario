@@ -495,6 +495,8 @@ Carregando informações do dia...
 
   <p class="red"><em>Oração antes do Salmo</em></p>
   <p id="oracao-antes-salmo">Senhor, abre meu coração à tua Palavra. Ensina-me a confiar, agradecer, arrepender-me e pedir. Guia-me em teus caminhos. Amém.</p>
+  <p class="red" id="rotulo-antifona" hidden><em>Antífona</em></p>
+  <p id="recurso-antifona" hidden></p>
 
   <div id="container-salmo-rcl">
     <p class="red">Carregando Salmo...</p>
@@ -518,6 +520,8 @@ Carregando informações do dia...
   <div id="container-leituras">
     <p class="red">Carregando leituras...</p>
   </div>
+  <p class="red" id="rotulo-aclamacao" hidden><em>Aclamação do Evangelho</em></p>
+  <p id="recurso-aclamacao" hidden></p>
 
   <audio src="aleluia.mp4" preload="metadata" controls></audio>
 
@@ -647,6 +651,102 @@ Carregando informações do dia...
 
 <script>
 
+
+// Recursos litúrgicos próprios extraídos do Lecionário Comum Revisado da IECLB.
+const RECURSOS_LITURGICOS_PROPRIOS = {
+  "2026-12-24": {
+    "antifona": "Cantai ao Senhor um cântico novo, cantai ao Senhor, todas as terras. (Sl 96.1)",
+    "aclamacao": "O anjo disse aos pastores: Hoje vos nasceu, na cidade de Davi, o Salvador, que é Cristo, o Senhor. (Lc 2.11)",
+    "referencia": "Lecionário Comum Revisado da IECLB, p. 16."
+  },
+  "2026-12-25": {
+    "antifona": "Alegrai-vos no Senhor, ó justos, e dai louvores ao seu santo nome. (Sl 97.12)",
+    "aclamacao": "O profeta Isaías diz: Um menino nos nasceu, um filho se nos deu; o governo está sobre os seus ombros; e o seu nome será: Maravilhoso Conselheiro, Deus Forte, Pai da Eternidade, Príncipe da Paz. (Is 9.6)",
+    "referencia": "Lecionário Comum Revisado da IECLB, p. 16."
+  },
+  "2027-01-01": {
+    "antifona": "Ó Senhor, Senhor nosso, quão magnífico em toda a terra é o teu nome! (Sl 8.1)",
+    "aclamacao": "Que todo joelho se dobre ao nome de Jesus, nos céus, na terra e debaixo da terra. (Fp 2.10)",
+    "referencia": "Lecionário Comum Revisado da IECLB, p. 39."
+  },
+  "2027-01-06": {
+    "antifona": "Celebrai com júbilo ao Senhor, todas as terras. (Sl 100.1)",
+    "aclamacao": "Em Jerusalém, os magos perguntavam: Onde está o recém-nascido Rei dos judeus? Porque vimos a sua estrela no Oriente e viemos para adorá-lo. (Mt 2.2)",
+    "referencia": "Lecionário Comum Revisado da IECLB, pp. 17–18."
+  },
+  "2027-02-02": {
+    "antifona": "Quão amáveis são os teus tabernáculos, Deus Todo-poderoso. (Sl 84.1)",
+    "aclamacao": "Simeão diz: Os meus olhos já viram a tua salvação, a qual preparaste diante de todos os povos. (Lc 2.30-31)",
+    "referencia": "Lecionário Comum Revisado da IECLB, p. 40."
+  },
+  "2027-02-10": {
+    "antifona": "Compadece-te de mim, ó Deus, segundo a tua benignidade; e, segundo a multidão das tuas misericórdias, apaga as minhas transgressões. (Sl 51.1)",
+    "aclamacao": "O profeta Joel diz: Em sinal de arrependimento, não rasguem as roupas, mas sim o coração. Voltem para o Senhor, nosso Deus, pois ele é bondoso e misericordioso; é paciente e muito amoroso e está sempre pronto a mudar de ideia e não castigar. (Jl 2.13)",
+    "referencia": "Lecionário Comum Revisado da IECLB, p. 21."
+  },
+  "2027-03-22": {
+    "antifona": "Como é preciosa, ó Deus, a tua benignidade! (Sl 36.7a)",
+    "referencia": "Lecionário Comum Revisado da IECLB, p. 23."
+  },
+  "2027-03-23": {
+    "antifona": "Como é preciosa, ó Deus, a tua benignidade! (Sl 36.7a)",
+    "referencia": "Lecionário Comum Revisado da IECLB, p. 23."
+  },
+  "2027-03-24": {
+    "antifona": "Como é preciosa, ó Deus, a tua benignidade! (Sl 36.7a)",
+    "referencia": "Lecionário Comum Revisado da IECLB, p. 23."
+  },
+  "2027-03-25": {
+    "antifona": "Tomarei o cálice da salvação e invocarei o nome do Senhor. (Sl 116.13)",
+    "aclamacao": "1 Coríntios 11.26.",
+    "referencia": "Lecionário Comum Revisado da IECLB, pp. 23 e 40."
+  },
+  "2027-03-26": {
+    "antifona": "Deus meu, Deus meu, por que me desamparaste? Por que se acham longe de minha salvação as palavras de meu bramido? (Sl 22.1)",
+    "aclamacao": "A mensagem da morte de Cristo na cruz é loucura para os que se perdem; mas para nós, que somos salvos, é o poder de Deus. (1 Co 1.18)",
+    "referencia": "Lecionário Comum Revisado da IECLB, p. 23."
+  },
+  "2027-03-27": {
+    "antifona": "Tu és a minha rocha e a minha fortaleza. (Sl 31.3)",
+    "referencia": "Lecionário Comum Revisado da IECLB, p. 24."
+  },
+  "2027-05-06": {
+    "antifona": "Subiu Deus por entre aclamações, o Senhor, ao som de trombeta. (Sl 47.5)",
+    "aclamacao": "Jesus Cristo diz: Eis que estou com vocês todos os dias até à consumação do século. (Mt 28.20b)",
+    "referencia": "Lecionário Comum Revisado da IECLB, p. 27."
+  },
+  "2027-05-31": {
+    "antifona": "Bendito seja o nome do Senhor, agora e para sempre. (Sl 113.2)",
+    "aclamacao": "Isabel disse para Maria: Você é a mais abençoada de todas as mulheres, e a criança que você vai ter é abençoada também! (Lc 1.42)",
+    "referencia": "Lecionário Comum Revisado da IECLB, p. 41."
+  },
+  "2027-11-01": {
+    "antifona": "Este obterá do Senhor a bênção e a justiça do Deus da sua salvação. (Sl 24.5)",
+    "aclamacao": "Temos uma grande multidão de testemunhas ao nosso redor. Portanto, deixemos de lado tudo o que nos atrapalha e continuemos a correr, sem desanimar, a corrida marcada para nós. (Hb 12.1)",
+    "referencia": "Lecionário Comum Revisado da IECLB, p. 44."
+  },
+  "2027-11-25": {
+    "antifona": "Entrai por suas portas com ações de graças. (Sl 100.4)",
+    "aclamacao": "Bendirei o Senhor em todo o tempo, o seu louvor estará sempre nos meus lábios. (Sl 34.1)",
+    "referencia": "Lecionário Comum Revisado da IECLB, p. 47."
+  }
+};
+
+function renderizarRecursosLiturgicos(dataChave) {
+  const recurso = RECURSOS_LITURGICOS_PROPRIOS[dataChave] || {};
+  const antifona = document.getElementById('recurso-antifona');
+  const rotuloAntifona = document.getElementById('rotulo-antifona');
+  const aclamacao = document.getElementById('recurso-aclamacao');
+  const rotuloAclamacao = document.getElementById('rotulo-aclamacao');
+
+  antifona.textContent = recurso.antifona || '';
+  antifona.hidden = !recurso.antifona;
+  rotuloAntifona.hidden = !recurso.antifona;
+
+  aclamacao.textContent = recurso.aclamacao || '';
+  aclamacao.hidden = !recurso.aclamacao;
+  rotuloAclamacao.hidden = !recurso.aclamacao;
+}
 
 // Orações próprias das celebrações especiais. A estrutura do Ofício permanece fixa.
 const ORACOES_PADRAO = {
@@ -830,18 +930,6 @@ const ORACOES_DIAS_ESPECIAIS = {
     "justica": "Deus que exaltas os humildes, olha para os pobres, as mulheres vulneráveis, as famílias sem apoio e todos os que são privados de dignidade. Levanta pessoas e autoridades comprometidas com a justiça e a proteção da vida. Amém.",
     "aflitos": "Pai, lembra-te das mulheres que enfrentam a maternidade em circunstâncias difíceis, dos idosos solitários, dos enfermos e dos que precisam de companhia. Que encontrem acolhimento, respeito e auxílio. Amém.",
     "agradecimento": "Nós te agradecemos porque tua misericórdia alcança os humildes e tua fidelidade permanece de geração em geração. Faze de nós instrumentos de acolhimento, alegria e serviço. Amém."
-  },
-  "2027-09-14": {
-    "entrega": "Deus santo, neste dia voltamos nossos olhos para a cruz de Cristo, sinal de tua sabedoria e poder para aqueles que creem. Recebe nossa vida e ensina-nos a compreender que a glória de teu Filho se manifesta em sua entrega. Livra-nos de buscar uma fé sem renúncia e uma espiritualidade sem compromisso com o amor. Que a cruz seja o centro de nossa confiança e o fundamento de nossa esperança. Amém.",
-    "confissao": "Senhor, confessamos que muitas vezes nos envergonhamos da cruz e procuramos uma fé que não exija transformação. Desejamos a glória sem humildade, a vitória sem fidelidade e o consolo sem arrependimento. Perdoa nossa resistência ao caminho de Cristo. Ensina-nos a reconhecer na cruz tua misericórdia e a abandonar o pecado. Amém.",
-    "antesSalmo": "Deus de salvação, recebe a oração de teu povo e ensina-nos a contemplar tua fidelidade. Que os salmos nos conduzam à confiança naquele que se entregou por nós e nos recordem que tua misericórdia permanece de geração em geração. Amém.",
-    "aposSalmo": "Senhor, firma em nós a esperança proclamada pelos salmos. Que a contemplação da cruz nos torne humildes, compassivos e perseverantes no amor. Amém.",
-    "antesLeituras": "Deus de salvação, abre nosso entendimento para contemplar o mistério da cruz. Que as Escrituras nos conduzam à compreensão de teu amor e nos ensinem que a salvação não procede de nossa força, mas da entrega de teu Filho. Amém.",
-    "aposLeituras": "Senhor, agradecemos porque na cruz de Cristo manifestaste teu amor ao mundo. Que a mensagem da cruz transforme nossas prioridades, nossas relações e nosso modo de servir. Dá-nos coragem para viver segundo aquele que se entregou por nós. Amém.",
-    "igreja": "Cristo crucificado, conserva tua Igreja fiel à proclamação da cruz. Livra-a de substituir o Evangelho por discursos de vaidade e faze que anuncie com clareza o perdão, a reconciliação e a esperança. Amém.",
-    "justica": "Deus justo, lembra-te dos que são vítimas da violência, da opressão e de condenações injustas. Que a cruz nos torne sensíveis ao sofrimento humano e comprometidos com a defesa da dignidade de cada pessoa. Amém.",
-    "aflitos": "Senhor, contempla os que carregam cruzes pesadas, os enfermos, os enlutados e os que enfrentam sofrimento prolongado. Dá-lhes força, companhia e esperança naquele que conheceu a dor e venceu a morte. Amém.",
-    "agradecimento": "Pai, agradecemos pela cruz de Cristo, na qual recebemos perdão e reconciliação. Guarda-nos na fé naquele que foi levantado para que todo o que nele crê tenha a vida eterna. Amém."
   },
   "2027-11-01": {
     "entrega": "Deus eterno, fonte de toda santidade, neste dia recordamos aqueles que viveram na fé e agora descansam em tua presença. Agradecemos pelo testemunho dos que nos precederam, por sua perseverança e por sua confiança em Cristo. Entregamos-te nossa própria caminhada e pedimos que nos conduzas à fidelidade. Que a esperança da ressurreição nos sustente e que a comunhão dos santos fortaleça nossa confiança em tua promessa. Amém.",
@@ -2008,6 +2096,7 @@ async function carregarLiturgiaParaData(dataAlvo) {
   const consulta = ++ultimaConsulta;
   const dataChave = chaveData(dataAlvo);
   aplicarOracoesDoDia(dataChave);
+  renderizarRecursosLiturgicos(dataChave);
   const diaSemana = dataAlvo.getDay();
   atualizarVersiculoDoDia(diaSemana);
   atualizarSubcabecalho(dataAlvo);
