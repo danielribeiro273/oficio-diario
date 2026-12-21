@@ -175,7 +175,7 @@ details.hymn-details audio {
     margin-right: 2px;
     margin-left: 0%;
   }
-  p, details#msg-orar, details.hymn-details, hr {
+  p, .controles-simples, details.hymn-details, hr {
     margin-right: 1%;
     margin-left: 0%;
   }
@@ -187,7 +187,7 @@ details.hymn-details audio {
 }
 
 @media only screen and (min-width: 568px) {
-  h1, h2, h3, p, details#msg-orar, details.hymn-details, hr {
+  h1, h2, h3, p, .controles-simples, details.hymn-details, hr {
     margin-right: 6%;
     margin-left: 2%;
   }
@@ -198,7 +198,7 @@ details.hymn-details audio {
 }
 
 @media only screen and (min-width: 640px) {
-  h1, h2, h3, p, details#msg-orar, details.hymn-details, hr {
+  h1, h2, h3, p, .controles-simples, details.hymn-details, hr {
     margin-right: 6%;
     margin-left: 4%;
   }
@@ -209,7 +209,7 @@ details.hymn-details audio {
 }
 
 @media only screen and (min-width: 768px) {
-  h1, h2, h3, p, details#msg-orar, details.hymn-details, hr {
+  h1, h2, h3, p, .controles-simples, details.hymn-details, hr {
     margin-right: 6%;
     margin-left: 4%;
   }
@@ -220,7 +220,7 @@ details.hymn-details audio {
 }
 
 @media only screen and (min-width: 960px) {
-  h1, h2, h3, p, details#msg-orar, details.hymn-details, hr {
+  h1, h2, h3, p, .controles-simples, details.hymn-details, hr {
     margin-right: 12%;
     margin-left: 4%;
   }
@@ -239,7 +239,7 @@ details.hymn-details audio {
     margin-right: 2%;
     margin-left: 10%;
   }
-  p, details#msg-orar, details.hymn-details, hr {
+  p, .controles-simples, details.hymn-details, hr {
     margin-right: 30%;
     margin-left: 10%;
   }
@@ -258,7 +258,7 @@ details.hymn-details audio {
     margin-right: 2%;
     margin-left: 10%;
   }
-  p, details#msg-orar, details.hymn-details, hr {
+  p, .controles-simples, details.hymn-details, hr {
     margin-right: 30%;
     margin-left: 10%;
   }
@@ -276,10 +276,6 @@ details.hymn-details audio {
 <a href="index.html">Voltar ao início</a>
 </p>
 
-<p id="subcabecalho-info">
-Carregando informações do dia...
-</p>
-
 <div class="controles-simples">
   <label class="red" for="data-oficio-noite">Data: </label>
   <input type="date" id="data-oficio-noite" onchange="testarDataNoite(this.value)">
@@ -288,13 +284,13 @@ Carregando informações do dia...
   <button type="button" id="reader-next-noite">Próximo</button>
 </div>
 
-<details id="msg-orar">
-  <summary><em>Antes de começar: O que significa orar?</em></summary>
-  <p>Este é um momento para encerrar o dia diante de Deus. Você pode orar sozinho ou em comunidade, lendo também as respostas. Siga com calma, fazendo pausas quando desejar.</p>
-</details>
+<p id="subcabecalho-info">
+Carregando informações do dia...
+</p>
 
 <h1 id="inicio-oracao">Breve Ofício da Noite</h1>
-<p><em>Um tempo para reconhecer o dia vivido e repousar diante de Deus.</em></p>
+<p class="red"><em>Antes de começar: orar é colocar-se diante de Deus. Este é um momento para encerrar o dia diante dele. Você pode orar sozinho ou em comunidade, lendo também as respostas. Siga com calma, fazendo pausas quando desejar.</em></p>
+<p class="red"><em>Um tempo para reconhecer o dia vivido e repousar diante de Deus.</em></p>
 
 <audio controls preload="metadata">
   <source src="veioanoite.mp3" type="audio/mpeg">
