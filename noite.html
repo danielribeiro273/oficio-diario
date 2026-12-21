@@ -64,6 +64,21 @@ p {
   line-height: 150%;
 }
 
+/* Controles de data no mesmo padrão do Ofício da Manhã */
+.controles-simples {
+  margin-top: 1%;
+  margin-right: 30%;
+  margin-left: 10%;
+  margin-bottom: 1.5%;
+  font-size: 85%;
+}
+.controles-simples input,
+.controles-simples select,
+.controles-simples button {
+  font-size: 90%;
+  font-family: inherit;
+}
+
 audio {
   margin-top: .5%;
   margin-right: 2%;
@@ -265,6 +280,14 @@ details.hymn-details audio {
 Carregando informações do dia...
 </p>
 
+<div class="controles-simples">
+  <label class="red" for="data-oficio-noite">Data: </label>
+  <input type="date" id="data-oficio-noite" onchange="testarDataNoite(this.value)">
+  <button type="button" id="reader-prev-noite">Anterior</button>
+  <button type="button" id="voltar-hoje-oficio">Hoje</button>
+  <button type="button" id="reader-next-noite">Próximo</button>
+</div>
+
 <details id="msg-orar">
   <summary><em>Antes de começar: O que significa orar?</em></summary>
   <p>Este é um momento para encerrar o dia diante de Deus. Você pode orar sozinho ou em comunidade, lendo também as respostas. Siga com calma, fazendo pausas quando desejar.</p>
@@ -319,7 +342,7 @@ Carregando informações do dia...
 <p class="red"><em>Em silêncio, recordemos o dia: o que nos alegrou, o que nos feriu e aquilo que precisa de cuidado.</em></p>
 
 <p class="red"><em>Todos juntos</em></p>
-<p>Senhor Deus, aqui estamos, no fim de mais um dia. Houve momentos bons, pelos quais agradecemos. Houve também cansaço, palavras impensadas, oportunidades de cuidar que deixamos passar. Tu conheces o que fizemos e o que ficou por fazer. Perdoa-nos. Dá-nos coragem para pedir perdão a quem ferimos e reparar, quando pudermos, o mal que causamos. Recebe também aquilo que ainda pesa em nosso coração. Por Jesus Cristo. Amém.</p>
+<p id="oracao-confissao-noite">Senhor Deus, aqui estamos, no fim de mais um dia. Houve momentos bons, pelos quais agradecemos. Houve também cansaço, palavras impensadas, oportunidades de cuidar que deixamos passar. Tu conheces o que fizemos e o que ficou por fazer. Perdoa-nos. Dá-nos coragem para pedir perdão a quem ferimos e reparar, quando pudermos, o mal que causamos. Recebe também aquilo que ainda pesa em nosso coração. Por Jesus Cristo. Amém.</p>
 
 <h1 id="salmo">Salmo do Dia</h1>
 
@@ -330,8 +353,12 @@ Carregando informações do dia...
 
 <h1 id="palavra">A Palavra de Deus</h1>
 
+<div id="rito-noturno-especial"></div>
+
+<div id="leitura-ordinaria-noite">
 <p class="red"><em>Dirigente</em></p>
 <p>Que o Deus da paz, que pelo sangue da aliança eterna trouxe de volta dentre os mortos o nosso Senhor Jesus, o grande Pastor das ovelhas, vos equipe com todo o bem para fazerem a sua vontade, e opere em nós o que lhe é agradável, por meio de Jesus Cristo, a quem seja a glória para todo o sempre. (Hebreus 13.20-21)</p>
+</div>
 
 <p class="red"><em>Resposta</em></p>
 <p>Graças a Deus.</p>
@@ -414,12 +441,12 @@ Carregando informações do dia...
 <h2>Intercessão e Ação de Graças</h2>
 
 <p class="red"><em>Pela comunidade e pelo mundo</em></p>
-<p>Senhor, enquanto nos preparamos para dormir, muita gente continua acordada: quem trabalha, quem cuida de uma criança ou de alguém doente, quem espera uma notícia, quem sente medo de voltar para casa. Lembramos também de quem está sozinho, de quem perdeu alguém e de quem não tem um lugar seguro para descansar. Dá-nos sensibilidade para perceber essas vidas e disposição para ajudar de verdade. Que tua Igreja seja presença de cuidado, justiça e paz. Por Jesus Cristo. Amém.</p>
+<p id="oracao-intercessao-noite">Senhor, enquanto nos preparamos para dormir, muita gente continua acordada: quem trabalha, quem cuida de uma criança ou de alguém doente, quem espera uma notícia, quem sente medo de voltar para casa. Lembramos também de quem está sozinho, de quem perdeu alguém e de quem não tem um lugar seguro para descansar. Dá-nos sensibilidade para perceber essas vidas e disposição para ajudar de verdade. Que tua Igreja seja presença de cuidado, justiça e paz. Por Jesus Cristo. Amém.</p>
 
 <p class="red"><em>Pausa para pedidos e agradecimentos pessoais.</em></p>
 
 <h2>Oração de Recolhimento</h2>
-<p>Senhor, há coisas que não conseguimos resolver hoje. Há conversas pendentes, preocupações com o amanhã e pessoas por quem temos cuidado. Por esta noite, colocamos tudo isso diante de ti. Ajuda-nos a descansar sem exigir de nós mesmos mais do que podemos dar agora. Se o sono demorar, acompanha-nos também na vigília. E, quando vier um novo dia, dá-nos ânimo para vivê-lo. Amém.</p>
+<p id="oracao-recolhimento-noite">Senhor, há coisas que não conseguimos resolver hoje. Há conversas pendentes, preocupações com o amanhã e pessoas por quem temos cuidado. Por esta noite, colocamos tudo isso diante de ti. Ajuda-nos a descansar sem exigir de nós mesmos mais do que podemos dar agora. Se o sono demorar, acompanha-nos também na vigília. E, quando vier um novo dia, dá-nos ânimo para vivê-lo. Amém.</p>
 
 <h1>Hino de Recolhida</h1>
   <p class="red"><strong>De bons poderes sinto-me cercado</strong></p>
@@ -493,7 +520,7 @@ Carregando informações do dia...
 </div>
 
 <script>
-// Tabela de domingos e festas do Ano A para identificar o Próprio/Tempo Litúrgico
+// Tabela de domingos e festas do calendário litúrgico para identificar o Próprio/Tempo Litúrgico
 const FESTAS_DOMINGO = {
   "2025-11-30": "1º Domingo do Advento",
   "2025-12-07": "2º Domingo do Advento",
@@ -548,7 +575,24 @@ const FESTAS_DOMINGO = {
   "2026-11-01": "Dia de Todos os Santos / Próprio 26 (31)",
   "2026-11-08": "Próprio 27 (32)",
   "2026-11-15": "Próprio 28 (33)",
-  "2026-11-22": "Reinado de Cristo / Cristo Rei - Próprio 29 (34)"
+  "2026-11-22": "Reinado de Cristo / Cristo Rei - Próprio 29 (34)",
+  "2026-12-24": "Natal do Senhor — Próprio I",
+  "2026-12-25": "Natal do Senhor — Próprio II e III",
+  "2027-01-01": "Santo Nome de Jesus e Ano-Novo",
+  "2027-01-06": "Epifania do Senhor",
+  "2027-02-02": "Apresentação do Senhor",
+  "2027-02-10": "Quarta-feira de Cinzas",
+  "2027-03-22": "Segunda-feira da Semana Santa",
+  "2027-03-23": "Terça-feira da Semana Santa",
+  "2027-03-24": "Quarta-feira da Semana Santa",
+  "2027-03-25": "Quinta-feira Santa",
+  "2027-03-26": "Sexta-feira da Paixão",
+  "2027-03-27": "Sábado Santo / Sábado da Paixão",
+  "2027-05-06": "Ascensão do Senhor",
+  "2027-05-31": "Visitação de Maria a Isabel",
+  "2027-09-14": "Exaltação da Santa Cruz",
+  "2027-11-01": "Dia de Todos os Santos",
+  "2027-11-25": "Thanksgiving Day / Dia de Ação de Graças",
 };
 
 function obterProprioOuFesta(dataAlvo) {
@@ -582,6 +626,351 @@ function atualizarSubcabecalho(dataAlvo) {
   const elSub = document.getElementById("subcabecalho-info");
   if (elSub) {
     elSub.innerHTML = `${diaSemanaCapitalizado}<br>Breve Ofício da Noite<br>${proprioOuFesta}`;
+  }
+}
+
+const ORACOES_TEMATICAS_NOITE = {
+  "2026-12-24": {
+    confissao: "Deus de promessa e fidelidade, nesta noite em que aguardamos o Natal, aquieta nosso coração para acolher a boa notícia de que vieste morar entre nós. Perdoa nossa pressa, nossa distração e tudo o que nos impede de perceber tua presença nas pessoas e nos acontecimentos simples da vida. Quando nos deixamos dominar pelo consumo, pela ansiedade ou pela indiferença, chama-nos novamente à simplicidade da manjedoura. Prepara-nos para receber Jesus com fé, alegria e gratidão. Que a esperança anunciada em Belém renove nossa confiança em teu amor. Por Jesus Cristo. Amém.",
+    intercessao: "Deus Emanuel, nesta noite lembramos as pessoas que atravessam a véspera de Natal com solidão, luto, medo ou necessidade. Acolhe quem não tem casa, alimento ou companhia; fortalece quem trabalha enquanto outros descansam; consola quem sente a ausência de alguém querido. Protege as crianças, as pessoas idosas, enfermas e todas as famílias que vivem conflitos. Dá à tua Igreja sensibilidade para abrir portas, repartir o pão e oferecer presença amiga. Que a luz de Cristo alcance cada lar e faça nascer sinais concretos de hospitalidade, justiça e paz. Amém.",
+    recolhimento: "Senhor, entregamos a ti esta noite e a expectativa pelo nascimento de Jesus. Recebe as alegrias que vivemos e também as preocupações que ainda nos acompanham. Acalma nossos pensamentos, reconcilia nossos corações e ajuda-nos a deixar de lado aquilo que não precisa ser resolvido agora. Que o silêncio desta noite nos prepare para acolher tua presença com gratidão. Guarda quem está viajando, quem vela por alguém e quem não consegue dormir. Dá-nos descanso e renova em nós a esperança. Amém."
+  },
+  "2026-12-25": {
+    confissao: "Deus de amor, agradecemos porque em Jesus tua Palavra se fez carne e veio habitar entre nós. Na fragilidade de uma criança revelaste tua graça e te aproximaste de toda a humanidade. Perdoa-nos quando procuramos tua presença apenas no extraordinário e deixamos de reconhecê-la nas pessoas simples, pobres e vulneráveis. Perdoa também nossa falta de generosidade e as palavras que ferem aqueles que estão perto de nós. Renova em nós a alegria do Natal e faz de nossa vida um testemunho de teu amor. Amém.",
+    intercessao: "Menino de Belém, visita nesta noite as famílias, as pessoas enfermas, quem está enlutado e quem passa o Natal longe de quem ama. Sê companhia para quem está só, alimento para quem tem fome e abrigo para quem não tem casa. Protege as crianças e dá força a quem cuida delas; consola quem enfrenta conflitos familiares e abre caminhos de reconciliação. Abençoa quem trabalha em hospitais, serviços essenciais e lugares de cuidado. Faze-nos repartir tempo, pão e afeto, para que a paz anunciada pelos anjos alcance o mundo. Amém.",
+    recolhimento: "Jesus, luz que veio ao mundo, permanece conosco nesta noite. Recebe nossa gratidão pelas pessoas, encontros e gestos de carinho que marcaram este dia. Acolhe também nossas frustrações, saudades e preocupações. Ensina-nos a guardar no coração a boa notícia do teu nascimento e a levá-la para os dias comuns, por meio de atitudes de bondade e serviço. Guarda nosso sono, visita quem sofre e renova nossa esperança. Amém."
+  },
+  "2027-01-01": {
+    confissao: "Deus, princípio e destino de nossa vida, ao iniciar este novo ano colocamos diante de ti tudo o que passou e tudo o que ainda virá. Agradecemos pelas alegrias, pelos aprendizados e pelas pessoas que caminharam conosco. Perdoa nossos erros, nossas omissões e as oportunidades de fazer o bem que deixamos passar. Quando o medo do futuro nos dominar, lembra-nos de que permanecemos em tuas mãos. Sob o nome de Jesus, dá-nos coragem para recomeçar, humildade para aprender e disposição para viver cada dia com fé e amor. Amém.",
+    intercessao: "Senhor, acompanha neste novo ano quem enfrenta incertezas, desemprego, enfermidade, violência ou mudanças difíceis. Sustenta as famílias que buscam segurança e alimento, as pessoas que vivem luto e quem aguarda uma resposta importante. Dá sabedoria às lideranças e inspira decisões que promovam justiça, paz e cuidado com a criação. Fortalece tua Igreja para servir sem discriminação e para acolher quem precisa recomeçar. Que este ano seja marcado por solidariedade, reconciliação e esperança. Amém.",
+    recolhimento: "Pai bondoso, entregamos a ti o ano que começa, com seus planos, limites e surpresas. Dá-nos sabedoria para as decisões, paciência para os processos e coragem para enfrentar o que não podemos evitar. Ensina-nos a não carregar antecipadamente os pesos de amanhã. Abençoa nosso descanso nesta primeira noite do ano e guarda todas as pessoas que estão em viagem, trabalhando ou celebrando. Que acordemos dispostos a viver sob tua graça. Amém."
+  },
+  "2027-01-06": {
+    confissao: "Deus, luz para todos os povos, agradecemos porque em Jesus te revelaste e vieste ao encontro de toda a humanidade. Perdoa-nos quando fechamos os olhos à tua presença, quando alimentamos preconceitos ou construímos barreiras que afastam pessoas. Assim como conduziste os sábios até Cristo, orienta também nossos passos e transforma nosso coração. Que tua luz revele os caminhos que devemos deixar e os gestos de amor que somos chamados a praticar. Amém.",
+    intercessao: "Senhor, guia os povos e suas lideranças pelo caminho da verdade, da justiça e da paz. Protege migrantes, refugiados e todas as pessoas que deixam sua terra em busca de segurança e futuro digno. Afasta a violência, a exploração e o preconceito. Dá acolhimento a quem chega e generosidade a quem pode oferecer ajuda. Faze tua Igreja refletir a luz de Cristo, recebendo pessoas de diferentes origens e caminhando com quem vive à margem. Amém.",
+    recolhimento: "Estrela que conduz, acompanha-nos nas horas de escuridão e orienta nossos passos quando não sabemos qual caminho seguir. Recebe as perguntas que ficaram sem resposta e as decisões que nos preocupam. Que a luz de Cristo ilumine nosso descanso e nos faça acordar com disposição para procurar e servir o bem. Guarda também quem caminha durante a noite, quem está longe de casa e quem precisa de direção. Amém."
+  },
+  "2027-02-02": {
+    confissao: "Deus fiel, assim como Simeão e Ana reconheceram tua salvação na criança apresentada no templo, abre também nossos olhos para perceber tua presença nas pequenas coisas e nas pessoas que encontramos. Perdoa nossa impaciência, nosso desânimo e a dificuldade de esperar por tuas promessas. Dá-nos a perseverança de quem confia, mesmo quando a resposta demora. Que nossa vida seja marcada pela gratidão e pelo testemunho da esperança que vem de Cristo. Amém.",
+    intercessao: "Senhor, fortalece as pessoas idosas, as crianças, as cuidadoras e todas as famílias. Que nossas comunidades sejam lugares de encontro entre gerações, onde a experiência seja respeitada e a juventude encontre espaço para florescer. Consola quem espera por justiça, cura ou uma resposta; ampara quem vive dependência ou fragilidade. Dá-nos atenção para ouvir e disposição para cuidar, sem esquecer ninguém. Amém.",
+    recolhimento: "Deus das promessas, recebe nossa vida e nosso descanso. Agradecemos pelas pessoas que nos ensinaram a confiar e por quem nos acompanha no caminho. Que tua luz nos guarde durante a noite, afaste de nós o medo e nos faça acordar em paz. Dá consolo a quem atravessa a noite em sofrimento e renova a esperança de quem espera. Amém."
+  },
+  "2027-02-10": {
+    confissao: "Deus misericordioso, nesta Quarta-feira de Cinzas reconhecemos nossa fragilidade e confessamos nossos pecados. Perdoa o mal que praticamos, as palavras que feriram, a indiferença diante da necessidade e as vezes em que buscamos apenas nossos próprios interesses. Não permitas que nosso arrependimento seja apenas aparência; cria em nós um coração puro e renova um espírito reto. Ensina-nos a voltar para ti com sinceridade e a demonstrar a conversão por meio de atitudes de justiça, misericórdia e amor. Amém.",
+    intercessao: "Senhor, volta teu olhar às pessoas que sofrem com a fome, a guerra, a injustiça, a doença e a solidão. Lembra-te de quem não tem acesso ao necessário para viver com dignidade. Dá coragem a quem denuncia o mal e trabalha pela paz. Livra-nos de uma fé indiferente e transforma nosso jejum em partilha, nossa oração em compromisso e nossa penitência em cuidado concreto com o próximo e com a criação. Amém.",
+    recolhimento: "Deus, somos pó e em tuas mãos encontramos vida. Nesta noite entregamos a ti nossas culpas, nossos limites e aquilo que não conseguimos mudar. Não permitas que a vergonha nos afaste de tua misericórdia. Concede-nos descanso, serenidade e força para continuar o caminho da conversão. Que amanhã possamos viver com mais humildade, compaixão e fidelidade. Amém."
+  },
+  "2027-03-22": {
+    confissao: "Senhor Jesus, ao entrarmos na Semana Santa, reconhecemos nossa fragilidade diante do teu caminho de entrega. Perdoa nossa indiferença ao sofrimento, nossa pressa em julgar e nossa resistência em servir. Quando preferimos a comodidade ao amor, chama-nos novamente a caminhar contigo. Dá-nos um coração atento à tua Palavra e disposto a acompanhar-te com fé, humildade e perseverança. Amém.",
+    intercessao: "Deus de compaixão, lembra-te de quem sofre injustiça, violência, abandono e perseguição. Sustenta as pessoas que enfrentam doenças graves, as famílias em conflito e quem perdeu a esperança. Dá coragem a quem defende a vida e trabalha pela reconciliação. Não permitas que nos acostumemos à dor alheia; faze-nos permanecer ao lado de quem precisa de presença, proteção e cuidado. Amém.",
+    recolhimento: "Jesus, nesta noite colocamos diante de ti os acontecimentos deste dia, as alegrias e os pesos que carregamos. Dá-nos silêncio para refletir sobre teu amor e discernimento para reconhecer onde precisamos mudar. Acompanha quem atravessa noites difíceis e concede-nos descanso. Que amanhã possamos seguir teus passos com mais confiança e amor. Amém."
+  },
+  "2027-03-23": {
+    confissao: "Senhor, perdoa nossas traições cotidianas, nossas omissões e o medo de assumir o caminho do amor quando ele exige coragem. Perdoa as vezes em que abandonamos alguém, negamos ajuda ou escolhemos o silêncio diante da injustiça. Dá-nos fidelidade, sinceridade e um coração disposto a servir. Mesmo quando falhamos, sustenta-nos em tua graça e ensina-nos a recomeçar. Amém.",
+    intercessao: "Deus de justiça, guarda quem é perseguido por causa da verdade, quem vive sob ameaça e quem perdeu a confiança nas pessoas. Protege quem denuncia a corrupção e a violência, e dá amparo a quem sofre retaliação. Que nossas comunidades sejam lugares de lealdade, cuidado e acolhimento. Afasta de nós a covardia e faz nascer coragem para defender a dignidade de cada pessoa. Amém.",
+    recolhimento: "Jesus, quando a noite trouxer dúvidas, lembranças difíceis e inquietações, permanece ao nosso lado. Recebe aquilo que lamentamos e ajuda-nos a reparar o que estiver ao nosso alcance. Dá-nos serenidade para descansar e confiança para enfrentar o novo dia. Guarda especialmente quem se sente abandonado e faz chegar até essa pessoa um sinal de companhia. Amém."
+  },
+  "2027-03-24": {
+    confissao: "Deus de misericórdia, reconhecemos que nem sempre compreendemos o caminho da cruz. Perdoa nossa dureza, nossa busca por poder e nossa tendência de proteger a nós mesmos à custa de outras pessoas. Forma em nós a humildade de Cristo, que não veio para ser servido, mas para servir. Dá-nos fé para permanecer contigo e amor para não fugir do sofrimento do próximo. Amém.",
+    intercessao: "Senhor, ampara quem está sendo ferido, humilhado, explorado ou condenado injustamente. Dá voz a quem não é ouvido, proteção a quem vive sob ameaça e força a quem trabalha pela dignidade humana. Converte os corações que praticam a violência e sustenta quem busca justiça sem abandonar a esperança. Que tua Igreja seja presença solidária junto às pessoas vulneráveis. Amém.",
+    recolhimento: "Senhor Jesus, acolhe o que hoje não conseguimos resolver e as perguntas que permanecem em nosso coração. Ensina-nos a confiar em teu amor mesmo quando o caminho parece escuro. Dá descanso a quem está exausto, consolo a quem chora e paz a quem vive com medo. Guarda-nos nesta noite e prepara-nos para servir amanhã. Amém."
+  },
+  "2027-03-25": {
+    confissao: "Senhor Jesus, nesta Quinta-feira Santa agradecemos pelo pão repartido, pelo cálice da nova aliança e pelo exemplo do serviço. Perdoa nosso egoísmo, nossa falta de comunhão e as vezes em que buscamos reconhecimento em vez de servir. Ensina-nos a amar como tu nos amaste, a acolher quem chega e a repartir o que temos. Que a memória da tua mesa transforme nossas relações e faça de nós uma comunidade de cuidado e fraternidade. Amém.",
+    intercessao: "Deus, acompanha quem tem fome, quem vive sem companhia e quem dedica a vida ao cuidado de outras pessoas. Abençoa quem prepara e distribui alimentos, quem trabalha em hospitais e instituições de acolhimento e quem serve sem receber reconhecimento. Fortalece comunidades que repartem alimento, abrigo e esperança. Que ninguém seja excluído da mesa por pobreza, origem ou condição. Amém.",
+    recolhimento: "Jesus, servo e Senhor, permanece conosco nesta noite. Agradecemos pela comunhão que nos ofereces e pedimos perdão pelas divisões que alimentamos. Ensina-nos a reconhecer tua presença no próximo e a servir com alegria. Guarda quem vela por pessoas enfermas e quem enfrenta a solidão. Que a lembrança da tua mesa nos faça descansar em comunhão e acordar dispostos a amar. Amém."
+  },
+  "2027-03-26": {
+    confissao: "Senhor Jesus, nesta Sexta-feira da Paixão contemplamos teu amor levado até a cruz. Tem misericórdia de nós, perdoa nossa violência, nossa indiferença e nossas omissões diante da dor alheia. Reconhecemos que tantas vezes contribuímos para o sofrimento por palavras, atitudes ou silêncio. Que tua entrega nos confronte e nos transforme, para que escolhamos o caminho da reconciliação, da verdade e do cuidado. Amém.",
+    intercessao: "Deus crucificado, olha para as vítimas da guerra, da tortura, do racismo, da violência doméstica e de toda forma de opressão. Sê abrigo para quem está em perigo, consolo para quem perdeu alguém e força para quem luta por justiça. Interrompe os ciclos de vingança e violência. Move autoridades e povos a proteger a vida e a dignidade humana. Que tua Igreja não se cale diante do sofrimento e seja presença junto a quem carrega cruzes impostas. Amém.",
+    recolhimento: "Jesus, em tuas mãos entregamos nosso espírito, nossas dores e tudo o que pesa em nós. Fica ao lado de quem sofre nesta noite, de quem está hospitalizado, de quem chora uma perda e de quem não encontra palavras para orar. Dá-nos coragem para permanecer em solidariedade e esperança para confiar que a morte e a violência não terão a última palavra. Concede-nos descanso em teu cuidado. Amém."
+  },
+  "2027-03-27": {
+    confissao: "Deus de esperança, neste Sábado Santo permanecemos em silêncio diante do mistério da morte. Perdoa nossa pressa em buscar respostas e nossa dificuldade de acompanhar quem sofre sem tentar explicar sua dor. Sustenta nossa fé quando parece não haver saída e ensina-nos a esperar mesmo quando tudo está escuro. Guarda em nós a promessa da vida que vem de ti. Amém.",
+    intercessao: "Senhor, lembra-te de quem vive o luto, de quem espera notícias, de quem acompanha uma pessoa enferma e de quem atravessa noites de incerteza. Sê presença junto às famílias enlutadas e aos povos marcados pela violência. Dá companhia a quem está só e ampara quem já não tem forças para esperar. Que tua comunidade saiba respeitar o silêncio e oferecer cuidado fiel. Amém.",
+    recolhimento: "Deus, guarda-nos no silêncio desta noite. Quando não tivermos palavras, recebe nossas lágrimas e nosso cansaço. Ensina-nos a descansar sem abandonar a esperança e a confiar em tua presença mesmo quando não a percebemos. Acompanha quem vela junto a alguém e concede paz a quem sofre. Conserva em nós a esperança da vida. Amém."
+  },
+  "2027-05-06": {
+    confissao: "Deus exaltado, agradecemos porque Cristo ressuscitado permanece conosco e nos envia ao mundo. Perdoa quando nos fechamos em nós mesmos, quando escondemos nossa fé por medo ou deixamos de servir por comodidade. Renova em nós a alegria da ressurreição e a disposição de testemunhar teu amor por palavras e atitudes. Que a certeza de tua presença nos dê coragem para viver e servir. Amém.",
+    intercessao: "Senhor, guia tua Igreja em sua missão e fortalece quem anuncia o Evangelho, serve ao próximo e trabalha pela paz. Acompanha missionárias e missionários, comunidades pequenas e pessoas que vivem sua fé em contextos difíceis. Que todos os povos encontrem dignidade, justiça e esperança. Dá-nos olhos para perceber as necessidades ao redor e mãos dispostas a colaborar na construção de um mundo mais justo. Amém.",
+    recolhimento: "Jesus, que estás conosco todos os dias, acompanha-nos nesta noite. Recebe nossos trabalhos, nossos projetos e também aquilo que não conseguimos concluir. Quando nos sentirmos sozinhos, lembra-nos de tua presença; quando estivermos inseguros, guia nossos passos. Entregamos a ti nosso descanso e acordaremos confiantes em tua promessa. Amém."
+  },
+  "2027-05-31": {
+    confissao: "Deus, que fizeste Maria cantar tua grandeza, perdoa nossa falta de gratidão e nossa dificuldade de reconhecer tuas obras. Perdoa também quando nos acomodamos diante da injustiça e esquecemos quem precisa de ajuda. Dá-nos a alegria humilde de Maria, a coragem de sua fé e a confiança de que tua misericórdia acompanha todas as gerações. Amém.",
+    intercessao: "Senhor, olha pelas mulheres, mães, gestantes e por todas as pessoas que cuidam da vida. Protege quem enfrenta gravidez difícil, violência, pobreza ou falta de apoio. Derruba a soberba dos poderosos, ergue os humildes e sacia quem tem fome. Abençoa os encontros que oferecem acolhimento e amizade. Que nossa comunidade saiba ouvir, acompanhar e valorizar cada pessoa. Amém.",
+    recolhimento: "Deus, assim como Maria encontrou acolhida e companhia, concede-nos bons encontros e relações marcadas pelo cuidado. Agradecemos por quem nos visitou, ouviu e fortaleceu. Lembra-te de quem passou este dia sem receber atenção e faze-nos perceber quem precisa de companhia. Guarda nossa noite em tua paz e renova nossa disposição para servir. Amém."
+  },
+  "2027-09-14": {
+    confissao: "Deus de amor, diante da cruz reconhecemos a profundidade da tua entrega e o sofrimento que a violência produz. Perdoa quando ferimos, excluímos, humilhamos ou ignoramos a dor de outras pessoas. Livra-nos de usar a cruz para justificar sofrimento ou opressão. Conduze-nos ao caminho da reconciliação e faze de nossa vida um sinal do amor que se doa e promove a vida. Amém.",
+    intercessao: "Senhor, fortalece quem carrega cruzes que não escolheu: pessoas enfermas, pobres, perseguidas, enlutadas e vítimas de violência. Dá proteção a quem está em perigo e esperança a quem se sente sem saída. Inspira tua Igreja a caminhar junto de quem sofre, denunciar a injustiça e promover cuidado. Que a contemplação da cruz nos convoque à solidariedade, nunca à indiferença. Amém.",
+    recolhimento: "Jesus, nossa esperança, recebe nossas dores e guarda quem sofre nesta noite. Acolhe as pessoas que enfrentam tratamentos, perdas e situações que parecem pesadas demais. Dá-nos descanso e ajuda-nos a repartir os fardos uns dos outros. Que teu amor nos sustente e nos faça instrumentos de paz. Amém."
+  },
+  "2027-11-01": {
+    confissao: "Deus santo, agradecemos pelas pessoas que viveram na fé e nos apontaram o caminho de Cristo. Lembramos com carinho de quem nos ensinou a orar, a servir e a confiar em ti. Perdoa-nos quando esquecemos esses testemunhos ou quando desistimos de praticar o bem diante das dificuldades. Renova em nós a vocação à santidade no cotidiano, feita de pequenos gestos de misericórdia, justiça e fidelidade. Amém.",
+    intercessao: "Senhor, consola quem sente saudade de pessoas queridas e acolhe quem atravessa o luto. Fortalece tua Igreja e todas as pessoas que praticam a misericórdia, a justiça e a paz. Dá coragem a quem defende os vulneráveis e perseverança a quem serve sem reconhecimento. Que a comunhão dos santos nos inspire a viver a fé com generosidade e a construir comunidades acolhedoras. Amém.",
+    recolhimento: "Deus, agradecemos pelas vidas que nos precederam e pelos sinais de tua graça que recebemos por meio delas. Recebe nossa saudade, nossas lembranças e as palavras que ficaram por dizer. Dá consolo a quem chora e esperança a quem teme a morte. Guarda-nos nesta noite na confiança da ressurreição e do teu amor que nos reúne. Amém."
+  },
+  "2027-11-25": {
+    confissao: "Deus generoso, ao encerrarmos este dia reconhecemos teus dons: o alimento, a terra, o trabalho, as relações e as oportunidades de recomeçar. Confessamos que nem sempre vivemos com gratidão e que muitas vezes tratamos como conquista individual aquilo que recebemos também pelo esforço de outras pessoas. Perdoa nosso egoísmo e nossa falta de cuidado. Ensina-nos a agradecer repartindo, servindo e protegendo tua criação. Amém.",
+    intercessao: "Senhor, dá alimento a quem tem fome, abrigo a quem não tem casa e companhia a quem está só. Abençoa quem trabalha na agricultura, no preparo e na distribuição dos alimentos, e sustenta quem enfrenta perdas nas colheitas e dificuldades econômicas. Dá justiça a quem trabalha e sabedoria a quem administra os bens da terra. Que nossas mesas sejam lugares de partilha e ninguém seja esquecido. Amém.",
+    recolhimento: "Pai de bondade, recebe nossa gratidão pelo que hoje vivemos: pelos dons recebidos, pelas pessoas que nos acompanharam e pela força que nos sustentou. Mesmo diante das preocupações e do que faltou, ajuda-nos a descansar confiantes em teu cuidado. Dá-nos um coração agradecido e mãos abertas para repartir amanhã. Guarda nosso sono e renova nossa esperança. Amém."
+  },
+};
+
+function aplicarOracoesTematicasNoite(dataAlvo) {
+  const dataChave = [
+    dataAlvo.getFullYear(),
+    String(dataAlvo.getMonth() + 1).padStart(2, "0"),
+    String(dataAlvo.getDate()).padStart(2, "0")
+  ].join("-");
+  const oracoes = ORACOES_TEMATICAS_NOITE[dataChave];
+  if (!oracoes) return;
+
+  const confissao = document.getElementById("oracao-confissao-noite");
+  const intercessao = document.getElementById("oracao-intercessao-noite");
+  const recolhimento = document.getElementById("oracao-recolhimento-noite");
+
+  if (confissao) confissao.textContent = oracoes.confissao;
+  if (intercessao) intercessao.textContent = oracoes.intercessao;
+  if (recolhimento) recolhimento.textContent = oracoes.recolhimento;
+}
+
+
+const LIVROS_THIAGOBODRUK = {
+  "Genesis": { abbrev: "gn", nome: "Gênesis" }, "Exodus": { abbrev: "ex", nome: "Êxodo" }, "Leviticus": { abbrev: "lv", nome: "Levítico" },
+  "Numbers": { abbrev: "nm", nome: "Números" }, "Deuteronomy": { abbrev: "dt", nome: "Deuteronômio" }, "Joshua": { abbrev: "js", nome: "Josué" },
+  "Judges": { abbrev: "jz", nome: "Juízes" }, "Ruth": { abbrev: "rt", nome: "Rute" }, "1 Samuel": { abbrev: "1sm", nome: "1 Samuel" },
+  "2 Samuel": { abbrev: "2sm", nome: "2 Samuel" }, "1 Kings": { abbrev: "1rs", nome: "1 Reis" }, "2 Kings": { abbrev: "2rs", nome: "2 Reis" },
+  "1 Chronicles": { abbrev: "1cr", nome: "1 Crônicas" }, "2 Chronicles": { abbrev: "2cr", nome: "2 Crônicas" }, "Ezra": { abbrev: "ez", nome: "Esdras" },
+  "Nehemiah": { abbrev: "ne", nome: "Neemias" }, "Esther": { abbrev: "et", nome: "Ester" }, "Job": { abbrev: "job", nome: "Jó" },
+  "Psalm": { abbrev: "sl", nome: "Salmos" }, "Psalms": { abbrev: "sl", nome: "Salmos" }, "Proverbs": { abbrev: "pv", nome: "Provérbios" },
+  "Ecclesiastes": { abbrev: "ec", nome: "Eclesiastes" }, "Song of Solomon": { abbrev: "ct", nome: "Cantares" }, "Isaiah": { abbrev: "is", nome: "Isaías" },
+  "Jeremiah": { abbrev: "jr", nome: "Jeremias" }, "Lamentations": { abbrev: "lm", nome: "Lamentações" }, "Ezekiel": { abbrev: "ez", nome: "Ezequiel" },
+  "Daniel": { abbrev: "dn", nome: "Daniel" }, "Hosea": { abbrev: "os", nome: "Oséias" }, "Joel": { abbrev: "jl", nome: "Joel" },
+  "Amos": { abbrev: "am", nome: "Amós" }, "Obadiah": { abbrev: "ob", nome: "Obadias" }, "Jonah": { abbrev: "jn", nome: "Jonas" },
+  "Micah": { abbrev: "mq", nome: "Miqueias" }, "Nahum": { abbrev: "na", nome: "Naum" }, "Habakkuk": { abbrev: "hc", nome: "Habacuque" },
+  "Zephaniah": { abbrev: "sf", nome: "Sofonias" }, "Haggai": { abbrev: "ag", nome: "Ageu" }, "Zechariah": { abbrev: "zc", nome: "Zacarias" },
+  "Malachi": { abbrev: "ml", nome: "Malaquias" }, "Matthew": { abbrev: "mt", nome: "Mateus" }, "Mark": { abbrev: "mc", nome: "Marcos" },
+  "Luke": { abbrev: "lc", nome: "Lucas" }, "John": { abbrev: "jo", nome: "João" }, "Acts": { abbrev: "at", nome: "Atos" },
+  "Romans": { abbrev: "rm", nome: "Romanos" }, "1 Corinthians": { abbrev: "1co", nome: "1 Coríntios" }, "2 Corinthians": { abbrev: "2co", nome: "2 Coríntios" },
+  "Galatians": { abbrev: "gl", nome: "Gálatas" }, "Ephesians": { abbrev: "ef", nome: "Efésios" }, "Philippians": { abbrev: "fp", nome: "Filipenses" },
+  "Colossians": { abbrev: "cl", nome: "Colossenses" }, "1 Thessalonians": { abbrev: "1ts", nome: "1 Tessalonicenses" }, "2 Thessalonians": { abbrev: "2ts", nome: "2 Tessalonicenses" },
+  "1 Timothy": { abbrev: "1tm", nome: "1 Timóteo" }, "2 Timothy": { abbrev: "2tm", nome: "2 Timóteo" }, "Titus": { abbrev: "tt", nome: "Tito" },
+  "Philemon": { abbrev: "fm", nome: "Filemom" }, "Hebrews": { abbrev: "hb", nome: "Hebreus" }, "James": { abbrev: "tg", nome: "Tiago" },
+  "1 Peter": { abbrev: "1pe", nome: "1 Pedro" }, "2 Peter": { abbrev: "2pe", nome: "2 Pedro" }, "1 John": { abbrev: "1jo", nome: "1 João" },
+  "2 John": { abbrev: "2jo", nome: "2 João" }, "3 John": { abbrev: "3jo", nome: "3 João" }, "Jude": { abbrev: "jd", nome: "Judas" },
+  "Wisdom of Solomon": { abbrev: "wis", nome: "Sabedoria" },   "Revelation": { abbrev: "ap", nome: "Apocalipse" }
+};
+
+let BIBLIA_JSON_PROMISE = null;
+const CACHE_BIBLIA = new Map();
+
+function carregarBibliaJSON() {
+  if (!BIBLIA_JSON_PROMISE) {
+    BIBLIA_JSON_PROMISE = fetch('https://raw.githubusercontent.com/thiagobodruk/bible/master/json/pt_acf.json')
+      .then(res => res.ok ? res.json() : Promise.reject('Falha ao baixar Bíblia'))
+      .catch(() => fetch('https://raw.githubusercontent.com/thiagobodruk/bible/master/json/pt_nvi.json').then(r => r.json()));
+  }
+  return BIBLIA_JSON_PROMISE;
+}
+
+function escaparHTML(valor) {
+  return String(valor).replace(/[&<>"']/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+
+function parseReferencia(ref) {
+  const refLimpa = ref.replace(/([0-9]+)[a-z]/gi, '$1').trim();
+  const match = refLimpa.match(/^((?:[1-3]\s+)?[A-Za-z\s]+?)\s+(\d+)(?::(\d+)(?:-(\d+))?)?/);
+  if (!match) return null;
+  
+  const nomeIngles = match[1].trim();
+  const cap = parseInt(match[2], 10);
+  const vIni = match[3] ? parseInt(match[3], 10) : null;
+  const vFim = match[4] ? parseInt(match[4], 10) : vIni;
+  
+  const infoLivro = LIVROS_THIAGOBODRUK[nomeIngles] || { abbrev: nomeIngles.toLowerCase(), nome: nomeIngles };
+  return { livroIngles: nomeIngles, abbrev: infoLivro.abbrev, nomePT: infoLivro.nome, cap, vIni, vFim, refOriginal: ref };
+}
+
+function traduzirReferencia(ref) {
+  const parsed = parseReferencia(ref);
+  if (!parsed) return ref;
+  let res = `${parsed.nomePT} ${parsed.cap}`;
+  if (parsed.vIni) {
+    res += `:${parsed.vIni}`;
+    if (parsed.vFim && parsed.vFim !== parsed.vIni) res += `-${parsed.vFim}`;
+  }
+  return res;
+}
+
+async function buscarParteBiblica(ref) {
+  const parsed = parseReferencia(ref);
+  if (!parsed) throw new Error("Referência inválida");
+
+  try {
+    const bibliaData = await carregarBibliaJSON();
+    const livroObj = bibliaData.find(l => l.abbrev === parsed.abbrev);
+    
+    if (livroObj && livroObj.chapters[parsed.cap - 1]) {
+      const capituloVersos = livroObj.chapters[parsed.cap - 1];
+      let versiculosRetornados = [];
+      
+      const minV = parsed.vIni ? parsed.vIni : 1;
+      const maxV = parsed.vFim ? parsed.vFim : capituloVersos.length;
+      
+      for (let i = minV - 1; i < maxV && i < capituloVersos.length; i++) {
+        versiculosRetornados.push(`<sup>${i + 1}</sup> ${escaparHTML(capituloVersos[i].trim())}`);
+      }
+      
+      if (versiculosRetornados.length > 0) {
+        return { html: versiculosRetornados.join('<br>') };
+      }
+    }
+  } catch (e) {
+    console.warn('Falha na fonte estática do GitHub, tentando fallback...', e);
+  }
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
+
+  try {
+    const urlFallback = `https://bible-api.com/${encodeURIComponent(parsed.nomePT + ' ' + parsed.cap + (parsed.vIni ? ':' + parsed.vIni + (parsed.vFim ? '-' + parsed.vFim : '') : ''))}?translation=bpm`;
+    const res = await fetch(urlFallback, { signal: controller.signal, headers: { Accept: 'application/json' } });
+    if (res.ok) {
+      const data = await res.json();
+      if (data.text?.trim()) return { html: escaparHTML(data.text.trim()).replace(/\n/g, '<br>') };
+    }
+    throw new Error("Não foi possível encontrar a passagem");
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+function dividirReferencia(ref) {
+  const pedacos = ref.split(/;\s*/).filter(Boolean);
+  const parsed = parseReferencia(ref);
+  if (!parsed) return [ref];
+
+  return pedacos.map((parte, i) => {
+    if (i === 0) return parte;
+    if (/^\d+:\d+/.test(parte)) return `${parsed.livroIngles} ${parte}`;
+    if (/^\d+/.test(parte)) return `${parsed.livroIngles} ${parsed.cap}:${parte}`;
+    return parte;
+  });
+}
+
+async function buscarTextoBiblico(referencia) {
+  if (!referencia) return { erro: 'Referência não encontrada.' };
+  if (CACHE_BIBLIA.has(referencia)) return CACHE_BIBLIA.get(referencia);
+  
+  const tarefa = (async () => {
+    try {
+      const partes = dividirReferencia(referencia);
+      const resultados = await Promise.all(partes.map(buscarParteBiblica));
+      return { html: resultados.map(r => r.html).join('<br><br>') };
+    } catch (err) {
+      console.warn('Falha ao buscar passagem:', referencia, err);
+      return { erro: 'Não foi possível carregar esta passagem. Verifique a conexão e tente novamente.' };
+    }
+  })();
+  
+  CACHE_BIBLIA.set(referencia, tarefa);
+  return tarefa;
+}
+
+function renderizarPassagem(ref, resultado) {
+  const titulo = `<h2>${escaparHTML(traduzirReferencia(ref))}</h2>`;
+  if (resultado.html) {
+    return titulo + `<p>${resultado.html}</p>`;
+  }
+  const url = 'https://www.biblegateway.com/passage/?search=' + encodeURIComponent(traduzirReferencia(ref)) + '&version=ARC';
+  return titulo + `<p class="red">${escaparHTML(resultado.erro)}<br><a href="${url}" target="_blank" rel="noopener noreferrer">Clique aqui para ler a passagem no Bible Gateway</a>.</p>`;
+}
+
+const LITURGIAS_NOTURNAS_ESPECIAIS = {
+  "2026-12-24": {
+    titulo: "Vigília de Natal — A luz vem ao mundo",
+    evangelho: "Luke 2:1-20",
+    rubrica: "Se possível, diminua a iluminação do ambiente. Coloque uma vela apagada em lugar seguro. Antes da leitura, permaneçam alguns instantes em silêncio. Acenda a vela ao começar a leitura do Evangelho, como sinal de que a luz de Cristo vem ao encontro da humanidade.",
+    introducao: "Nesta noite, a comunidade espera e acolhe a notícia do nascimento de Jesus. A leitura pode ser feita pausadamente, por diferentes pessoas: uma narra, outra lê as falas dos anjos e outra lê a resposta dos pastores.",
+    resposta: "Glória a ti, Senhor Jesus, luz que ilumina todos os povos!",
+    gesto: "Depois da leitura, cada pessoa pode dizer em uma frase onde deseja que a luz de Cristo alcance sua vida, sua casa ou o mundo. Também pode escrever essa intenção em um papel e colocá-lo junto à vela.",
+    oracao: "Deus da luz, nesta noite santa não deixes que o medo, a solidão ou a injustiça tenham a última palavra. Que o nascimento de Jesus renove nossa alegria e nos torne portadores de paz. Amém."
+  },
+  "2026-12-25": {
+    titulo: "Natal do Senhor — A Palavra se fez carne",
+    evangelho: "John 1:1-14",
+    rubrica: "Coloque uma vela acesa ou um símbolo simples do presépio em local visível. Leia o Evangelho lentamente. Após a frase “E a Palavra se fez carne e habitou entre nós”, faça uma pausa em silêncio.",
+    introducao: "O Natal anuncia que Deus vem habitar no meio de nós. A leitura de João contempla o mistério da encarnação e convida a reconhecer a luz de Cristo em cada pessoa.",
+    resposta: "A luz resplandece nas trevas, e as trevas não prevaleceram contra ela.",
+    gesto: "Em silêncio, cada pessoa pode recordar alguém que precisa experimentar acolhimento e cuidado. Escreva o nome dessa pessoa ou família e inclua-a nas intercessões desta noite.",
+    oracao: "Deus Emanuel, tua Palavra se fez carne e veio morar entre nós. Que tua presença transforme nossas casas em lugares de acolhida e nossas mãos em instrumentos de cuidado. Amém."
+  },
+  "2027-03-25": {
+    titulo: "Quinta-feira Santa — A noite da ceia e do serviço",
+    evangelho: "John 13:1-17; 31-35",
+    rubrica: "Prepare uma toalha e uma bacia com água. Depois da leitura, quem desejar pode lavar as mãos de outra pessoa, ou simplesmente lavar as próprias mãos em silêncio, como lembrança de que Cristo nos chama ao serviço. O gesto é livre e pode ser omitido.",
+    introducao: "Nesta noite, recordamos Jesus que ama os seus até o fim, serve à mesa e lava os pés dos discípulos. A leitura pode ser dividida entre narrador, Jesus e comunidade.",
+    resposta: "Assim como Cristo nos amou, amemo-nos também uns aos outros.",
+    gesto: "Após o gesto com a água, cada pessoa pode escrever em um papel uma atitude concreta de serviço que deseja praticar nos próximos dias. Os papéis podem ser guardados junto à Bíblia.",
+    oracao: "Jesus, nesta noite da ceia, ensina-nos a servir sem buscar reconhecimento, a repartir sem calcular e a amar sem excluir. Que a comunhão contigo se torne cuidado concreto entre nós. Amém."
+  },
+  "2027-03-26": {
+    titulo: "Sexta-feira da Paixão — Aos pés da cruz",
+    evangelho: "John 18:1-40; 19:1-42",
+    rubrica: "Prepare uma cruz simples, ou coloque uma cruz já existente em lugar visível. Se possível, deixe o ambiente em silêncio e com pouca iluminação. A leitura é longa e pode ser dividida entre narrador, Jesus, outras personagens e comunidade. Ao final, permaneçam em silêncio; não é necessário preencher esse momento com palavras.",
+    introducao: "Nesta noite contemplamos a paixão e morte de Jesus. Leia o relato sem pressa, respeitando pausas entre as cenas. Quem não puder ler todo o texto de uma vez pode fazer pequenas pausas, sem transformar a leitura em dramatização obrigatória.",
+    resposta: "Nós te adoramos, ó Cristo, e te bendizemos, porque pela tua santa cruz remiste o mundo.",
+    gesto: "Cada pessoa pode aproximar-se da cruz em silêncio. Se desejar, escreva em um papel uma situação de sofrimento ou injustiça pela qual pede a presença de Deus. Coloque os papéis junto à cruz, sem nomes se houver questões de privacidade.",
+    oracao: "Jesus crucificado, olha com misericórdia para o sofrimento do mundo. Dá-nos coragem para não desviar os olhos da dor, para defender quem é ferido e para viver o amor que se entrega. Amém."
+  },
+  "2027-03-27": {
+    titulo: "Sábado Santo — Vigília da esperança",
+    evangelho: "Mark 16:1-8",
+    rubrica: "Prepare uma vela ainda apagada e, se possível, mantenha o ambiente em silêncio e com pouca luz. Acenda a vela antes da leitura como sinal da esperança que desponta. A leitura pode ser feita lentamente; depois, permaneçam em silêncio, sem antecipar a alegria pascal com pressa.",
+    introducao: "O Sábado Santo é tempo de espera, silêncio e esperança. O Evangelho anuncia o túmulo vazio e a promessa de que Cristo vai adiante. A comunidade escuta a notícia com reverência e confiança.",
+    resposta: "Cristo ressuscitou! Ele vai adiante de nós.",
+    gesto: "Cada pessoa pode escrever em um papel uma esperança que deseja confiar a Deus. Coloque os papéis perto da vela. Depois, em silêncio, recordem pessoas e lugares que precisam de sinais de vida nova.",
+    oracao: "Deus da vida, acompanha-nos no silêncio e na espera. Quando não enxergarmos saída, sustenta nossa confiança. Conduze-nos da escuridão à esperança da ressurreição. Amém."
+  }
+};
+
+async function renderizarLiturgiaNoturnaEspecial(dataAlvo) {
+  const chave = [
+    dataAlvo.getFullYear(),
+    String(dataAlvo.getMonth() + 1).padStart(2, "0"),
+    String(dataAlvo.getDate()).padStart(2, "0")
+  ].join("-");
+  const dados = LITURGIAS_NOTURNAS_ESPECIAIS[chave];
+  const alvo = document.getElementById("rito-noturno-especial");
+  const leituraOrdinaria = document.getElementById("leitura-ordinaria-noite");
+  if (!alvo) return;
+
+  if (!dados) {
+    alvo.innerHTML = "";
+    if (leituraOrdinaria) leituraOrdinaria.style.display = "";
+    return;
+  }
+  if (leituraOrdinaria) leituraOrdinaria.style.display = "none";
+
+  alvo.innerHTML = `
+    <h2>${dados.titulo}</h2>
+    <p class="red"><em>${dados.rubrica}</em></p>
+    <p>${dados.introducao}</p>
+    <p class="red"><em>Evangelho</em></p>
+    <div id="texto-evangelho-noturno"><p class="red">Carregando leitura do Evangelho...</p></div>
+    <p class="red"><em>Ao final da leitura, todos respondem:</em></p>
+    <p>${dados.resposta}</p>
+    <p class="red"><em>Gesto e reflexão:</em></p>
+    <p>${dados.gesto}</p>
+    <p class="red"><em>Oremos:</em></p>
+    <p>${dados.oracao}</p>
+  `;
+
+  const leitura = await buscarTextoBiblico(dados.evangelho);
+  const containerLeitura = document.getElementById("texto-evangelho-noturno");
+  if (containerLeitura) {
+    containerLeitura.innerHTML = renderizarPassagem(dados.evangelho, leitura);
   }
 }
 
@@ -656,12 +1045,124 @@ async function carregarSalmoViaAPI(diaSemana) {
   }
 }
 
+function atualizarOficioParaData(dataAlvo) {
+  atualizarSubcabecalho(dataAlvo);
+  aplicarOracoesTematicasNoite(dataAlvo);
+  renderizarLiturgiaNoturnaEspecial(dataAlvo);
+  carregarSalmoViaAPI(dataAlvo.getDay());
+}
+
+function dataLocalParaInput(data) {
+  const ano = data.getFullYear();
+  const mes = String(data.getMonth() + 1).padStart(2, "0");
+  const dia = String(data.getDate()).padStart(2, "0");
+  return `${ano}-${mes}-${dia}`;
+}
+
+function testarDataNoite(dataStr) {
+  if (!dataStr) return;
+  const [ano, mes, dia] = dataStr.split("-").map(Number);
+  atualizarOficioParaData(new Date(ano, mes - 1, dia, 12));
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  const campoData = document.getElementById("data-oficio-noite");
+  const botaoHoje = document.getElementById("voltar-hoje-oficio");
+  const botaoAnterior = document.getElementById("reader-prev-noite");
+  const botaoProximo = document.getElementById("reader-next-noite");
+
   const hoje = new Date();
-  atualizarSubcabecalho(hoje);
-  const diaSemana = hoje.getDay();
-  carregarSalmoViaAPI(diaSemana);
+  campoData.value = dataLocalParaInput(hoje);
+  atualizarOficioParaData(hoje);
+
+  function mudarDia(delta) {
+    if (!campoData.value) return;
+    const [ano, mes, dia] = campoData.value.split("-").map(Number);
+    const novaData = new Date(ano, mes - 1, dia + delta, 12);
+    campoData.value = dataLocalParaInput(novaData);
+    testarDataNoite(campoData.value);
+  }
+
+  botaoAnterior.addEventListener("click", () => mudarDia(-1));
+  botaoProximo.addEventListener("click", () => mudarDia(1));
+  botaoHoje.addEventListener("click", () => {
+    campoData.value = dataLocalParaInput(new Date());
+    testarDataNoite(campoData.value);
+  });
 });
 </script>
+
+<style>
+.palavra-vela { color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; font-weight: 600; }
+.palavra-vela:focus-visible { outline: 2px solid #b88736; outline-offset: 3px; border-radius: 3px; }
+#vela-virtual-flutuante { position: fixed; left: 0; top: 0; width: 42px; height: 62px; object-fit: contain; z-index: 9999; pointer-events: none; opacity: 0; transform: scale(.72) rotate(-8deg); transform-origin: center; transition: left .95s cubic-bezier(.18,.78,.22,1), top .95s cubic-bezier(.18,.78,.22,1), width .75s ease, height .75s ease, opacity .25s ease, transform .95s cubic-bezier(.18,.78,.22,1); filter: drop-shadow(0 3px 12px rgba(196,133,35,.32)); }
+#vela-virtual-flutuante.acesa { opacity: 1; transform: scale(1) rotate(0); }
+@media (max-width: 600px) { #vela-virtual-flutuante { width: 34px; height: 50px; } }
+@media (prefers-reduced-motion: reduce) { #vela-virtual-flutuante { transition: none; } }
+</style>
+<img id="vela-virtual-flutuante" src="vela-animada.gif" alt="Vela virtual acesa" aria-hidden="true">
+<script>
+(function () {
+  function tornarPalavrasVelaClicaveis() {
+    const alvo = document.getElementById('rito-noturno-especial');
+    if (!alvo) return;
+    const paragrafos = alvo.querySelectorAll('p');
+    paragrafos.forEach(p => {
+      if (!p.textContent || !/\bvela\b/i.test(p.textContent)) return;
+      const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+      const nos = [];
+      while (walker.nextNode()) {
+        const no = walker.currentNode;
+        if (no.parentElement && no.parentElement.closest('.palavra-vela')) continue;
+        if (/\bvela\b/i.test(no.nodeValue)) nos.push(no);
+      }
+      nos.forEach(no => {
+        const fragmento = document.createDocumentFragment();
+        const partes = no.nodeValue.split(/(\bvela\b)/gi);
+        partes.forEach(parte => {
+          if (/^vela$/i.test(parte)) {
+            const botao = document.createElement('button');
+            botao.type = 'button'; botao.className = 'palavra-vela';
+            botao.textContent = parte; botao.setAttribute('aria-label', 'Acender uma vela virtual');
+            fragmento.appendChild(botao);
+          } else fragmento.appendChild(document.createTextNode(parte));
+        });
+        no.parentNode.replaceChild(fragmento, no);
+      });
+    });
+  }
+  document.addEventListener('click', function (evento) {
+    const palavra = evento.target.closest('.palavra-vela');
+    if (!palavra) return;
+    const vela = document.getElementById('vela-virtual-flutuante');
+    if (!vela) return;
+    const origem = palavra.getBoundingClientRect();
+    const pequena = window.matchMedia('(max-width: 600px)').matches;
+    const larguraInicial = pequena ? 34 : 42;
+    const alturaInicial = pequena ? 50 : 62;
+    const larguraFinal = pequena ? 112 : 164;
+    const alturaFinal = pequena ? 165 : 242;
+    vela.style.left = Math.max(4, origem.left + origem.width / 2 - larguraInicial / 2) + 'px';
+    vela.style.top = Math.max(4, origem.top + origem.height / 2 - alturaInicial / 2) + 'px';
+    vela.style.width = larguraInicial + 'px';
+    vela.style.height = alturaInicial + 'px';
+    vela.classList.remove('acesa');
+    void vela.offsetWidth;
+    requestAnimationFrame(() => {
+      vela.classList.add('acesa');
+      vela.style.width = larguraFinal + 'px';
+      vela.style.height = alturaFinal + 'px';
+      vela.style.left = Math.max(8, window.innerWidth - larguraFinal - 18) + 'px';
+      vela.style.top = Math.round(window.innerHeight * (pequena ? .34 : .30)) + 'px';
+    });
+  });
+  const observar = new MutationObserver(tornarPalavrasVelaClicaveis);
+  document.addEventListener('DOMContentLoaded', function () {
+    const alvo = document.getElementById('rito-noturno-especial');
+    if (alvo) { observar.observe(alvo, { childList: true, subtree: true }); tornarPalavrasVelaClicaveis(); }
+  });
+})();
+</script>
+
 </body>
 </html>
