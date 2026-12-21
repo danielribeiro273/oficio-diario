@@ -74,6 +74,11 @@ audio {
 
 .red {
   color: rgba(255, 0, 0, 1);
+  font-style: italic;
+}
+
+.red strong {
+  font-style: normal;
 }
 
 .indent {
@@ -115,9 +120,12 @@ details#msg-orar {
 details#msg-orar summary {
   color: rgba(255, 0, 0, 1);
   cursor: pointer;
+  text-decoration: underline;
 }
 
 details#msg-orar p {
+  font-size: 0.82em;
+  line-height: 1.4;
   margin-left: 0;
   margin-right: 0;
   margin-top: 0.5em;
@@ -261,7 +269,7 @@ details#msg-orar p {
 
 <h1>Ofício pela Paz</h1>
 <p><em>"Bem-aventurados os pacificadores, porque serão chamados filhos de Deus."</em> — Mateus 5:9</p>
-<p>A paz é sonho de Deus para toda a criação: um mundo em que ninguém seja esquecido, em que os povos possam descansar sem medo e em que seus filhos e filhas estejam reunidos em justiça, cuidado e comunhão. Na cruz, Cristo abraça nossas dores e abre o caminho da reconciliação. É dessa esperança que nasce nossa oração.</p>
+<p class="red"><em>A paz é sonho de Deus para toda a criação: um mundo em que ninguém seja esquecido, em que os povos possam descansar sem medo e em que seus filhos e filhas estejam reunidos em justiça, cuidado e comunhão. Na cruz, Cristo abraça nossas dores e abre o caminho da reconciliação. É dessa esperança que nasce nossa oração.</em></p>
 
 <h1 id="inicio-oracao">Invocação e Salmodia</h1>
 
@@ -286,7 +294,7 @@ details#msg-orar p {
 <p class="red"><em>Cante ou escute a canção a seguir:</em></p>
 
 <h2>Pelas Dores Deste Mundo</h2>
-<p><em>Letra e Música: Rodolfo Gaede Neto</em></p>
+<p class="red"><em>Letra e Música: Rodolfo Gaede Neto</em></p>
 
 <audio controls preload="metadata">
   <source src="pelas-dores-deste-mundo.mp3" type="audio/mpeg">
@@ -422,9 +430,9 @@ details#msg-orar p {
 </p>
 
 <p>
-  <em>Autoria da letra: Edson Ponick</em><br>
-  <em>Autoria da música: Edson Ponick</em><br>
-  <em>LCI 561</em>
+  <span class="red"><em>Autoria da letra: Edson Ponick<br>
+  Autoria da música: Edson Ponick<br>
+  LCI 561</em></span>
 </p>
 
 
