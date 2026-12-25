@@ -492,6 +492,60 @@ Carregando informações do dia...
     <p class="red">Carregando Salmo...</p>
   </div>
 
+  <section id="hino-luz-de-cristo" hidden>
+    <audio id="hino-luz-de-cristo-audio" src="luzdecristo.mp2" preload="metadata" controls></audio>
+    <h2 id="hino-luz-de-cristo-titulo">Hino: LCI 285 — Que a luz de Cristo brilhe</h2>
+    <div id="hino-luz-de-cristo-letra">
+      <p>
+        Que a luz de Cristo brilhe,<br>
+        nos envolva em amor<br>
+        e que o seu poder nos venha proteger.
+      </p>
+      <p>
+        Que a luz de Cristo brilhe,<br>
+        nos envolva em amor<br>
+        e que o seu poder nos venha proteger.
+      </p>
+      <p>
+        Pra sempre, e sempre e sempre.<br>
+        Amém.
+      </p>
+    </div>
+    <p id="hino-luz-de-cristo-creditos">Letra: Tom Fettke | Música: Tom Fettke</p>
+  </section>
+
+  <section id="hino-tempo-santo-natal" hidden>
+    <audio id="hino-tempo-santo-natal-audio" src="temposanto.mp3" preload="metadata" controls></audio>
+    <h2 id="hino-tempo-santo-natal-titulo">Hino: LCI 385 — Ó tempo santo de Natal</h2>
+    <div id="hino-tempo-santo-natal-letra">
+      <p>
+        Ó tempo santo de Natal,<br>
+        tu tens mensagens lindas!<br>
+        O mundo não tem luz, nem paz,<br>
+        mas isto meu Jesus me traz.<br>
+        Ó tempo santo de Natal,<br>
+        tu tens mensagens lindas!
+      </p>
+      <p>
+        Ó tempo santo de Natal,<br>
+        alegras toda a gente!<br>
+        Jesus a cada coração<br>
+        traz vida, paz, consolação!<br>
+        Ó tempo santo de Natal,<br>
+        alegras toda a gente!
+      </p>
+      <p>
+        Ó tempo santo de Natal,<br>
+        eternamente lindo!<br>
+        Reina alegria em terra e céu:<br>
+        o amor do Pai Jesus nos deu.<br>
+        Ó tempo santo de Natal,<br>
+        eternamente lindo!
+      </p>
+    </div>
+    <p id="hino-tempo-santo-natal-creditos">Letra: Ernst Gebhard Salomon Anschütz (1780–1861) | Música: Alemanha, século XVIII</p>
+  </section>
+
   <p class="red"><em>Ao final do Salmo diz-se</em></p>
   <p>
     Glória seja ao Pai, e ao Filho, e ao Espírito Santo,<br>
@@ -2089,6 +2143,11 @@ async function carregarLiturgiaParaData(dataAlvo) {
   const diaSemana = dataAlvo.getDay();
   atualizarVersiculoDoDia(diaSemana);
   atualizarSubcabecalho(dataAlvo);
+
+  const hinoLuzDeCristo = document.getElementById('hino-luz-de-cristo');
+  if (hinoLuzDeCristo) hinoLuzDeCristo.hidden = dataChave !== '2026-12-25';
+  const hinoTempoSantoNatal = document.getElementById('hino-tempo-santo-natal');
+  if (hinoTempoSantoNatal) hinoTempoSantoNatal.hidden = dataChave !== '2026-12-25';
 
   // Alterna o hino inicial entre as manhãs, conforme o dia selecionado.
   const audioHinoInicial = document.getElementById('hino-inicial-audio');
