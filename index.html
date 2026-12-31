@@ -347,6 +347,7 @@
   <p class="topnav">
     <a href="sobre.html">Sobre o Projeto</a> |
     <a href="faq.html">Perguntas Frequentes</a> |
+    <a href="catecismo.html">Catecismo</a> |
     <a href="#livro">Livro de Visitas</a>
   </p>
 
@@ -432,6 +433,11 @@
     <p class="indent">
       <a href="faq.html">Perguntas Frequentes</a><br />
       <span class="ref">Respostas a dúvidas sobre o luteranismo, a fé cristã e a vida de oração.</span>
+    </p>
+
+    <p class="indent">
+      <a href="catecismo.html">O Consolo do Evangelho — Catecismo Luterano</a><br />
+      <span class="ref">Catecismo para jovens, adultos e pessoas idosas.</span>
     </p>
 
     <hr />
@@ -609,21 +615,11 @@
       const crucifixLink = document.getElementById('crucifixPrayerLink');
       const imagem = document.getElementById('primaryPrayerImage');
 
-      const mes = agora.getMonth() + 1;
-      const dia = agora.getDate();
-      const periodoNatal = (mes === 12 && dia >= 24) || (mes === 1 && dia <= 6);
-
       if (imagem) {
-        const arquivoImagem = periodoNatal
-          ? 'jesus-natalino.png'
-          : imagemNoturna
-            ? 'crucifixo.png'
-            : 'devocional.png';
-        const descricaoImagem = periodoNatal
-          ? 'Jesus Natalino — Toque para ir diretamente para a oração.'
-          : imagemNoturna
-            ? 'Crucifixo — Toque para ir diretamente para a oração.'
-            : 'Imagem devocional — Toque para ir diretamente para a oração.';
+        const arquivoImagem = imagemNoturna ? 'crucifixo.png' : 'devocional.png';
+        const descricaoImagem = imagemNoturna
+          ? 'Crucifixo — Toque para ir diretamente para a oração.'
+          : 'Imagem devocional — Toque para ir diretamente para a oração.';
         if (!imagem.src.endsWith('/' + arquivoImagem) && !imagem.src.endsWith(arquivoImagem)) {
           imagem.src = arquivoImagem;
         }
